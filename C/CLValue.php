@@ -29,6 +29,8 @@ class CLValue extends CSentence
 
     /**
      * @param string $expression
+     *
+     * @return $this
      */
     public function setExpression($expression)
     {

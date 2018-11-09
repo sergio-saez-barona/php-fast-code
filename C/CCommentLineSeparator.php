@@ -9,28 +9,14 @@
 namespace ItiCps\Support\Code\C;
 
 
-class CCommentLineSeparator extends CBlock
+class CCommentLineSeparator extends CCommentLine
 {
-    private $line;
-
     /**
      * CCommentLineSeparator constructor.
      * @param $line
      */
     public function __construct($line)
     {
-        parent::__construct();
-
-        $this->line = trim($line);
-    }
-
-    public function dump()
-    {
-        $this->put("// *** {$this->line} ***");
-    }
-
-    public function add($block)
-    {
-        throw new \Exception("Comment line separators do not accept any nested element");
+        parent::__construct("*** {$line} ***");
     }
 }

@@ -30,7 +30,7 @@ class CCommentBlock extends CBlock
         if (strpos($line, "\n")) {
             $this->lines = $this->lines + explode("\n", $line);
         } else {
-            $this->lines[] = $line;
+            $this->lines[] = rtrip($line);
         }
     }
 

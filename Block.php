@@ -125,7 +125,6 @@ class Block
         $this->placeName = $placeName;
     }
 
-
     public function as($name)
     {
         if ($this->parent != null) {
@@ -141,6 +140,8 @@ class Block
      * @param $name
      * @param $arguments
      * @return Block|mixed|null
+     *
+     * @throws \Exception
      */
     public function __call($name, $arguments)
     {
