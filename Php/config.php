@@ -1,6 +1,6 @@
 <?php
 
 return [
-    "extends" => ["c"],
+    "extends" => "c",
     "factory" => __DIR__ . "/factory.php",
 ];

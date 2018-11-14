@@ -6,8 +6,9 @@
  * Time: 10:26
  */
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Support\Code\Plain;
 
+use ItiCps\Support\Code\Block;
 
 class Tab extends Block
 {

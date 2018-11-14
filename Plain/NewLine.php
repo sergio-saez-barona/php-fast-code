@@ -6,7 +6,9 @@
  * Time: 0:25
  */
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Support\Code\Plain;
+
+use ItiCps\Support\Code\Block;
 
 class NewLine extends Block
 {

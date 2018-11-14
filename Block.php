@@ -8,12 +8,12 @@ use ItiCps\Support\Str;
 class Block
 {
     static protected $buffer = null;
+    static protected $factory = null;
     private $header = null;
     private $conditionalHeader = false;
     private $footer = null;
     private $conditionalFooter = false;
     private $contents = [];
-    protected $namespaces = [];
 
     private $placeName = "";
     private $parent = null;
@@ -31,7 +31,6 @@ class Block
             self::$buffer = new Buffer();
         }
 
-        $this->namespaces[] = __NAMESPACE__;
     }
 
     /**
@@ -40,6 +39,26 @@ class Block
     public static function setBuffer($buffer)
     {
         self::$buffer = $buffer;
+    }
+
+    /**
+     * @param null $factory
+     */
+    public static function setFactory($factory)
+    {
+        self::$factory = $factory;
+    }
+
+    /**
+     * @return null
+     */
+    public static function getFactory() : CodeFactory
+    {
+        if (is_null(self::$factory)) {
+            throw new \Exception("Block cannot find a language factory");
+        }
+
+        return self::$factory;
     }
 
     /**
@@ -72,22 +91,6 @@ class Block
         $this->conditionalFooter = $conditional;
 
         return $this;
-    }
-
-    /**
-     * @param array $namespaces
-     */
-    public function setNamespaces(array $namespaces)
-    {
-        $this->namespaces = $namespaces;
-    }
-
-    /**
-     * @return array
-     */
-    public function getNamespaces(): array
-    {
-        return $this->namespaces;
     }
 
     public function hasContents()
@@ -153,7 +156,9 @@ class Block
                 return $this->at(Str::capsCase2Slug($first));
                 break;
             case "add":
-                $block = $this->createBlock($first, $arguments);
+                $name = Str::capsCase2Slug($first);
+                // Call to CodeFactory::create()
+                $block = self::getFactory()->create($name, $arguments);
 
                 return $this->add($block);
                 break;

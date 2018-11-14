@@ -14,7 +14,7 @@ namespace ItiCps\Support\Code;
  *
  * @brief It groups a set of blocks without hierarchical dependencies.
  *   It allows the user to access the blocks using place names different from the original ones.
- *   Block hierarchy is not modified.
+ *   Block hierarchy is not modified, but the original place name of the block is modified.
  *
  * @package ItiCps\Support\Code
  */

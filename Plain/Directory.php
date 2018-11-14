@@ -1,7 +1,8 @@
 <?php
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Support\Code\Plain;
 
+use ItiCps\Support\Code\Block;
 
 class Directory extends Block
 {

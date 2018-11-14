@@ -6,8 +6,9 @@
  * Time: 10:27
  */
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Support\Code\Plain;
 
+use ItiCps\Support\Code\Block;
 
 class Untab extends Block
 {

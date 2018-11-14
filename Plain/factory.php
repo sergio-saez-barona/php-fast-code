@@ -1,0 +1,10 @@
+<?php
+
+return [
+    "file" => \ItiCps\Support\Code\Plain\File::class,
+    "directory" => \ItiCps\Support\Code\Plain\Directory::class,
+
+    "new-line" => \ItiCps\Support\Code\Plain\NewLine::class,
+    "tab" => \ItiCps\Support\Code\Plain\Tab::class,
+    "untab" => \ItiCps\Support\Code\Plain\Untab::class,
+];

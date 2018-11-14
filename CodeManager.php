@@ -1,0 +1,72 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: ssaez
+ * Date: 14/11/18
+ * Time: 12:41
+ */
+
+namespace ItiCps\Support\Code;
+
+class CodeManager
+{
+    private $languages = [];
+    private $factories = [];
+
+    /**
+     * CodeManager constructor.
+     */
+    public function __construct($configFile)
+    {
+        foreach (require($configFile) as $lang => $langConfig) {
+            $config = require($langConfig);
+            if (array_key_exists("extends", $config)) {
+                $this->languages[$lang]["extends"] = $config["extends"];
+            }
+            if (!array_key_exists("factory", $config)) {
+                throw new \LogicException("Invalid language '$lang' configuration. A factory description is required");
+            }
+
+            $this->languages[$lang]["factory"] = $config["factory"];
+        }
+
+    }
+
+    public function getFactory($lang): CodeFactory
+    {
+        if (!array_key_exists($lang, $this->factories)) {
+            // CodeFactory has to be created
+            $repository = $this->getLanguageRepository($lang);
+
+            $this->factories[$lang] = new CodeFactory($lang, $repository);
+        }
+
+        return $this->factories[$lang];
+    }
+
+    public function getLanguageInfo($lang)
+    {
+        if (!array_key_exists($lang, $this->languages)) {
+            throw new \LogicException("Support for language '$lang' does not exist!");
+        }
+
+        return $this->languages[$lang];
+    }
+
+    public function getLanguageRepository($lang, $used = [])
+    {
+        $config = $this->getLanguageInfo($lang);
+
+        if (isset($used[$lang]) and $used[$lang]) {
+            throw new \LogicException("Invalid language '$lang' configuration. Recursive extensions");
+        }
+
+        $repository = require($config["factory"]);
+        $used[$lang] = true;
+        if (array_key_exists("extends", $config)) {
+            $repository += $this->getLanguageRepository($config["extends"], $used);
+        }
+
+        return $repository;
+    }
+}
