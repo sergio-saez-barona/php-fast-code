@@ -102,7 +102,7 @@ class Block
      * @param mixed $block
      * @return Block
      */
-    public function addContents($block)
+    protected function appendContents($block)
     {
         $this->contents[] = $block;
         if ($block instanceof Block) {
@@ -139,12 +139,30 @@ class Block
         return $this;
     }
 
-    public function add($name, ...$arguments)
+    protected function appendBlock($name, $arguments): Block
     {
         // Call to CodeFactory::create()
         $block = self::getFactory()->create($name, $arguments);
 
-        return $this->addContents($block);
+        return $this->appendContents($block);
+    }
+
+    public function add($block, ...$arguments): Block
+    {
+        if (is_string($block)) {
+            // $block is the name of the Block
+            return $this->appendBlock($block, $arguments);
+        } elseif ($block instanceof Block  && count($arguments) == 0) {
+            // $block is already a Block, so no arguments are expected
+            return $this->appendContents($block);
+        } else {
+            throw new \LogicException("Invalid invocation to add method");
+        }
+    }
+
+    public function addString($str)
+    {
+        $this->appendContents($str);
     }
 
     /**
@@ -165,7 +183,7 @@ class Block
                 return $this->at($name);
                 break;
             case "add":
-                return $this->add($name, ...$arguments);
+                return $this->appendBlock($name, $arguments);
                 break;
             default:
                 cdt_fatal_error("Unexpected method '$name' on '" . __CLASS__ . "'");
@@ -185,76 +203,6 @@ class Block
         if (!$this->conditionalFooter || $this->hasContents()) {
             $this->dumpBlock($this->footer);
         }
-    }
-
-    protected function createBlock($name, $arguments)
-    {
-        $block = null;
-        if (count($this->namespaces) == 0) {
-            debug_print_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
-            throw new \Exception("Bad block creation initialization sequence. No namespaces provided!");
-        }
-
-        foreach ($this->namespaces as $namespace) {
-            if (is_array($namespace) && count($namespace) == 2) {
-                list($ns, $prefix) = $namespace;
-                $classname = $ns . "\\{$prefix}{$name}";
-                // cdt_info("Tempative classname: {$classname}");
-
-                if (class_exists($classname, true)) {
-                    // cdt_info("  Creating '$classname' ");
-                    $block = new $classname(...$arguments);
-                    break;
-                }
-
-                // Ignores the prefix and tries again
-                $namespace = $ns;
-            }
-
-            $classname = $namespace . "\\$name";
-
-            if (class_exists($classname, true)) {
-                // cdt_info("  Creating '$classname' ");
-                $block = new $classname(...$arguments);
-                break;
-            }
-        }
-
-        if (is_null($block)) {
-            // Try to find out the child namespace from the first Word
-            if (preg_match("/^([A-Z][a-z]*)(.*)/", $name, $match)) {
-                foreach ($this->namespaces as $namespace) {
-                    if (is_array($namespace) && count($namespace) == 2) {
-                        list($ns, $prefix) = $namespace;
-                        $classname = $ns . "\\" . $match[1] . "\\{$prefix}" . $match[2];
-
-                        if (class_exists($classname, true)) {
-                            // cdt_info("  Creating '$classname' ");
-                            $block = new $classname(...$arguments);
-                            break;
-                        }
-
-                        // Ignores the prefix and tries again
-                        $namespace = $ns;
-                    }
-
-                    $classname = $namespace . "\\" . $match[1] . "\\" . $match[2];
-                    if (class_exists($classname, true)) {
-                        // cdt_info("  Creating '$classname' ");
-                        $block = new $classname(...$arguments);
-                        break;
-                    }
-                }
-            }
-        }
-
-        if (is_null($block)) {
-            print_r($this->namespaces);
-            debug_print_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
-            throw new \Exception("Block '$name' cannot be found!");
-        }
-
-        return $block;
     }
 
     protected function dumpBlock($block)
@@ -285,27 +233,27 @@ class Block
         $this->parent = $parent;
     }
 
-    public function put($line = "", $newline = true)
+    protected function put($line = "", $newline = true)
     {
         self::$buffer->put($line, $newline);
     }
 
-    public function write($text = "", $newline = true)
+    protected function write($text = "", $newline = true)
     {
         self::$buffer->write($text, $newline);
     }
 
-    public function tab($inc = 1)
+    protected function tab($inc = 1)
     {
         self::$buffer->incColumn($inc);
     }
 
-    public function untab($dec = 1)
+    protected function untab($dec = 1)
     {
         self::$buffer->decColumn($dec);
     }
 
-    public function emptyline()
+    protected function emptyline()
     {
         $this->put();
     }
