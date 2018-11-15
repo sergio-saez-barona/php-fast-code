@@ -52,7 +52,7 @@ class Block
     /**
      * @return null
      */
-    public static function getFactory() : CodeFactory
+    public static function getFactory(): CodeFactory
     {
         if (is_null(self::$factory)) {
             throw new \Exception("Block cannot find a language factory");
@@ -102,7 +102,7 @@ class Block
      * @param mixed $block
      * @return Block
      */
-    public function add($block)
+    public function addContents($block)
     {
         $this->contents[] = $block;
         if ($block instanceof Block) {
@@ -139,6 +139,14 @@ class Block
         return $this;
     }
 
+    public function add($name, ...$arguments)
+    {
+        // Call to CodeFactory::create()
+        $block = self::getFactory()->create($name, $arguments);
+
+        return $this->addContents($block);
+    }
+
     /**
      * @param $name
      * @param $arguments
@@ -151,16 +159,13 @@ class Block
         preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $name, $match);
 
         @list(, $method, $first) = $match;
+        $name = Str::capsCase2Slug($first);
         switch ($method) {
             case "at":
-                return $this->at(Str::capsCase2Slug($first));
+                return $this->at($name);
                 break;
             case "add":
-                $name = Str::capsCase2Slug($first);
-                // Call to CodeFactory::create()
-                $block = self::getFactory()->create($name, $arguments);
-
-                return $this->add($block);
+                return $this->add($name, ...$arguments);
                 break;
             default:
                 cdt_fatal_error("Unexpected method '$name' on '" . __CLASS__ . "'");
