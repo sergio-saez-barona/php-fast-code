@@ -9,12 +9,12 @@
 namespace ItiCps\Support\Code\Php;
 
 
-use ItiCps\Support\Code\C\CBlock;
+use ItiCps\Support\Code\C\CNode;
 
-class PhpBlock extends CBlock
+class PhpNode extends CNode
 {
     /**
-     * PhpBlock constructor.
+     * PhpNode constructor.
      */
     public function __construct()
     {

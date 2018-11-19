@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\Typescript;
 
 
-class TSNamedElement extends TSBlock
+class TSNamedElement extends TSNode
 {
 
     private $name;

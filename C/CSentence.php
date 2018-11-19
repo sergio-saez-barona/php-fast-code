@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\C;
 
 
-class CSentence extends CBlock
+class CSentence extends Node
 {
     private $sentence;
     private $comment = "";
@@ -49,7 +49,7 @@ class CSentence extends CBlock
         $this->put("{$this->sentence};{$commentStr}");
     }
 
-    public function add($block)
+    public function add($node)
     {
         throw new \Exception("Sentences do not accept any nested element");
     }

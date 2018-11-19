@@ -8,8 +8,10 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
+use ItiCps\Support\Code\Node;
 
-class CDo extends CBlock
+class CDo extends Node
 {
     private $condition;
 
@@ -26,11 +28,13 @@ class CDo extends CBlock
 
     public function dump()
     {
+        $condition = ($this->condition instanceof Expression) ? $this->condition->toString() : $this->condition;
+
         $this->put("do {");
         $this->tab();
         parent::dump();
         $this->untab();
-        $this->put("} while ({$this->condition});");
+        $this->put("} while ({$condition});");
     }
 
 }

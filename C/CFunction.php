@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\C;
 
 
-class CFunction extends CBlock
+class CFunction extends Node
 {
     private $name;
     private $hasBody = false;
@@ -40,18 +40,18 @@ class CFunction extends CBlock
 
     public function addParameter($name, $type="")
     {
-        $parameter = $this->createBlock("CParameter", [$name, $type]);
+        $parameter = $this->createNode("CParameter", [$name, $type]);
         $this->parameters[] = $parameter;
 
         return $parameter;
     }
 
-    public function add($block)
+    public function add($node)
     {
         if (!$this->hasBody) {
             throw new \Exception("Function declarations do not accept any nested element");
         }
-        return parent::add($block);
+        return parent::add($node);
     }
 
     protected function putParameters($multiline = true)

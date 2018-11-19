@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\Typescript;
 
 
-class TSClassConstructor extends TSBlock
+class TSClassConstructor extends TSNode
 {
     private $superParameters = "";
     private $abstract = false;

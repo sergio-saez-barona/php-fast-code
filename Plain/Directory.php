@@ -2,9 +2,9 @@
 
 namespace ItiCps\Support\Code\Plain;
 
-use ItiCps\Support\Code\Block;
+use ItiCps\Support\Code\Node;
 
-class Directory extends Block
+class Directory extends Node
 {
     private $cwd;
     private $name;

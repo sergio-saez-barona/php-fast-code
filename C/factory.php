@@ -3,7 +3,7 @@
 return [
     "line-comment" => \ItiCps\Support\Code\C\CCommentLine::class,
     "line-sep-comment" => \ItiCps\Support\Code\C\CCommentLineSeparator::class,
-    "block-comment" => \ItiCps\Support\Code\C\CCommentBlock::class,
+    "node-comment" => \ItiCps\Support\Code\C\CCommentNode::class,
 
     "if" => \ItiCps\Support\Code\C\CIf::class,
     "swicth" => \ItiCps\Support\Code\C\CSwitch::class,

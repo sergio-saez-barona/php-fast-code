@@ -9,12 +9,12 @@
 namespace ItiCps\Support\Code\Typescript;
 
 
-use ItiCps\Support\Code\Block;
+use ItiCps\Support\Code\Node;
 
-class TSBlock extends Block
+class TSNode extends Node
 {
     /**
-     * TSBlock constructor.
+     * TSNode constructor.
      */
     public function __construct()
     {

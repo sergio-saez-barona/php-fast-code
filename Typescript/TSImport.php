@@ -13,7 +13,7 @@ use ItiCps\Model\Classifier;
 use ItiCps\Model\Package;
 use ItiCps\Support\Str;
 
-class TSImport extends TSBlock
+class TSImport extends TSNode
 {
     private $currentClassifier;
     private $requiredPackage;

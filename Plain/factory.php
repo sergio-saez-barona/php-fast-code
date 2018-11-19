@@ -7,4 +7,6 @@ return [
     "new-line" => \ItiCps\Support\Code\Plain\NewLine::class,
     "tab" => \ItiCps\Support\Code\Plain\Tab::class,
     "untab" => \ItiCps\Support\Code\Plain\Untab::class,
+
+    "block" => \ItiCps\Support\Code\Node::class,
 ];

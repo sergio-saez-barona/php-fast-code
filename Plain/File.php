@@ -2,9 +2,9 @@
 
 namespace ItiCps\Support\Code\Plain;
 
-use ItiCps\Support\Code\Block;
+use ItiCps\Support\Code\Node;
 
-class File extends Block
+class File extends Node
 {
     private $filename;
 

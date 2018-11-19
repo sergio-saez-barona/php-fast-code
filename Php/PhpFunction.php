@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\Php;
 
 
-class PhpFunction extends PhpBlock
+class PhpFunction extends PhpNode
 {
     private $name;
     private $parameters = [];
@@ -46,7 +46,7 @@ class PhpFunction extends PhpBlock
 
     public function addParameter($name, $type = "", $value = "", $isString = false)
     {
-        $parameter = $this->createBlock("PhpParameter", [$name, $type, $value, $isString]);
+        $parameter = $this->createNode("PhpParameter", [$name, $type, $value, $isString]);
         $this->parameters[] = $parameter;
         
         return $parameter;

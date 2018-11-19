@@ -8,8 +8,9 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Node;
 
-class CCase extends CBlock
+class CCase extends Node
 {
     private $labels = [];
 

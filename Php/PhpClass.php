@@ -11,7 +11,7 @@ namespace ItiCps\Support\Code\Php;
 
 use ItiCps\Support\Code\NewLine;
 
-class PhpClass extends PhpBlock
+class PhpClass extends PhpNode
 {
 
     private $name = "";
@@ -32,23 +32,23 @@ class PhpClass extends PhpBlock
         $this->name = $name;
         $this->superclass = $superclass;
 
-        $prolog= $this->addBlock()->as("prolog");
+        $prolog= $this->addNode()->as("prolog");
         $prolog->setFooter(new NewLine(), true);
 
-        $constants= $this->addBlock()->as("constants");
+        $constants= $this->addNode()->as("constants");
         $constants->setFooter(new NewLine(), true);
 
-        $members = $this->addBlock()->as("members");
-        $members->addBlock()->as("public");
-        $members->addBlock()->as("protected");
-        $members->addBlock()->as("private");
+        $members = $this->addNode()->as("members");
+        $members->addNode()->as("public");
+        $members->addNode()->as("protected");
+        $members->addNode()->as("private");
 
         $this->addNewLine();
 
-        $methods = $this->addBlock()->as("methods");
-        $methods->addBlock()->as("public");
-        $methods->addBlock()->as("protected");
-        $methods->addBlock()->as("private");
+        $methods = $this->addNode()->as("methods");
+        $methods->addNode()->as("public");
+        $methods->addNode()->as("protected");
+        $methods->addNode()->as("private");
     }
 
     /**

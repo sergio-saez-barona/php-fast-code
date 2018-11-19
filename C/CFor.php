@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\C;
 
 
-class CFor extends CBlock
+class CFor extends Node
 {
     private $init;
     private $condition;

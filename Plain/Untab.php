@@ -8,18 +8,13 @@
 
 namespace ItiCps\Support\Code\Plain;
 
-use ItiCps\Support\Code\Block;
+use ItiCps\Support\Code\FinalNode;
 
-class Untab extends Block
+class Untab extends FinalNode
 {
     public function dump()
     {
         $this->untab();
-    }
-
-    public function add($block)
-    {
-        throw new \Exception("Untab blocks cannot have any content");
     }
 
 }

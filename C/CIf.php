@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\C;
 
 
-class CIf extends CBlock
+class CIf extends Node
 {
     private $condition;
 
@@ -23,8 +23,8 @@ class CIf extends CBlock
 
         $this->condition = $condition;
 
-        $else = new CBlock();
-        $elseHeader = new CBlock();
+        $else = new Node();
+        $elseHeader = new Node();
         $elseHeader->addUntab();
         $elseHeader->add("} else {");
         $elseHeader->addTab();
@@ -35,7 +35,9 @@ class CIf extends CBlock
 
     public function dump()
     {
-        $this->put("if ({$this->condition}) {");
+        $condition = ($this->condition instanceof Expression) ? $this->condition->toString() : $this->condition;
+
+        $this->put("if ({$condition}) {");
         $this->tab();
 
         parent::dump();

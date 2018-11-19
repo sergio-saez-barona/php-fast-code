@@ -8,8 +8,10 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Node;
+use ItiCps\Support\Code\FinalNode;
 
-class CSwitch extends CBlock
+class CSwitch extends FinalNode
 {
     private $expression;
 
@@ -23,27 +25,32 @@ class CSwitch extends CBlock
 
         $this->expression = $expression;
 
-        $default = new CBlock();
-        $defaultHeader = new CBlock();
-        $defaultHeader->addUntab()->add("default:")->addTab();
+        $defaultHeader = Node::create("block");
+        $defaultHeader->addUntab();
+        $defaultHeader->addString("default:");
+        $defaultHeader->addTab();
+
+        $default = Node::create("block");
         $default->setHeader($defaultHeader, true);
 
         $this->setPlace($default, "default");
     }
 
-    public function add($block)
+    protected function appendContents($node)
     {
-        if (! $block instanceof CCase) {
-            throw new \Exception("'Switch' blocks only accept 'Case' blocks");
+        if (!$node instanceof CCase) {
+            throw new \Exception("'Switch' nodes only accept 'Case' nodes");
         }
 
-        return parent::add($block);
+        return parent::appendContents($node);
     }
 
 
     public function dump()
     {
-        $this->put("switch ({$this->expression}) {");
+        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+
+        $this->put("switch ({$expression}) {");
         $this->tab(2);
 
         parent::dump();

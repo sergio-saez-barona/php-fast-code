@@ -10,7 +10,7 @@ namespace ItiCps\Support\Code\Cpp;
 
 use ItiCps\Support\Code\NewLine;
 
-class CppClass extends CppBlock
+class CppClass extends CppNode
 {
 
     private $name = "";
@@ -31,16 +31,16 @@ class CppClass extends CppBlock
         $this->name = $name;
         $this->superclass = $superclass;
 
-        $constants = $this->addBlock()->as("constants");
+        $constants = $this->addNode()->as("constants");
         $constants->setHeader("public:", true);
         $constants->setFooter(new NewLine(), true);
 
-        $methods = $this->addBlock()->as("methods");
-        $methods->addBlock()->as("public")->setHeader("public:", true);;
-        $methods->addBlock()->as("protected")->setHeader("protected:", true);;
-        $methods->addBlock()->as("private")->setHeader("private:", true);;
+        $methods = $this->addNode()->as("methods");
+        $methods->addNode()->as("public")->setHeader("public:", true);;
+        $methods->addNode()->as("protected")->setHeader("protected:", true);;
+        $methods->addNode()->as("private")->setHeader("private:", true);;
 
-        $members = $this->addBlock()->as("members");
+        $members = $this->addNode()->as("members");
         $members->setHeader("private:", true);
     }
 

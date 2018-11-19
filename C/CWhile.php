@@ -9,7 +9,7 @@
 namespace ItiCps\Support\Code\C;
 
 
-class CWhile extends CBlock
+class CWhile extends Node
 {
     private $condition;
 
@@ -26,7 +26,9 @@ class CWhile extends CBlock
 
     public function dump()
     {
-        $this->put("while ({$this->condition}) {");
+        $condition = ($this->condition instanceof Expression) ? $this->condition->toString() : $this->condition;
+
+        $this->put("while ({$condition}) {");
         $this->tab();
         parent::dump();
         $this->untab();

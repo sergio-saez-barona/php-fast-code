@@ -8,14 +8,15 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\FinalNode;
 
-class CCommentBlock extends CBlock
+class CCommentBlock extends FinalNode
 {
 
     private $lines = [];
 
     /**
-     * CCommentBlock constructor.
+     * CCommentNode constructor.
      * @param $line
      */
     public function __construct($line)
@@ -27,20 +28,17 @@ class CCommentBlock extends CBlock
 
     public function addLine($line)
     {
+        $line = rtrim($line);
         if (strpos($line, "\n")) {
             $this->lines = $this->lines + explode("\n", $line);
         } else {
-            $this->lines[] = rtrip($line);
+            $this->lines[] = $line;
         }
     }
 
-    public function add($line)
+    public function addString($str)
     {
-        if (!is_string($line)) {
-            throw new \Exception("'Comment' blocks only accept strings");
-        }
-
-        $this->addLine($line);
+        $this->addLine($str);
     }
 
     public function dump()

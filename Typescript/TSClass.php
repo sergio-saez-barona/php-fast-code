@@ -8,7 +8,7 @@
 
 namespace ItiCps\Support\Code\Typescript;
 
-use ItiCps\Support\Code\Block;
+use ItiCps\Support\Code\Node;
 
 class TSClass extends TSNamedElement
 {
@@ -20,7 +20,7 @@ class TSClass extends TSNamedElement
     /**
      * @param mixed $imports
      */
-    public function setImports(Block $imports)
+    public function setImports(Node $imports)
     {
         $this->imports = $imports;
     }

@@ -8,7 +8,7 @@
 
 namespace ItiCps\Support\Code\Typescript;
 
-class TSDataTypeConstructor extends TSBlock
+class TSDataTypeConstructor extends TSNode
 {
     private $superParameters = "";
 

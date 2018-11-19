@@ -1,7 +1,7 @@
 <?php
 
 return [
-    "block" => \ItiCps\Support\Code\Php\CppBlock::class,
+    "node" => \ItiCps\Support\Code\Php\CppNode::class,
     "file" => \ItiCps\Support\Code\Php\CppFile::class,
 
     "class" => \ItiCps\Support\Code\Cpp\CppClass::class,

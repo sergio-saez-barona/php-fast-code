@@ -27,20 +27,20 @@ trait PlaceHolderTrait
             return $this->getPlace($path[0])->getPlace($path[1]);
         }
 
-        throw new \Exception("Invalid block with name '$name'");
+        throw new \Exception("Invalid node with name '$name'");
     }
 
-    public function setPlace(Block $block, $name)
+    public function setPlace(Node $node, $name)
     {
-        if ($block instanceof Block) {
+        if ($node instanceof Node) {
             if (!is_null($name) && !isset($this->places[$name])) {
-                $this->places[$name] = $block;
-                $block->setPlaceName($name);
+                $this->places[$name] = $node;
+                $node->setPlaceName($name);
             } else {
                 throw new \Exception("Trying to use an invalid name or the name '$name' is already in use");
             }
         } else {
-            throw new \Exception("Invalid block with name '$name'");
+            throw new \Exception("Invalid node with name '$name'");
         }
     }
 

@@ -8,18 +8,12 @@
 
 namespace ItiCps\Support\Code\Plain;
 
-use ItiCps\Support\Code\Block;
+use ItiCps\Support\Code\FinalNode;
 
-class Tab extends Block
+class Tab extends FinalNode
 {
     public function dump()
     {
         $this->tab();
     }
-
-    public function add($block)
-    {
-        throw new \Exception("Tab blocks cannot have any content");
-    }
-    
 }

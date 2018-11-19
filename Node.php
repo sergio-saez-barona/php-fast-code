@@ -5,10 +5,13 @@ namespace ItiCps\Support\Code;
 
 use ItiCps\Support\Str;
 
-class Block
+class Node
 {
     static protected $buffer = null;
     static protected $factory = null;
+
+    protected $nodeName = "";
+
     private $header = null;
     private $conditionalHeader = false;
     private $footer = null;
@@ -22,7 +25,7 @@ class Block
     use PlaceHolderTrait;
 
     /**
-     * Block constructor.
+     * Node constructor.
      * @param null $buffer
      */
     public function __construct($buffer = null)
@@ -55,21 +58,42 @@ class Block
     public static function getFactory(): CodeFactory
     {
         if (is_null(self::$factory)) {
-            throw new \Exception("Block cannot find a language factory");
+            throw new \Exception("Node cannot find a language factory");
         }
 
         return self::$factory;
     }
 
+    public static function create($nodeName, ...$arguments): Node
+    {
+        return self::getFactory()->create($nodeName, $arguments);
+    }
+
+    /**
+     * @return string
+     */
+    public function getNodeName(): string
+    {
+        return $this->nodeName;
+    }
+
+    /**
+     * @param string $nodeName
+     */
+    public function setNodeName(string $nodeName): void
+    {
+        $this->nodeName = $nodeName;
+    }
+
     /**
      * @param mixed $header
      * @param bool $conditional
-     * @return Block
+     * @return Node
      */
     public function setHeader($header, $conditional = false)
     {
         $this->header = $header;
-        if ($header instanceof Block) {
+        if ($header instanceof Node) {
             $header->setParent($this);
         }
         $this->conditionalHeader = $conditional;
@@ -80,12 +104,12 @@ class Block
     /**
      * @param mixed $footer
      * @param bool $conditional
-     * @return Block
+     * @return Node
      */
     public function setFooter($footer, $conditional = false)
     {
         $this->footer = $footer;
-        if ($footer instanceof Block) {
+        if ($footer instanceof Node) {
             $footer->setParent($this);
         }
         $this->conditionalFooter = $conditional;
@@ -99,17 +123,17 @@ class Block
     }
 
     /**
-     * @param mixed $block
-     * @return Block
+     * @param mixed $node
+     * @return Node
      */
-    protected function appendContents($block)
+    protected function appendContents($node)
     {
-        $this->contents[] = $block;
-        if ($block instanceof Block) {
-            $block->setParent($this);
+        $this->contents[] = $node;
+        if ($node instanceof Node) {
+            $node->setParent($this);
         }
 
-        return $block;
+        return $node;
     }
 
     /**
@@ -133,28 +157,28 @@ class Block
         if ($this->parent != null) {
             $this->parent->setPlace($this, $name);
         } else {
-            throw new \Exception("Trying to set a new name '$name' to block without parent");
+            throw new \Exception("Trying to set a new name '$name' to node without parent");
         }
 
         return $this;
     }
 
-    protected function appendBlock($name, $arguments): Block
+    protected function appendNode($name, $arguments): Node
     {
         // Call to CodeFactory::create()
-        $block = self::getFactory()->create($name, $arguments);
+        $node = self::getFactory()->create($name, $arguments);
 
-        return $this->appendContents($block);
+        return $this->appendContents($node);
     }
 
-    public function add($block, ...$arguments): Block
+    public function add($node, ...$arguments): Node
     {
-        if (is_string($block)) {
-            // $block is the name of the Block
-            return $this->appendBlock($block, $arguments);
-        } elseif ($block instanceof Block  && count($arguments) == 0) {
-            // $block is already a Block, so no arguments are expected
-            return $this->appendContents($block);
+        if (is_string($node)) {
+            // $node is the name of the Node
+            return $this->appendNode($node, $arguments);
+        } elseif ($node instanceof Node && count($arguments) == 0) {
+            // $node is already a Node, so no arguments are expected
+            return $this->appendContents($node);
         } else {
             throw new \LogicException("Invalid invocation to add method");
         }
@@ -168,7 +192,7 @@ class Block
     /**
      * @param $name
      * @param $arguments
-     * @return Block|mixed|null
+     * @return Node|mixed|null
      *
      * @throws \Exception
      */
@@ -183,7 +207,7 @@ class Block
                 return $this->at($name);
                 break;
             case "add":
-                return $this->appendBlock($name, $arguments);
+                return $this->appendNode($name, $arguments);
                 break;
             default:
                 cdt_fatal_error("Unexpected method '$name' on '" . __CLASS__ . "'");
@@ -193,32 +217,32 @@ class Block
     public function dump()
     {
         if (!$this->conditionalHeader || $this->hasContents()) {
-            $this->dumpBlock($this->header);
+            $this->dumpNode($this->header);
         }
 
         foreach ($this->contents as $item) {
-            $this->dumpBlock($item);
+            $this->dumpNode($item);
         }
 
         if (!$this->conditionalFooter || $this->hasContents()) {
-            $this->dumpBlock($this->footer);
+            $this->dumpNode($this->footer);
         }
     }
 
-    protected function dumpBlock($block)
+    protected function dumpNode($node)
     {
-        if (is_null($block))
+        if (is_null($node))
             return;
 
-        if (is_string($block)) {
-            $this->put($block);
-        } elseif ($block instanceof Block) {
-            $block->dump();
+        if (is_string($node)) {
+            $this->put($node);
+        } elseif ($node instanceof Node) {
+            $node->dump();
         }
     }
 
     /**
-     * @return Block
+     * @return Node
      */
     public function getParent()
     {
@@ -226,9 +250,9 @@ class Block
     }
 
     /**
-     * @param Block $parent
+     * @param Node $parent
      */
-    public function setParent(Block $parent)
+    public function setParent(Node $parent)
     {
         $this->parent = $parent;
     }

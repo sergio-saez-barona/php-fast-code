@@ -8,8 +8,9 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\FinalNode;
 
-class CCommentLine extends CBlock
+class CCommentLine extends FinalNode
 {
     private $line;
 
@@ -29,8 +30,4 @@ class CCommentLine extends CBlock
         $this->put("// {$this->line}");
     }
 
-    public function add($block)
-    {
-        throw new \Exception("Comment lines do not accept any nested element");
-    }
 }

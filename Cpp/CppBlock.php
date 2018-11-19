@@ -8,12 +8,12 @@
 
 namespace ItiCps\Support\Code\Cpp;
 
-use ItiCps\Support\Code\C\CBlock;
+use ItiCps\Support\Code\C\CNode;
 
-class CppBlock extends CBlock
+class CppNode extends CNode
 {
     /**
-     * PhpBlock constructor.
+     * PhpNode constructor.
      */
     public function __construct()
     {

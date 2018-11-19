@@ -39,13 +39,16 @@ class CodeFactory
         $this->lang = $lang;
     }
 
-    public function create($blockName, $arguments): Block
+    public function create($nodeName, $arguments): Node
     {
-        if (!array_key_exists($blockName, $this->repository)) {
-            throw new \LogicException("Block '$blockName' does not exist in language '{$this->lang}'");
+        if (!array_key_exists($nodeName, $this->repository)) {
+            throw new \LogicException("Node '$nodeName' does not exist in language '{$this->lang}'");
         }
-        $classname = $this->repository[$blockName];
+        $classname = $this->repository[$nodeName];
 
-        return new $classname(...$arguments);
+        $node = new $classname(...$arguments);
+        $node->setNodeName($nodeName);
+
+        return $node;
     }
 }

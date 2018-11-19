@@ -8,18 +8,12 @@
 
 namespace ItiCps\Support\Code\Plain;
 
-use ItiCps\Support\Code\Block;
+use ItiCps\Support\Code\FinalNode;
 
-class NewLine extends Block
+class NewLine extends FinalNode
 {
     public function dump()
     {
         $this->emptyline();
     }
-
-    public function add($block)
-    {
-        throw \Exception("EmptyLine blocks cannot have any content");
-    }
-
 }
