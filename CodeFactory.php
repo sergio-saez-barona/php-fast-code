@@ -44,9 +44,9 @@ class CodeFactory
         if (!array_key_exists($nodeName, $this->repository)) {
             throw new \LogicException("Node '$nodeName' does not exist in language '{$this->lang}'");
         }
-        $classname = $this->repository[$nodeName];
+        $className = $this->repository[$nodeName];
 
-        $node = new $classname(...$arguments);
+        $node = new $className(...$arguments);
         $node->setNodeName($nodeName);
 
         return $node;

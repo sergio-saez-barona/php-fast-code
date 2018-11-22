@@ -8,8 +8,10 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
+use ItiCps\Support\Code\FinalNode;
 
-class CSentence extends Node
+class CSentence extends FinalNode
 {
     private $sentence;
     private $comment = "";
@@ -49,8 +51,4 @@ class CSentence extends Node
         $this->put("{$this->sentence};{$commentStr}");
     }
 
-    public function add($node)
-    {
-        throw new \Exception("Sentences do not accept any nested element");
-    }
 }

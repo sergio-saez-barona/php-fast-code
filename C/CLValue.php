@@ -8,6 +8,8 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
+use ItiCps\Support\Code\Node;
 
 class CLValue extends CSentence
 {
@@ -40,7 +42,9 @@ class CLValue extends CSentence
 
     public function dump()
     {
-        $this->setSentence("{$this->varname} = {$this->expression}");
+        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+        
+        $this->setSentence("{$this->varname} = {$expression}");
 
         parent::dump();
     }

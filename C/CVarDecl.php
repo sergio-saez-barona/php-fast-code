@@ -8,6 +8,7 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
 
 class CVarDecl extends CSentence
 {
@@ -73,7 +74,8 @@ class CVarDecl extends CSentence
         }
 
         if (!is_null($this->value)) {
-            $this->setSentence("{$this->type} {$this->varname} = {$this->value}");
+            $value = ($this->value instanceof Expression) ? $this->value->toString() : $this->value;
+            $this->setSentence("{$this->type} {$this->varname} = {$value}");
         } else {
             $this->setSentence("{$this->type} {$this->varname}");
         }

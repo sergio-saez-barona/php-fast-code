@@ -12,6 +12,7 @@ class CodeManager
 {
     private $languages = [];
     private $factories = [];
+    private $currentLanguage = "";
 
     /**
      * CodeManager constructor.
@@ -61,7 +62,7 @@ class CodeManager
             throw new \LogicException("Invalid language '$lang' configuration. Recursive extensions");
         }
 
-        $repository = require($config["factory"]);
+        $repository = $config["factory"];
         $used[$lang] = true;
         if (array_key_exists("extends", $config)) {
             $repository += $this->getLanguageRepository($config["extends"], $used);
@@ -69,4 +70,25 @@ class CodeManager
 
         return $repository;
     }
+
+    public function setCurrentLanguage(string $lang): void
+    {
+        if ($lang == $this->currentLanguage)
+            return;
+
+        // Sets the default factory in the root Node
+        $factory = $this->getFactory($lang);
+        Node::setFactory($factory);
+
+        $this->currentLanguage = $lang;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCurrentLanguage(): string
+    {
+        return $this->currentLanguage;
+    }
+
 }

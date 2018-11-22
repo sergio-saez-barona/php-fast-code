@@ -8,6 +8,8 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
+use ItiCps\Support\Code\Node;
 
 class CFor extends Node
 {

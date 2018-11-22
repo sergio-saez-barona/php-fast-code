@@ -8,6 +8,8 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
+use ItiCps\Support\Code\Node;
 
 class CIf extends Node
 {
@@ -23,11 +25,13 @@ class CIf extends Node
 
         $this->condition = $condition;
 
-        $else = new Node();
-        $elseHeader = new Node();
+        $else = Node::create("block");
+
+        $elseHeader = Node::create("block");
         $elseHeader->addUntab();
-        $elseHeader->add("} else {");
+        $elseHeader->addString("} else {");
         $elseHeader->addTab();
+
         $else->setHeader($elseHeader, true);
 
         $this->setPlace($else, "else");

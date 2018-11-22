@@ -8,6 +8,8 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
+use ItiCps\Support\Code\Node;
 
 class CWhile extends Node
 {
@@ -30,7 +32,9 @@ class CWhile extends Node
 
         $this->put("while ({$condition}) {");
         $this->tab();
+
         parent::dump();
+
         $this->untab();
         $this->put("}");
     }
