@@ -3,9 +3,9 @@
 return [
     "extends" => "plain",
     "factory" => [
-        "line-comment" => \ItiCps\Support\Code\C\CCommentLine::class,
-        "line-sep-comment" => \ItiCps\Support\Code\C\CCommentLineSeparator::class,
-        "node-comment" => \ItiCps\Support\Code\C\CCommentNode::class,
+        "comment-line" => \ItiCps\Support\Code\C\CCommentLine::class,
+        "comment-line-sep" => \ItiCps\Support\Code\C\CCommentLineSeparator::class,
+        "comment-block" => \ItiCps\Support\Code\C\CCommentBlock::class,
 
         "if" => \ItiCps\Support\Code\C\CIf::class,
         "swicth" => \ItiCps\Support\Code\C\CSwitch::class,
