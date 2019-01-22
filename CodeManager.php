@@ -10,6 +10,7 @@ namespace ItiCps\Support\Code;
 
 class CodeManager
 {
+    private $configFile = "config.php";
     private $languages = [];
     private $factories = [];
     private $currentLanguage = "";
@@ -17,9 +18,9 @@ class CodeManager
     /**
      * CodeManager constructor.
      */
-    public function __construct($configFile)
+    public function __construct()
     {
-        foreach (require($configFile) as $lang => $langConfig) {
+        foreach (require($this->configFile) as $lang => $langConfig) {
             $config = require($langConfig);
             if (array_key_exists("extends", $config)) {
                 $this->languages[$lang]["extends"] = $config["extends"];
@@ -71,7 +72,7 @@ class CodeManager
         return $repository;
     }
 
-    public function setCurrentLanguage(string $lang): void
+    public function setCurrentLanguage(string $lang)
     {
         if ($lang == $this->currentLanguage)
             return;
