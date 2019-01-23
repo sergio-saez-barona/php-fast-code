@@ -17,8 +17,10 @@ class CodeManager
     /**
      * CodeManager constructor.
      */
-    public function __construct($configFile)
+    public function __construct()
     {
+        $configFile = "config.php";
+
         foreach (require($configFile) as $lang => $langConfig) {
             $config = require($langConfig);
             if (array_key_exists("extends", $config)) {
