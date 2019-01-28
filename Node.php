@@ -80,7 +80,7 @@ class Node
     /**
      * @param string $nodeName
      */
-    public function setNodeName(string $nodeName): void
+    public function setNodeName(string $nodeName)
     {
         $this->nodeName = $nodeName;
     }
@@ -90,7 +90,7 @@ class Node
      * @param bool $conditional
      * @return Node
      */
-    public function setHeader($header, $conditional = false)
+    public function setHeader($header, $conditional = false): Node
     {
         $this->header = $header;
         if ($header instanceof Node) {
@@ -106,7 +106,7 @@ class Node
      * @param bool $conditional
      * @return Node
      */
-    public function setFooter($footer, $conditional = false)
+    public function setFooter($footer, $conditional = false): Node
     {
         $this->footer = $footer;
         if ($footer instanceof Node) {
