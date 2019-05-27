@@ -26,20 +26,20 @@ class CodeFactory
     /**
      * @return mixed
      */
-    public function getLang()
+    public function getLang(): string
     {
         return $this->lang;
     }
 
     /**
-     * @param mixed $lang
+     * @param string $lang
      */
-    private function setLang($lang)
+    private function setLang(string $lang)
     {
         $this->lang = $lang;
     }
 
-    public function create($nodeName, $arguments): Node
+    public function create(string $nodeName, $arguments): Node
     {
         if (!array_key_exists($nodeName, $this->repository)) {
             throw new \LogicException("Node '$nodeName' does not exist in language '{$this->lang}'");

@@ -37,15 +37,27 @@ class CIf extends Node
         $this->setPlace($else, "else");
     }
 
+    /**
+     * @param null $condition
+     */
+    public function setCondition($condition): CIf
+    {
+        $this->condition = $condition;
+
+        return $this;
+    }
+
     public function dump()
     {
-        $condition = ($this->condition instanceof Expression) ? $this->condition->toString() : $this->condition;
+        $condition = Expression::string($this->condition);
 
         $this->put("if ({$condition}) {");
         $this->tab();
 
+        // then
         parent::dump();
 
+        // else, if any
         $this->getPlace("else")->dump();
 
         $this->untab();

@@ -26,9 +26,19 @@ class CWhile extends Node
         $this->condition = $condition;
     }
 
+    /**
+     * @param null $condition
+     */
+    public function setCondition($condition): CWhile
+    {
+        $this->condition = $condition;
+
+        return $this;
+    }
+
     public function dump()
     {
-        $condition = ($this->condition instanceof Expression) ? $this->condition->toString() : $this->condition;
+        $condition = Expression::string($this->condition);
 
         $this->put("while ({$condition}) {");
         $this->tab();
@@ -38,5 +48,5 @@ class CWhile extends Node
         $this->untab();
         $this->put("}");
     }
-    
+
 }

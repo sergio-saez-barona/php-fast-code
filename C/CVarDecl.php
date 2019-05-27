@@ -34,7 +34,7 @@ class CVarDecl extends CSentence
     /**
      * @return string
      */
-    public function getVarname()
+    public function getVarname(): string
     {
         return $this->varname;
     }
@@ -42,7 +42,7 @@ class CVarDecl extends CSentence
     /**
      * @return string
      */
-    public function getType()
+    public function getType(): string
     {
         return $this->type;
     }
@@ -51,9 +51,10 @@ class CVarDecl extends CSentence
      * @param string $type
      * @return CVarDecl
      */
-    public function setType($type)
+    public function setType(string $type)
     {
         $this->type = $type;
+
         return $this;
     }
 
@@ -61,20 +62,21 @@ class CVarDecl extends CSentence
      * @param string $value
      * @return CVarDecl
      */
-    public function setValue($value)
+    public function setValue(string $value)
     {
         $this->value = $value;
+
         return $this;
     }
 
     public function dump()
     {
         if ($this->type == "") {
-            throw new \Exception("Variable '{$this->varname}' declaration has no type assigned");
+            throw new \Exception("Variable '{$this->varname}' declaration has no type");
         }
 
         if (!is_null($this->value)) {
-            $value = ($this->value instanceof Expression) ? $this->value->toString() : $this->value;
+            $value = Expression::string($this->value);
             $this->setSentence("{$this->type} {$this->varname} = {$value}");
         } else {
             $this->setSentence("{$this->type} {$this->varname}");

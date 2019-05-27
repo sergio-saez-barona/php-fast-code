@@ -3,8 +3,8 @@
 return [
     "extends" => "c",
     "factory" => [
-        "node" => \ItiCps\Support\Code\Php\CppNode::class,
-        "file" => \ItiCps\Support\Code\Php\CppFile::class,
+        "node" => \ItiCps\Support\Code\Cpp\CppNode::class,
+        "file" => \ItiCps\Support\Code\Cpp\CppFile::class,
 
         "class" => \ItiCps\Support\Code\Cpp\CppClass::class,
         "const" => \ItiCps\Support\Code\Cpp\CppConst::class,

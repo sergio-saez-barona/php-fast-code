@@ -8,6 +8,7 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Expression;
 use ItiCps\Support\Code\Node;
 use ItiCps\Support\Code\FinalNode;
 
@@ -36,6 +37,17 @@ class CSwitch extends FinalNode
         $this->setPlace($default, "default");
     }
 
+    /**
+     * @param null $expression
+     * @return CSwitch
+     */
+    public function setExpression($expression): CSwitch
+    {
+        $this->expression = $expression;
+
+        return $this;
+    }
+
     protected function appendContents($node)
     {
         if (!$node instanceof CCase) {
@@ -48,7 +60,7 @@ class CSwitch extends FinalNode
 
     public function dump()
     {
-        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+        $expression = Expression::string($this->expression);
 
         $this->put("switch ({$expression}) {");
         $this->tab(2);

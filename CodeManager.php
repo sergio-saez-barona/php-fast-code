@@ -22,59 +22,27 @@ class CodeManager
     {
         foreach (require($this->configFile) as $lang => $langConfig) {
             $config = require($langConfig);
+            $info = [];
             if (array_key_exists("extends", $config)) {
-                $this->languages[$lang]["extends"] = $config["extends"];
+                $info["extends"] = $config["extends"];
             }
             if (!array_key_exists("factory", $config)) {
                 throw new \LogicException("Invalid language '$lang' configuration. A factory description is required");
             }
 
-            $this->languages[$lang]["factory"] = $config["factory"];
+            $info["factory"] = $config["factory"];
+
+            $this->setLanguageInfo($lang, $info);
         }
 
     }
 
-    public function getFactory($lang): CodeFactory
-    {
-        if (!array_key_exists($lang, $this->factories)) {
-            // CodeFactory has to be created
-            $repository = $this->getLanguageRepository($lang);
-
-            $this->factories[$lang] = new CodeFactory($lang, $repository);
-        }
-
-        return $this->factories[$lang];
-    }
-
-    public function getLanguageInfo($lang)
-    {
-        if (!array_key_exists($lang, $this->languages)) {
-            throw new \LogicException("Support for language '$lang' does not exist!");
-        }
-
-        return $this->languages[$lang];
-    }
-
-    public function getLanguageRepository($lang, $used = [])
-    {
-        $config = $this->getLanguageInfo($lang);
-
-        if (isset($used[$lang]) and $used[$lang]) {
-            throw new \LogicException("Invalid language '$lang' configuration. Recursive extensions");
-        }
-
-        $repository = $config["factory"];
-        $used[$lang] = true;
-        if (array_key_exists("extends", $config)) {
-            $repository += $this->getLanguageRepository($config["extends"], $used);
-        }
-
-        return $repository;
-    }
-
+    /**
+     * @param string $lang
+     */
     public function setCurrentLanguage(string $lang)
     {
-        if ($lang == $this->currentLanguage)
+        if ($lang === $this->currentLanguage)
             return;
 
         // Sets the default factory in the root Node
@@ -90,6 +58,70 @@ class CodeManager
     public function getCurrentLanguage(): string
     {
         return $this->currentLanguage;
+    }
+
+    /**
+     * @param $lang
+     * @return CodeFactory
+     */
+    private function getFactory($lang): CodeFactory
+    {
+        if (!array_key_exists($lang, $this->factories)) {
+            // CodeFactory has to be created
+            $repository = $this->getLanguageRepository($lang);
+
+            $this->factories[$lang] = new CodeFactory($lang, $repository);
+        }
+
+        return $this->factories[$lang];
+    }
+
+    /**
+     * @param string $lang
+     * @return mixed
+     */
+    private function getLanguageInfo(string $lang)
+    {
+        if (!array_key_exists($lang, $this->languages)) {
+            throw new \LogicException("Support for language '$lang' does not exist!");
+        }
+
+        return $this->languages[$lang];
+    }
+
+    /**
+     * @param string $lang
+     * @param array $info
+     */
+    private function setLanguageInfo(string $lang, array $info)
+    {
+        if (array_key_exists($lang, $this->languages)) {
+            throw new \LogicException("Support for language '$lang' already registered!");
+        }
+
+        $this->languages[$lang] = $info;
+    }
+
+    /**
+     * @param $lang
+     * @param array $used
+     * @return mixed
+     */
+    private function getLanguageRepository($lang, $used = [])
+    {
+        $config = $this->getLanguageInfo($lang);
+
+        if (isset($used[$lang]) and $used[$lang]) {
+            throw new \LogicException("Invalid language '$lang' configuration. Recursive extension!");
+        }
+
+        $repository = $config["factory"];
+        $used[$lang] = true;
+        if (array_key_exists("extends", $config)) {
+            $repository += $this->getLanguageRepository($config["extends"], $used);
+        }
+
+        return $repository;
     }
 
 }

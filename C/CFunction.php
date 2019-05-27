@@ -8,6 +8,7 @@
 
 namespace ItiCps\Support\Code\C;
 
+use ItiCps\Support\Code\Node;
 
 class CFunction extends Node
 {
@@ -32,26 +33,28 @@ class CFunction extends Node
      * @param string $return
      * @return CFunction
      */
-    public function setReturn($return)
+    public function setReturn($return): CFunction
     {
         $this->return = $return;
+
         return $this;
     }
 
-    public function addParameter($name, $type="")
+    public function addParameter($name, $type = "")
     {
-        $parameter = $this->createNode("CParameter", [$name, $type]);
+        $parameter = Node::create("parameter", $name, $type);
         $this->parameters[] = $parameter;
 
         return $parameter;
     }
 
-    public function add($node)
+    public function add($node, ...$arguments): Node
     {
         if (!$this->hasBody) {
             throw new \Exception("Function declarations do not accept any nested element");
         }
-        return parent::add($node);
+
+        return parent::add($node, ...$arguments);
     }
 
     protected function putParameters($multiline = true)

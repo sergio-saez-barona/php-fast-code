@@ -33,7 +33,6 @@ class Node
         if (is_null(self::$buffer)) {
             self::$buffer = new Buffer();
         }
-
     }
 
     /**
@@ -45,15 +44,16 @@ class Node
     }
 
     /**
-     * @param null $factory
+     * @param CodeFactory $factory
      */
-    public static function setFactory($factory)
+    public static function setFactory(CodeFactory $factory)
     {
         self::$factory = $factory;
     }
 
     /**
-     * @return null
+     * @return CodeFactory
+     * @throws \Exception
      */
     public static function getFactory(): CodeFactory
     {
@@ -123,15 +123,13 @@ class Node
     }
 
     /**
-     * @param mixed $node
+     * @param Node $node
      * @return Node
      */
-    protected function appendContents($node)
+    protected function appendContents(Node $node): Node
     {
         $this->contents[] = $node;
-        if ($node instanceof Node) {
-            $node->setParent($this);
-        }
+        $node->setParent($this);
 
         return $node;
     }
@@ -152,9 +150,14 @@ class Node
         $this->placeName = $placeName;
     }
 
-    public function as($name)
+    /**
+     * @param string $name
+     * @return $this
+     * @throws \Exception
+     */
+    public function as(string $name)
     {
-        if ($this->parent != null) {
+        if (!is_null($this->parent)) {
             $this->parent->setPlace($this, $name);
         } else {
             throw new \Exception("Trying to set a new name '$name' to node without parent");
@@ -184,21 +187,21 @@ class Node
         }
     }
 
-    public function addString($str)
+    public function addString(string $str): Node
     {
-        $this->appendContents($str);
+        return $this->appendContents(new StringNode($str));
     }
 
     /**
-     * @param $name
+     * @param $methodName
      * @param $arguments
      * @return Node|mixed|null
      *
      * @throws \Exception
      */
-    public function __call($name, $arguments)
+    public function __call($methodName, $arguments)
     {
-        preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $name, $match);
+        preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $methodName, $match);
 
         @list(, $method, $first) = $match;
         $name = Str::capsCase2Slug($first);
@@ -234,11 +237,7 @@ class Node
         if (is_null($node))
             return;
 
-        if (is_string($node)) {
-            $this->put($node);
-        } elseif ($node instanceof Node) {
-            $node->dump();
-        }
+        $node->dump();
     }
 
     /**

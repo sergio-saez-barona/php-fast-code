@@ -9,6 +9,7 @@
 namespace ItiCps\Support\Code\C;
 
 use ItiCps\Support\Code\FinalNode;
+use ItiCps\Support\Code\Node;
 
 class CCommentBlock extends FinalNode
 {
@@ -19,14 +20,16 @@ class CCommentBlock extends FinalNode
      * CCommentNode constructor.
      * @param $line
      */
-    public function __construct($line)
+    public function __construct($line = null)
     {
         parent::__construct();
 
-        $this->addLine($line);
+        if (!is_null($line)) {
+            $this->addLine($line);
+        }
     }
 
-    public function addLine($line)
+    public function addLine($line): Node
     {
         $line = rtrim($line);
         if (strpos($line, "\n")) {
@@ -34,11 +37,13 @@ class CCommentBlock extends FinalNode
         } else {
             $this->lines[] = $line;
         }
+
+        return $this;
     }
 
-    public function addString($str)
+    public function addString(string $str): Node
     {
-        $this->addLine($str);
+        return $this->addLine($str);
     }
 
     public function dump()

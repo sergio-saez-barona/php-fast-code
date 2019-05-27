@@ -39,7 +39,7 @@ class CSentence extends FinalNode
     /**
      * @param mixed $comment
      */
-    public function setComment($comment)
+    public function setComment(string $comment)
     {
         $this->comment = $comment;
         return $this;

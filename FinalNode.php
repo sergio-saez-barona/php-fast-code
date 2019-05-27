@@ -12,7 +12,7 @@ class FinalNode extends Node
         throw \Exception("{$this->nodeName} nodes cannot have any nested content");
     }
 
-    public function addString($str)
+    public function addString(string $str): Node
     {
         throw \Exception("{$this->nodeName} nodes cannot have any nested content");
     }

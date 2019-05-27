@@ -25,9 +25,11 @@ class CCase extends Node
         $this->addLabel($label);
     }
 
-    public function addLabel($label)
+    public function addLabel($label): CCase
     {
         $this->labels[] = $label;
+
+        return $this;
     }
 
     public function dump()

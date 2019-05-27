@@ -32,9 +32,43 @@ class CFor extends Node
         $this->step = $step;
     }
 
+    /**
+     * @param null $init
+     */
+    public function setInit($init): CFor
+    {
+        $this->init = $init;
+
+        return $this;
+    }
+
+    /**
+     * @param mixed $condition
+     */
+    public function setCondition($condition): CFor
+    {
+        $this->condition = $condition;
+
+        return $this;
+    }
+
+    /**
+     * @param mixed $step
+     */
+    public function setStep($step): CFor
+    {
+        $this->step = $step;
+
+        return $this;
+    }
+
     public function dump()
     {
-        $this->put("for ({$this->init}; {$this->condition}; {$this->step}) {");
+        $init = Expression::string($this->init);
+        $condition = Expression::string($this->condition);
+        $step = Expression::string($this->step);
+
+        $this->put("for ({$init}; {$condition}; {$step}) {");
         $this->tab();
 
         parent::dump();
