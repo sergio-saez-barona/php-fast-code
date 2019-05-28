@@ -28,6 +28,19 @@ class Directory extends Node
         return $this->name;
     }
 
+    /**
+     * @param Node $node
+     * @return Node
+     */
+    protected function appendContents(Node $node): Node
+    {
+        if ($node instanceof Directory) {
+            $this->setPlace($node, $node->getName());
+        }
+
+        return parent::appendContents($node);
+    }
+
     public function dump()
     {
         $this->cwd = getcwd();
