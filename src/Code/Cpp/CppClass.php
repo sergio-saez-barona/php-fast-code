@@ -6,9 +6,9 @@
  * Time: 17:34
  */
 
-namespace ItiCps\Support\Code\Cpp;
+namespace ItiCps\Code\Cpp;
 
-use ItiCps\Support\Code\NewLine;
+use ItiCps\Code\NewLine;
 
 class CppClass extends CppNode
 {

@@ -6,9 +6,9 @@
  * Time: 18:19
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Node;
 
 class CCase extends Node
 {

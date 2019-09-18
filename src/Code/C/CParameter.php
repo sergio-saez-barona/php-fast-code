@@ -6,10 +6,10 @@
  * Time: 20:03
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
 
-use ItiCps\Support\Code\Expression;
+use ItiCps\Code\Expression;
 
 class CParameter extends Expression
 {

@@ -1,15 +1,15 @@
 <?php
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Code;
 
 
-use ItiCps\Support\Str;
+use ItiCps\Code\Contracts\PlaceHolderInterface;
+use ItiCps\Code\Facades\Factory;
+use ItiCps\Utilities\Str;
+use ItiCps\Code\Facades\Buffer;
 
-class Node
+class Node implements PlaceHolderInterface
 {
-    static protected $buffer = null;
-    static protected $factory = null;
-
     protected $nodeName = "";
 
     private $header = null;
@@ -19,55 +19,11 @@ class Node
     private $contents = [];
 
     private $placeName = "";
+    /** @var Node $parent */
     private $parent = null;
 
     // TRAITS
     use PlaceHolderTrait;
-
-    /**
-     * Node constructor.
-     * @param null $buffer
-     */
-    public function __construct($buffer = null)
-    {
-        if (is_null(self::$buffer)) {
-            self::$buffer = new Buffer();
-        }
-    }
-
-    /**
-     * @param Buffer|null $buffer
-     */
-    public static function setBuffer($buffer)
-    {
-        self::$buffer = $buffer;
-    }
-
-    /**
-     * @param CodeFactory $factory
-     */
-    public static function setFactory(CodeFactory $factory)
-    {
-        self::$factory = $factory;
-    }
-
-    /**
-     * @return CodeFactory
-     * @throws \Exception
-     */
-    public static function getFactory(): CodeFactory
-    {
-        if (is_null(self::$factory)) {
-            throw new \Exception("Node cannot find a language factory");
-        }
-
-        return self::$factory;
-    }
-
-    public static function create($nodeName, ...$arguments): Node
-    {
-        return self::getFactory()->create($nodeName, $arguments);
-    }
 
     /**
      * @return string
@@ -160,7 +116,7 @@ class Node
         if (!is_null($this->parent)) {
             $this->parent->setPlace($this, $name);
         } else {
-            throw new \Exception("Trying to set a new name '$name' to node without parent");
+            throw new \LogicException("Trying to set a new name '$name' to node without parent");
         }
 
         return $this;
@@ -168,8 +124,7 @@ class Node
 
     protected function appendNode($name, $arguments): Node
     {
-        // Call to CodeFactory::create()
-        $node = self::getFactory()->create($name, $arguments);
+        $node = Factory::create($name, $arguments);
 
         return $this->appendContents($node);
     }
@@ -213,7 +168,7 @@ class Node
                 return $this->appendNode($name, $arguments);
                 break;
             default:
-                cdt_fatal_error("Unexpected method '$name' on '" . __CLASS__ . "'");
+                throw new \LogicException("Unexpected method '$name' on '" . __CLASS__ . "'");
         }
     }
 
@@ -232,7 +187,7 @@ class Node
         }
     }
 
-    protected function dumpNode($node)
+    protected function dumpNode(Node $node)
     {
         if (is_null($node))
             return;
@@ -256,24 +211,26 @@ class Node
         $this->parent = $parent;
     }
 
+    // --- Buffer proxy operations
+
     protected function put($line = "", $newline = true)
     {
-        self::$buffer->put($line, $newline);
+        Buffer::put($line, $newline);
     }
 
     protected function write($text = "", $newline = true)
     {
-        self::$buffer->write($text, $newline);
+        Buffer::write($text, $newline);
     }
 
     protected function tab($inc = 1)
     {
-        self::$buffer->incColumn($inc);
+        Buffer::incColumn($inc);
     }
 
     protected function untab($dec = 1)
     {
-        self::$buffer->decColumn($dec);
+        Buffer::decColumn($dec);
     }
 
     protected function emptyline()

@@ -6,10 +6,10 @@
  * Time: 10:52
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Expression;
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Expression;
+use ItiCps\Code\Node;
 
 class CDo extends Node
 {
@@ -42,7 +42,9 @@ class CDo extends Node
 
         $this->put("do {");
         $this->tab();
+
         parent::dump();
+
         $this->untab();
         $this->put("} while ({$condition});");
     }

@@ -6,9 +6,9 @@
  * Time: 12:44
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
-use ItiCps\Support\Str;
+use ItiCps\Utilities\Str;
 
 class TSTypedElement extends TSNamedElement
 {

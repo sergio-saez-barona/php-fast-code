@@ -6,10 +6,10 @@
  * Time: 17:34
  */
 
-namespace ItiCps\Support\Code\Php;
+namespace ItiCps\Code\Php;
 
 
-use ItiCps\Support\Code\NewLine;
+use ItiCps\Code\NewLine;
 
 class PhpClass extends PhpNode
 {

@@ -6,9 +6,9 @@
  * Time: 17:10
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Expression;
+use ItiCps\Code\Expression;
 
 class CVarDecl extends CSentence
 {

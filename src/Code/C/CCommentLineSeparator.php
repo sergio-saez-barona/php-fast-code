@@ -6,7 +6,7 @@
  * Time: 19:37
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
 
 class CCommentLineSeparator extends CCommentLine

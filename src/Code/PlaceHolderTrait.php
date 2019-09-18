@@ -6,18 +6,30 @@
  * Time: 15:19
  */
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Code;
+
+use ItiCps\Code\Contracts\PlaceHolderInterface;
 
 trait PlaceHolderTrait
 {
     private $places = [];
 
-    public function at($name)
+    /**
+     * @param string $name
+     * @return mixed
+     * @throws \Exception
+     */
+    public function at(string $name)
     {
         return $this->getPlace($name);
     }
 
-    public function getPlace($name)
+    /**
+     * @param string $name
+     * @return mixed
+     * @throws \Exception
+     */
+    public function getPlace(string $name)
     {
         if (isset($this->places[$name])) {
             return $this->places[$name];
@@ -26,12 +38,18 @@ trait PlaceHolderTrait
 
             // Hierarchical place name
             return $this->getPlace($path[0])->getPlace($path[1]);
+        } else {
+            throw new \Exception("Invalid node with name '$name'");
         }
-
-        throw new \Exception("Invalid node with name '$name'");
     }
 
-    public function setPlace(Node $node, $name, $modifyPlaceName = true)
+    /**
+     * @param Node $node
+     * @param string $name
+     * @param bool $modifyPlaceName
+     * @throws \Exception
+     */
+    public function setPlace(Node $node, string $name, bool $modifyPlaceName = true)
     {
         if ($node instanceof Node) {
             if (!is_null($name) && !isset($this->places[$name])) {

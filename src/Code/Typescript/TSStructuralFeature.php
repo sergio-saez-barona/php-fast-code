@@ -6,7 +6,7 @@
  * Time: 16:41
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
 
 class TSStructuralFeature extends TSTypedElement

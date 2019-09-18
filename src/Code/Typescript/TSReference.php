@@ -6,7 +6,7 @@
  * Time: 12:44
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
 
 class TSReference extends TSStructuralFeature

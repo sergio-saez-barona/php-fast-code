@@ -1,20 +1,19 @@
 <?php
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Code;
 
-
-use ItiCps\Support\Str;
+use ItiCps\Utilities\Str;
 
 class FinalNode extends Node
 {
     public function add($node, ...$arguments): Node
     {
-        throw \Exception("{$this->nodeName} nodes cannot have any nested content");
+        throw new \LogicException("{$this->nodeName} nodes cannot have any nested content");
     }
 
     public function addString(string $str): Node
     {
-        throw \Exception("{$this->nodeName} nodes cannot have any nested content");
+        throw new \LogicException("{$this->nodeName} nodes cannot have any nested content");
     }
 
 }

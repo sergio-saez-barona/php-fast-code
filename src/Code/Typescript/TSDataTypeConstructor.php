@@ -6,7 +6,7 @@
  * Time: 10:42
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
 class TSDataTypeConstructor extends TSNode
 {

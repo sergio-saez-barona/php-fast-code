@@ -6,9 +6,9 @@
  * Time: 18:26
  */
 
-namespace ItiCps\Support\Code\Php;
+namespace ItiCps\Code\Php;
 
-use ItiCps\Support\Code\Expression;
+use ItiCps\Code\Expression;
 
 class PhpParameter extends Expression
 {

@@ -6,11 +6,11 @@
  * Time: 18:13
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Expression;
-use ItiCps\Support\Code\Node;
-use ItiCps\Support\Code\FinalNode;
+use ItiCps\Code\Expression;
+use ItiCps\Code\Node;
+use ItiCps\Code\FinalNode;
 
 class CSwitch extends FinalNode
 {
@@ -26,12 +26,12 @@ class CSwitch extends FinalNode
 
         $this->expression = $expression;
 
-        $defaultHeader = Node::create("block");
+        $defaultHeader = Factory::create("block");
         $defaultHeader->addUntab();
         $defaultHeader->addString("default:");
         $defaultHeader->addTab();
 
-        $default = Node::create("block");
+        $default = Factory::create("block");
         $default->setHeader($defaultHeader, true);
 
         $this->setPlace($default, "default");

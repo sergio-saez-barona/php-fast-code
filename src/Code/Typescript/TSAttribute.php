@@ -6,7 +6,7 @@
  * Time: 12:39
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
 
 class TSAttribute extends TSStructuralFeature

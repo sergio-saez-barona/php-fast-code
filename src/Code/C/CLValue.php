@@ -6,10 +6,10 @@
  * Time: 17:04
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Expression;
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Expression;
+use ItiCps\Code\Node;
 
 class CLValue extends CSentence
 {

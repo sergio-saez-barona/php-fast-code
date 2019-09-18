@@ -1,8 +1,9 @@
 <?php
 
-namespace ItiCps\Support\Code\Plain;
+namespace ItiCps\Code\Plain;
 
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Node;
+use ItiCps\Support\Facades\Log;
 
 class Directory extends Node
 {
@@ -31,6 +32,7 @@ class Directory extends Node
     /**
      * @param Node $node
      * @return Node
+     * @throws \Exception
      */
     protected function appendContents(Node $node): Node
     {
@@ -41,6 +43,9 @@ class Directory extends Node
         return parent::appendContents($node);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function dump()
     {
         $this->cwd = getcwd();
@@ -50,18 +55,18 @@ class Directory extends Node
             if (!$rc && !is_dir($this->name)) {
                 throw new \Exception("Directory '{$this->name}' cannot be created in '{$this->cwd}'");
             }
-            cdt_info("New directory '{$this->name}'");
+            Log::info("New directory '{$this->name}'");
         } else {
-            cdt_info("Directory '{$this->name}' already exists");
+            Log::info("Directory '{$this->name}' already exists");
         }
 
         chdir($this->name);
 
-        cdt_tab_inc();
+        Log::incTab();
 
         parent::dump();
 
-        cdt_tab_dec();
+        Log::decTab();
 
         chdir($this->cwd);
     }

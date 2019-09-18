@@ -6,11 +6,15 @@
  * Time: 10:59
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Expression;
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Expression;
+use ItiCps\Code\Node;
 
+/**
+ * Class CFor
+ * @package ItiCps\Code\C
+ */
 class CFor extends Node
 {
     private $init;

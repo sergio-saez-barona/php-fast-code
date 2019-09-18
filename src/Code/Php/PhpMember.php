@@ -6,10 +6,10 @@
  * Time: 17:57
  */
 
-namespace ItiCps\Support\Code\Php;
+namespace ItiCps\Code\Php;
 
 
-use ItiCps\Support\Code\C\CVarDecl;
+use ItiCps\Code\C\CVarDecl;
 
 class PhpMember extends CVarDecl
 {

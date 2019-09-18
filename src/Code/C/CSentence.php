@@ -6,10 +6,10 @@
  * Time: 16:58
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Expression;
-use ItiCps\Support\Code\FinalNode;
+use ItiCps\Code\Expression;
+use ItiCps\Code\FinalNode;
 
 class CSentence extends FinalNode
 {

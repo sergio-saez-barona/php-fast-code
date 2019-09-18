@@ -6,10 +6,10 @@
  * Time: 16:54
  */
 
-namespace ItiCps\Support\Code\Php;
+namespace ItiCps\Code\Php;
 
 
-use ItiCps\Support\Code\C\CNode;
+use ItiCps\Code\C\CNode;
 
 class PhpNode extends CNode
 {

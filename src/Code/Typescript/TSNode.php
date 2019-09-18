@@ -6,10 +6,10 @@
  * Time: 13:16
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
 
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Node;
 
 class TSNode extends Node
 {

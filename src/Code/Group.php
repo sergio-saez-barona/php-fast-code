@@ -6,8 +6,9 @@
  * Time: 15:42
  */
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Code;
 
+use ItiCps\Code\Contracts\PlaceHolderInterface;
 
 /**
  * Class Group
@@ -16,13 +17,19 @@ namespace ItiCps\Support\Code;
  *   It allows the user to access the nodes using place names different from the original ones.
  *   Node hierarchy and original place names are not modified.
  *
- * @package ItiCps\Support\Code
+ * @package ItiCps\Code
  */
-class Group
+class Group implements PlaceHolderInterface
 {
     use  PlaceHolderTrait;
 
-    public function link(Node $node, $name): Group
+    /**
+     * @param Node $node
+     * @param string $name
+     * @return Group
+     * @throws \Exception
+     */
+    public function link(Node $node, string $name): Group
     {
         $this->setPlace($node, $name, false);
 

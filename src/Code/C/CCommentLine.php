@@ -6,9 +6,9 @@
  * Time: 19:37
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\FinalNode;
+use ItiCps\Code\FinalNode;
 
 class CCommentLine extends FinalNode
 {

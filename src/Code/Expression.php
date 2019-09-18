@@ -1,6 +1,6 @@
 <?php
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Code;
 
 
 abstract class Expression

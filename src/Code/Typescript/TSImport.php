@@ -6,12 +6,12 @@
  * Time: 10:29
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
 
 use ItiCps\Model\Classifier;
 use ItiCps\Model\Package;
-use ItiCps\Support\Str;
+use ItiCps\Utilities\Str;
 
 class TSImport extends TSNode
 {

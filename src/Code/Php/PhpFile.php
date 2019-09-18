@@ -6,10 +6,10 @@
  * Time: 17:29
  */
 
-namespace ItiCps\Support\Code\Php;
+namespace ItiCps\Code\Php;
 
 
-use ItiCps\Support\Code\C\CFile;
+use ItiCps\Code\C\CFile;
 
 class PhpFile extends CFile
 {

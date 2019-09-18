@@ -6,10 +6,11 @@
  * Time: 10:03
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Expression;
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Expression;
+use ItiCps\Code\Node;
+use ItiCps\Code\Facades\Factory;
 
 class CIf extends Node
 {
@@ -18,6 +19,7 @@ class CIf extends Node
     /**
      * CIf constructor.
      * @param $condition
+     * @throws \Exception
      */
     public function __construct($condition)
     {
@@ -25,9 +27,10 @@ class CIf extends Node
 
         $this->condition = $condition;
 
-        $else = Node::create("block");
+        /** @var Node $else */
+        $else = Factory::create("block");
 
-        $elseHeader = Node::create("block");
+        $elseHeader = Factory::create("block");
         $elseHeader->addUntab();
         $elseHeader->addString("} else {");
         $elseHeader->addTab();
@@ -47,6 +50,9 @@ class CIf extends Node
         return $this;
     }
 
+    /**
+     * @throws \Exception
+     */
     public function dump()
     {
         $condition = Expression::string($this->condition);

@@ -6,10 +6,12 @@
  * Time: 12:35
  */
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Code;
 
 
-class CodeFactory
+use ItiCps\Code\Contracts\FactoryInterface;
+
+class CodeFactory implements FactoryInterface
 {
     private $lang;
     private $repository = [];

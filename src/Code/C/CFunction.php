@@ -6,9 +6,9 @@
  * Time: 19:43
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Node;
 
 class CFunction extends Node
 {
@@ -42,7 +42,7 @@ class CFunction extends Node
 
     public function addParameter($name, $type = "")
     {
-        $parameter = Node::create("parameter", $name, $type);
+        $parameter = Factory::create("parameter", $name, $type);
         $this->parameters[] = $parameter;
 
         return $parameter;

@@ -6,9 +6,9 @@
  * Time: 10:27
  */
 
-namespace ItiCps\Support\Code\Plain;
+namespace ItiCps\Code\Plain;
 
-use ItiCps\Support\Code\FinalNode;
+use ItiCps\Code\FinalNode;
 
 class Untab extends FinalNode
 {

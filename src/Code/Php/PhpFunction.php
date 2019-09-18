@@ -6,7 +6,7 @@
  * Time: 18:18
  */
 
-namespace ItiCps\Support\Code\Php;
+namespace ItiCps\Code\Php;
 
 
 class PhpFunction extends PhpNode

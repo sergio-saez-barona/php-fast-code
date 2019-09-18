@@ -6,7 +6,7 @@
  * Time: 11:58
  */
 
-namespace ItiCps\Support\Code;
+namespace ItiCps\Code;
 
 
 class StringNode extends FinalNode

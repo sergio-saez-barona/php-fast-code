@@ -6,9 +6,9 @@
  * Time: 12:39
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Node;
 
 class TSClass extends TSNamedElement
 {

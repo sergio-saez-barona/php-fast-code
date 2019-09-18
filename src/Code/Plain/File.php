@@ -1,18 +1,20 @@
 <?php
 
-namespace ItiCps\Support\Code\Plain;
+namespace ItiCps\Code\Plain;
 
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\Node;
+use ItiCps\Support\Facades\Log;
 
 class File extends Node
 {
+    /** @var string */
     private $filename;
 
     /**
      * File constructor.
      * @param $filename
      */
-    public function __construct($filename)
+    public function __construct(string $filename)
     {
         parent::__construct();
 
@@ -22,15 +24,15 @@ class File extends Node
     /**
      * @return string
      */
-    public function getFilename()
+    public function getFilename(): string
     {
         return $this->filename;
     }
 
     public function dump()
     {
-        cdt_info("Opening file: '{$this->filename}'");
-        cdt_tab_inc();
+        Log::info("Opening file: '{$this->filename}'");
+        Log::incTab();
 
         ob_start();
 
@@ -38,8 +40,8 @@ class File extends Node
 
         file_put_contents($this->filename, ob_get_clean());
 
-        cdt_tab_dec();
-        cdt_info("Closing file: '{$this->filename}'");
+        Log::decTab();
+        Log::info("Closing file: '{$this->filename}'");
     }
 
 }

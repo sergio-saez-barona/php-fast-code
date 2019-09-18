@@ -6,10 +6,10 @@
  * Time: 19:03
  */
 
-namespace ItiCps\Support\Code\C;
+namespace ItiCps\Code\C;
 
-use ItiCps\Support\Code\FinalNode;
-use ItiCps\Support\Code\Node;
+use ItiCps\Code\FinalNode;
+use ItiCps\Code\Node;
 
 class CCommentBlock extends FinalNode
 {

@@ -6,7 +6,7 @@
  * Time: 20:15
  */
 
-namespace ItiCps\Support\Code\Typescript;
+namespace ItiCps\Code\Typescript;
 
 
 class TSClassConstructor extends TSNode

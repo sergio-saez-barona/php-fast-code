@@ -6,7 +6,7 @@
  * Time: 18:48
  */
 
-namespace ItiCps\Support\Code\Php;
+namespace ItiCps\Code\Php;
 
 
 trait VisibilityTrait
