@@ -12,6 +12,10 @@ use ItiCps\Code\Expression;
 use ItiCps\Code\Node;
 use ItiCps\Code\Facades\Factory;
 
+/**
+ * Class CIf
+ * @package ItiCps\Code\C
+ */
 class CIf extends Node
 {
     private $condition;
@@ -28,9 +32,9 @@ class CIf extends Node
         $this->condition = $condition;
 
         /** @var Node $else */
-        $else = Factory::create("block");
+        $else = Factory::createBlock();
 
-        $elseHeader = Factory::create("block");
+        $elseHeader = Factory::createBlock();
         $elseHeader->addUntab();
         $elseHeader->addString("} else {");
         $elseHeader->addTab();
@@ -41,7 +45,8 @@ class CIf extends Node
     }
 
     /**
-     * @param null $condition
+     * @param mixed $condition
+     * @return CIf
      */
     public function setCondition($condition): CIf
     {

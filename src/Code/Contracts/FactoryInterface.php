@@ -8,5 +8,5 @@ interface FactoryInterface
 {
     public function getLang(): string;
 
-    public function create(string $nodeName, $arguments): Node;
+    public function create(string $nodeName, ...$arguments): Node;
 }

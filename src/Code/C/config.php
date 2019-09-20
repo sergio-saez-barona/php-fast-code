@@ -20,5 +20,7 @@ return [
 
         "function" => \ItiCps\Code\C\CFunction::class,
         "parameter" => \ItiCps\Code\C\CParameter::class,
+
+        "c-file" => ItiCps\Code\C\CFile::class,
     ],
 ];

@@ -14,9 +14,17 @@ class CCommentLineSeparator extends CCommentLine
     /**
      * CCommentLineSeparator constructor.
      * @param $line
+     * @param int $width
      */
-    public function __construct($line)
+    public function __construct(string $line, $width = 0)
     {
-        parent::__construct("*** {$line} ***");
+        $str = "*** {$line} ";
+        if ($width == 0) {
+            $str .= "***";
+        } else {
+            $str .= str_repeat("*", $width - strlen($str));
+        }
+
+        parent::__construct($str, true, true);
     }
 }

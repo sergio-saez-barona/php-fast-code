@@ -12,13 +12,18 @@ class File extends Node
 
     /**
      * File constructor.
-     * @param $filename
+     * @param string $filename
+     * @param string $extension
      */
-    public function __construct(string $filename)
+    public function __construct(string $filename, string $extension = "")
     {
         parent::__construct();
 
-        $this->filename = $filename;
+        if ($extension == "") {
+            $this->filename = $filename;
+        } else {
+            $this->filename = "{$filename}.{$extension}";
+        }
     }
 
     /**

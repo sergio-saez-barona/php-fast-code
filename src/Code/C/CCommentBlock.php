@@ -14,15 +14,19 @@ use ItiCps\Code\Node;
 class CCommentBlock extends FinalNode
 {
 
+    private $docFormat = false;
     private $lines = [];
 
     /**
      * CCommentNode constructor.
-     * @param $line
+     * @param string|null $line
+     * @param bool $docFormat
      */
-    public function __construct($line = null)
+    public function __construct(string $line = null, bool $docFormat = false)
     {
         parent::__construct();
+
+        $this->docFormat = $docFormat;
 
         if (!is_null($line)) {
             $this->addLine($line);
@@ -48,7 +52,7 @@ class CCommentBlock extends FinalNode
 
     public function dump()
     {
-        $this->put("/*");
+        $this->put("/*" . ($this->docFormat) ? "*" : "");
         foreach ($this->lines as $line) {
             $line = rtrim($line);
             $this->put(" * {$line}");

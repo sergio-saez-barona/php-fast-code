@@ -10,8 +10,9 @@ use ItiCps\Support\Facades\Facade;
  * Class Factory
  * @package ItiCps\Code\Facades
  *
- * @method getLang(): string;
- * @method create(string $nodeName, $arguments): Node;
+ * @method static getLang(): string;
+ * @method static create(string $nodeName, ...$arguments): Node;
+ * @method static createBlock()
  */
 class Factory extends Facade
 {
@@ -24,4 +25,5 @@ class Factory extends Facade
     {
         return FactoryInterface::class;
     }
+
 }

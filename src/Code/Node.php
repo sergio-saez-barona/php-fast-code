@@ -124,7 +124,7 @@ class Node implements PlaceHolderInterface
 
     protected function appendNode($name, $arguments): Node
     {
-        $node = Factory::create($name, $arguments);
+        $node = Factory::create($name, ...$arguments);
 
         return $this->appendContents($node);
     }

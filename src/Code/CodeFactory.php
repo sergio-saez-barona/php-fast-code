@@ -10,6 +10,7 @@ namespace ItiCps\Code;
 
 
 use ItiCps\Code\Contracts\FactoryInterface;
+use ItiCps\Utilities\Str;
 
 class CodeFactory implements FactoryInterface
 {
@@ -41,16 +42,39 @@ class CodeFactory implements FactoryInterface
         $this->lang = $lang;
     }
 
-    public function create(string $nodeName, $arguments): Node
+    public function create(string $nodeName, ...$arguments): Node
     {
         if (!array_key_exists($nodeName, $this->repository)) {
             throw new \LogicException("Node '$nodeName' does not exist in language '{$this->lang}'");
         }
         $className = $this->repository[$nodeName];
 
+        /** @var Node $node */
         $node = new $className(...$arguments);
         $node->setNodeName($nodeName);
 
         return $node;
+    }
+
+    /**
+     * @param $methodName
+     * @param $arguments
+     * @return Node|mixed|null
+     *
+     * @throws \Exception
+     */
+    public function __call($methodName, $arguments)
+    {
+        preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $methodName, $match);
+
+        @list(, $method, $first) = $match;
+        $name = Str::capsCase2Slug($first);
+        switch ($method) {
+            case "create":
+                return $this->create($name, ...$arguments);
+                break;
+            default:
+                throw new \LogicException("Unexpected method '$name' on '" . __CLASS__ . "'");
+        }
     }
 }

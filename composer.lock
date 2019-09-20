@@ -12,7 +12,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.iti.upv.es:cps/repositories/app-support.git",
-                "reference": "ca1d86bb4d430babd3e8bd9a5a9c3fff727ff08c"
+                "reference": "ef6c12373ad384860f96606b56a625ec44e37f1c"
             },
             "require": {
                 "php": "^7.2",
@@ -31,7 +31,7 @@
                     "ItiCps\\Utilities\\": "src/Utilities"
                 }
             },
-            "time": "2019-09-16T22:34:16+00:00"
+            "time": "2019-09-19T20:37:32+00:00"
         },
         {
             "name": "psr/log",
