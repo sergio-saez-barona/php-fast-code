@@ -8,10 +8,11 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Expression;
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
 
-class CDo extends Node
+class CDo extends TextBlock
 {
     private $condition;
 
@@ -21,13 +22,12 @@ class CDo extends Node
      */
     public function __construct($condition)
     {
-        parent::__construct();
-
         $this->condition = $condition;
     }
 
     /**
-     * @param null $condition
+     * @param mixed $condition
+     * @return CDo
      */
     public function setCondition($condition): CDo
     {
@@ -40,13 +40,13 @@ class CDo extends Node
     {
         $condition = Expression::string($this->condition);
 
-        $this->put("do {");
-        $this->tab();
+        Buffer::put("do {");
+        Buffer::tab();
 
         parent::dump();
 
-        $this->untab();
-        $this->put("} while ({$condition});");
+        Buffer::untab();
+        Buffer::put("} while ({$condition});");
     }
 
 }

@@ -1,8 +1,17 @@
 <?php
+/*
+ * php-fast-code
+ * @file: CLangSupport.php
+ * @author: ssaez
+ */
 
-return [
-    "extends" => "plain",
-    "factory" => [
+namespace ItiCps\Code\C;
+
+use ItiCps\Code\Facades\Code;
+
+class CLangSupport
+{
+    private $constructs = [
         "comment-line" => \ItiCps\Code\C\CCommentLine::class,
         "comment-line-sep" => \ItiCps\Code\C\CCommentLineSeparator::class,
         "comment-block" => \ItiCps\Code\C\CCommentBlock::class,
@@ -21,6 +30,12 @@ return [
         "function" => \ItiCps\Code\C\CFunction::class,
         "parameter" => \ItiCps\Code\C\CParameter::class,
 
-        "c-file" => ItiCps\Code\C\CFile::class,
-    ],
-];
+        "c-file" => \ItiCps\Code\C\CFile::class,
+    ];
+
+    public function __construct()
+    {
+        Code::addLanguage("c", $this->constructs);
+    }
+
+}

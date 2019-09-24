@@ -6,7 +6,7 @@
  * Time: 15:19
  */
 
-namespace ItiCps\Code;
+namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Contracts\PlaceHolderInterface;
 
@@ -19,7 +19,7 @@ trait PlaceHolderTrait
      * @return mixed
      * @throws \Exception
      */
-    public function at(string $name)
+    public function at(string $name): Node
     {
         return $this->getPlace($name);
     }

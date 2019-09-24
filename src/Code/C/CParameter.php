@@ -9,7 +9,7 @@
 namespace ItiCps\Code\C;
 
 
-use ItiCps\Code\Expression;
+use ItiCps\Code\Core\Expression;
 
 class CParameter extends Expression
 {

@@ -13,7 +13,7 @@ class Buffer implements BufferInterface
     /**
      * @return int
      */
-    public function getTabSize()
+    public function getTabSize(): int
     {
         return $this->tabSize;
     }
@@ -26,12 +26,12 @@ class Buffer implements BufferInterface
         $this->tabSize = $tabSize;
     }
 
-    public function incColumn($inc = 1)
+    public function tab($inc = 1)
     {
         $this->column += $inc;
     }
 
-    public function decColumn($dec = 1)
+    public function untab($dec = 1)
     {
         $this->column -= $dec;
 
@@ -68,4 +68,14 @@ class Buffer implements BufferInterface
     {
         echo $input . (($newline) ? "\n" : "");
     }
+
+    /**
+     * Writes an empty line
+     */
+    public function emptyline()
+    {
+        echo "\n";
+    }
+
+
 }

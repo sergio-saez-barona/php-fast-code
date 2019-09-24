@@ -6,7 +6,7 @@
  * Time: 15:42
  */
 
-namespace ItiCps\Code;
+namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Contracts\PlaceHolderInterface;
 

@@ -14,10 +14,21 @@ use ItiCps\Code\Contracts\FactoryInterface;
 
 class CodeManager implements CodeInterface
 {
-    private $configFile = __DIR__ . "/config.php";
-    private $languages = [];
     private $factories = [];
     private $currentLanguage = "";
+
+    private $languages = [
+        "core" => [
+            "file" => \ItiCps\Code\Core\File::class,
+            "directory" => \ItiCps\Code\Core\Directory::class,
+
+            "new-line" => \ItiCps\Code\Core\NewLine::class,
+            "tab" => \ItiCps\Code\Core\Tab::class,
+            "untab" => \ItiCps\Code\Core\Untab::class,
+
+            "block" => \ItiCps\Code\Core\TextBlock::class,
+        ]
+    ];
 
     /**
      * CodeManager constructor.
@@ -26,22 +37,14 @@ class CodeManager implements CodeInterface
     {
         // Facades registration
         app()->singleton(BufferInterface::class, Buffer::class);
+    }
 
-        foreach (require($this->configFile) as $lang => $langConfig) {
-            $config = require($langConfig);
-            $info = [];
-            if (array_key_exists("extends", $config)) {
-                $info["extends"] = $config["extends"];
-            }
-            if (!array_key_exists("factory", $config)) {
-                throw new \LogicException("Invalid language '$lang' configuration. A factory description is required");
-            }
-
-            $info["factory"] = $config["factory"];
-
-            $this->setLanguageInfo($lang, $info);
-        }
-
+    /**
+     * @return string
+     */
+    public function getCurrentLanguage(): string
+    {
+        return $this->currentLanguage;
     }
 
     /**
@@ -60,14 +63,6 @@ class CodeManager implements CodeInterface
     }
 
     /**
-     * @return string
-     */
-    public function getCurrentLanguage(): string
-    {
-        return $this->currentLanguage;
-    }
-
-    /**
      * @param $lang
      * @return CodeFactory
      */
@@ -75,7 +70,7 @@ class CodeManager implements CodeInterface
     {
         if (!array_key_exists($lang, $this->factories)) {
             // CodeFactory has to be created
-            $repository = $this->getLanguageRepository($lang);
+            $repository = $this->getLanguageConstructs($lang);
 
             $this->factories[$lang] = new CodeFactory($lang, $repository);
         }
@@ -84,10 +79,10 @@ class CodeManager implements CodeInterface
     }
 
     /**
-     * @param string $lang
+     * @param $lang
      * @return mixed
      */
-    private function getLanguageInfo(string $lang)
+    private function getLanguageConstructs($lang)
     {
         if (!array_key_exists($lang, $this->languages)) {
             throw new \LogicException("Support for language '$lang' does not exist!");
@@ -98,38 +93,18 @@ class CodeManager implements CodeInterface
 
     /**
      * @param string $lang
-     * @param array $info
+     * @param array $constructs
+     * @param string $extends
      */
-    private function setLanguageInfo(string $lang, array $info)
+    public function addLanguage(string $lang, array $constructs, string $extends = "core")
     {
         if (array_key_exists($lang, $this->languages)) {
             throw new \LogicException("Support for language '$lang' already registered!");
         }
 
-        $this->languages[$lang] = $info;
-    }
+        $constructs += $this->getLanguageConstructs($extends);
 
-    /**
-     * @param $lang
-     * @param array $used
-     * @return mixed
-     */
-    private function getLanguageRepository($lang, $used = [])
-    {
-        $config = $this->getLanguageInfo($lang);
-
-        if (isset($used[$lang]) and $used[$lang]) {
-            throw new \LogicException("Invalid language '$lang' configuration. Recursive extension!");
-        }
-
-        $repository = $config["factory"];
-        $used[$lang] = true;
-        if (array_key_exists("extends", $config)) {
-            // Left side array has preference on merge
-            $repository += $this->getLanguageRepository($config["extends"], $used);
-        }
-
-        return $repository;
+        $this->languages[$lang] = $constructs;
     }
 
 }

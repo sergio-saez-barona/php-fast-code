@@ -6,14 +6,14 @@
  * Time: 10:26
  */
 
-namespace ItiCps\Code\Plain;
+namespace ItiCps\Code\Core;
 
-use ItiCps\Code\FinalNode;
+use ItiCps\Code\Facades\Buffer;
 
-class Tab extends FinalNode
+class Tab extends Text
 {
     public function dump()
     {
-        $this->tab();
+        Buffer::tab();
     }
 }

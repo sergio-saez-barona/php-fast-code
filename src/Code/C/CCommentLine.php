@@ -8,9 +8,10 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\FinalNode;
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
 
-class CCommentLine extends FinalNode
+class CCommentLine extends Text
 {
     private $line;
     /**
@@ -30,8 +31,6 @@ class CCommentLine extends FinalNode
      */
     public function __construct(string $line, bool $blockComments = false, bool $bottomEmptyLine = false)
     {
-        parent::__construct();
-
         $this->line = trim($line);
         $this->blockComments = $blockComments;
         $this->bottomEmptyLine = $bottomEmptyLine;
@@ -44,9 +43,9 @@ class CCommentLine extends FinalNode
         $suffix = ($this->blockComments) ? "" : "*/";
         $suffix .= (substr($this->line, -1, 1) == "*") ? "" : " ";
 
-        $this->put("{$prefix}{$this->line}{$suffix}");
+        Buffer::put("{$prefix}{$this->line}{$suffix}");
         if ($this->bottomEmptyLine) {
-            $this->emptyline();
+            Buffer::emptyline();
         }
     }
 

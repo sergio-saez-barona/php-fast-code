@@ -8,8 +8,8 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Expression;
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\Node;
 
 class CLValue extends CSentence
 {

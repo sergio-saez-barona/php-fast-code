@@ -8,7 +8,7 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Node;
 
 class CFunction extends Node
 {
@@ -23,8 +23,6 @@ class CFunction extends Node
      */
     public function __construct($name, $functionDefinition = false)
     {
-        parent::__construct();
-
         $this->name = $name;
         $this->hasBody = $functionDefinition;
     }
@@ -63,34 +61,34 @@ class CFunction extends Node
             return;
 
         if ($multiline) {
-            $this->tab();
+            Buffer::tab();
         }
 
         $list = [];
         foreach ($this->parameters as $parameter) {
             $list[] = $parameter->toString();
         }
-        $this->put(implode(($multiline) ? ",\n" : ", ", $list), $multiline);
+        Buffer::put(implode(($multiline) ? ",\n" : ", ", $list), $multiline);
 
         if ($multiline) {
-            $this->untab();
+            Buffer::untab();
         }
     }
 
     public function dump()
     {
-        $this->put("{$this->return} {$this->name} (", (count($this->parameters) > 0));
-        $this->putParameters($this->hasBody);
+        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0));
+        Buffer::putParameters($this->hasBody);
         if ($this->hasBody) {
-            $this->put(") {");
-            $this->tab();
+            Buffer::put(") {");
+            Buffer::tab();
 
             parent::dump();
 
-            $this->untab();
-            $this->put("} /* end {$this->name} */");
+            Buffer::untab();
+            Buffer::put("} /* end {$this->name} */");
         } else {
-            $this->put(");");
+            Buffer::put(");");
         }
     }
 

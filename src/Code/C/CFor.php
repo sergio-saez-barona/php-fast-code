@@ -8,14 +8,15 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Expression;
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
 
 /**
  * Class CFor
  * @package ItiCps\Code\C
  */
-class CFor extends Node
+class CFor extends TextBlock
 {
     private $init;
     private $condition;
@@ -29,15 +30,14 @@ class CFor extends Node
      */
     public function __construct($init, $condition, $step)
     {
-        parent::__construct();
-
         $this->init = $init;
         $this->condition = $condition;
         $this->step = $step;
     }
 
     /**
-     * @param null $init
+     * @param mixed $init
+     * @return CFor
      */
     public function setInit($init): CFor
     {
@@ -48,6 +48,7 @@ class CFor extends Node
 
     /**
      * @param mixed $condition
+     * @return CFor
      */
     public function setCondition($condition): CFor
     {
@@ -58,6 +59,7 @@ class CFor extends Node
 
     /**
      * @param mixed $step
+     * @return CFor
      */
     public function setStep($step): CFor
     {
@@ -72,13 +74,13 @@ class CFor extends Node
         $condition = Expression::string($this->condition);
         $step = Expression::string($this->step);
 
-        $this->put("for ({$init}; {$condition}; {$step}) {");
-        $this->tab();
+        Buffer::put("for ({$init}; {$condition}; {$step}) {");
+        Buffer::tab();
 
         parent::dump();
 
-        $this->untab();
-        $this->put("}");
+        Buffer::untab();
+        Buffer::put("}");
     }
 
 }

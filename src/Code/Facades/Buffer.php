@@ -11,10 +11,11 @@ use ItiCps\Support\Facades\Facade;
  *
  * @method static getTabSize(): int;
  * @method static setTabSize(int $tabSize);
- * @method static incColumn(int $inc = 1);
- * @method static decColumn(int $dec = 1);
+ * @method static tab(int $inc = 1);
+ * @method static untab(int $dec = 1);
  * @method static put(string $input, bool $newline = true);
  * @method static write(string $input, bool $newline = true);
+ * @method static emptyline();
  */
 class Buffer extends Facade
 {

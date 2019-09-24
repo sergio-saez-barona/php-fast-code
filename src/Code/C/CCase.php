@@ -8,9 +8,10 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
 
-class CCase extends Node
+class CCase extends TextBlock
 {
     private $labels = [];
 
@@ -20,12 +21,10 @@ class CCase extends Node
      */
     public function __construct($label)
     {
-        parent::__construct();
-
         $this->addLabel($label);
     }
 
-    public function addLabel($label): CCase
+    public function addLabel(string $label): CCase
     {
         $this->labels[] = $label;
 
@@ -34,15 +33,15 @@ class CCase extends Node
 
     public function dump()
     {
-        $this->untab();
+        Buffer::untab();
         foreach ($this->labels as $label) {
-            $this->put("case {$label}:");
+            Buffer::put("case {$label}:");
         }
-        $this->tab();
+        Buffer::tab();
 
         parent::dump();
 
-        $this->put("break;");
+        Buffer::put("break;");
     }
 
 }

@@ -1,11 +1,10 @@
 <?php
 
-namespace ItiCps\Code\Plain;
+namespace ItiCps\Code\Core;
 
-use ItiCps\Code\Node;
 use ItiCps\Support\Facades\Log;
 
-class File extends Node
+class File extends Block
 {
     /** @var string */
     private $filename;
@@ -17,8 +16,6 @@ class File extends Node
      */
     public function __construct(string $filename, string $extension = "")
     {
-        parent::__construct();
-
         if ($extension == "") {
             $this->filename = $filename;
         } else {
@@ -32,6 +29,20 @@ class File extends Node
     public function getFilename(): string
     {
         return $this->filename;
+    }
+
+    /**
+     * @param Node $node
+     * @return Node
+     * @throws \Exception
+     */
+    protected function appendContents(Node $node): Node
+    {
+        if (!($node instanceof Text or $node instanceof TextBlock)) {
+            throw new \LogicException("You only can add Text or TextBlocks into a File node");
+        }
+
+        return parent::appendContents($node);
     }
 
     public function dump()

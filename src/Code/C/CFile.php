@@ -5,8 +5,8 @@ namespace ItiCps\Code\C;
 
 
 use ItiCps\Code\Facades\Factory;
-use ItiCps\Code\Node;
-use ItiCps\Code\Plain\File;
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\File;
 use ItiCps\Support\Facades\Config;
 
 class CFile extends File
@@ -20,7 +20,7 @@ class CFile extends File
         parent::__construct($name, "c");
 
         $this->addHeader();
-        $this->emptyline();
+        Buffer::emptyline();
         $this->addSections();
     }
 

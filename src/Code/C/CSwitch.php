@@ -8,11 +8,14 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Expression;
-use ItiCps\Code\Node;
-use ItiCps\Code\FinalNode;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\Factory;
 
-class CSwitch extends FinalNode
+
+class CSwitch extends TextBlock
 {
     private $expression;
 
@@ -22,16 +25,17 @@ class CSwitch extends FinalNode
      */
     public function __construct($expression)
     {
-        parent::__construct();
 
         $this->expression = $expression;
 
-        $defaultHeader = Factory::create("block");
+        /** @var TextBlock $defaultHeader */
+        $defaultHeader = Factory::createTextBlock();
         $defaultHeader->addUntab();
         $defaultHeader->addString("default:");
         $defaultHeader->addTab();
 
-        $default = Factory::create("block");
+        /** @var TextBlock $default */
+        $default = Factory::createTextBlock();
         $default->setHeader($defaultHeader, true);
 
         $this->setPlace($default, "default");
@@ -48,29 +52,33 @@ class CSwitch extends FinalNode
         return $this;
     }
 
-    protected function appendContents($node)
-    {
-        if (!$node instanceof CCase) {
-            throw new \Exception("'Switch' nodes only accept 'Case' nodes");
-        }
-
-        return parent::appendContents($node);
-    }
-
-
     public function dump()
     {
         $expression = Expression::string($this->expression);
 
-        $this->put("switch ({$expression}) {");
-        $this->tab(2);
+        Buffer::put("switch ({$expression}) {");
+        Buffer::tab(2);
 
         parent::dump();
 
         $this->getPlace("default")->dump();
 
-        $this->untab(2);
-        $this->put("}");
+        Buffer::untab(2);
+        Buffer::put("}");
+    }
+
+    /**
+     * @param Node $node
+     * @return Node
+     * @throws \Exception
+     */
+    protected function appendContents(Node $node): Node
+    {
+        if (!($node instanceof CCase)) {
+            throw new \LogicException("'Switch' nodes only accept 'Case' nodes");
+        }
+
+        return parent::appendContents($node);
     }
 
 }

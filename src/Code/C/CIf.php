@@ -8,15 +8,17 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Expression;
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\Buffer;
 
 /**
  * Class CIf
  * @package ItiCps\Code\C
  */
-class CIf extends Node
+class CIf extends TextBlock
 {
     private $condition;
 
@@ -27,14 +29,13 @@ class CIf extends Node
      */
     public function __construct($condition)
     {
-        parent::__construct();
-
         $this->condition = $condition;
 
-        /** @var Node $else */
-        $else = Factory::createBlock();
+        /** @var TextBlock $else */
+        $else = Factory::createTextBlock();
 
-        $elseHeader = Factory::createBlock();
+        /** @var TextBlock $elseHeader */
+        $elseHeader = Factory::createTextBlock();
         $elseHeader->addUntab();
         $elseHeader->addString("} else {");
         $elseHeader->addTab();
@@ -62,8 +63,8 @@ class CIf extends Node
     {
         $condition = Expression::string($this->condition);
 
-        $this->put("if ({$condition}) {");
-        $this->tab();
+        Buffer::put("if ({$condition}) {");
+        Buffer::tab();
 
         // then
         parent::dump();
@@ -71,8 +72,8 @@ class CIf extends Node
         // else, if any
         $this->getPlace("else")->dump();
 
-        $this->untab();
-        $this->put("}");
+        Buffer::untab();
+        Buffer::put("}");
     }
 
 }

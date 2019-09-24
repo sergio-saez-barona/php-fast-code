@@ -8,11 +8,13 @@ interface BufferInterface
 
     public function setTabSize(int $tabSize);
 
-    public function incColumn(int $inc = 1);
+    public function tab(int $inc = 1);
 
-    public function decColumn(int $dec = 1);
+    public function untab(int $dec = 1);
 
     public function put(string $input, bool $newline = true);
 
     public function write(string $input, bool $newline = true);
+
+    public function emptyline();
 }

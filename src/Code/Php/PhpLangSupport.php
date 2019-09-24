@@ -1,8 +1,18 @@
 <?php
+/*
+ * php-fast-code
+ * @file: PhpLangSupport.php
+ * @author: ssaez
+ */
 
-return [
-    "extends" => "c",
-    "factory" => [
+namespace ItiCps\Code\Php;
+
+
+use ItiCps\Code\Facades\Code;
+
+class PhpLangSupport
+{
+    private $constructs = [
         "node" => \ItiCps\Code\Php\PhpNode::class,
         "file" => \ItiCps\Code\Php\PhpFile::class,
 
@@ -14,5 +24,11 @@ return [
         "member" => \ItiCps\Code\Php\PhpMember::class,
         "method" => \ItiCps\Code\Php\PhpMethod::class,
 
-    ],
-];
+    ];
+
+    public function __construct()
+    {
+        Code::addLanguage("php", $this->constructs. "c");
+    }
+
+}

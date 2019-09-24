@@ -6,23 +6,23 @@
  * Time: 11:58
  */
 
-namespace ItiCps\Code;
+namespace ItiCps\Code\Core;
 
 
-class StringNode extends FinalNode
+use ItiCps\Code\Facades\Buffer;
+
+class TextString extends Text
 {
     private $text;
 
     public function __construct($text)
     {
-        parent::__construct();
-
         $this->text = $text;
     }
 
     public function dump()
     {
-        $this->put($this->text);
+        Buffer::put($this->text);
     }
 
 }

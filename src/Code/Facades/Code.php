@@ -12,6 +12,7 @@ use ItiCps\Support\Facades\Facade;
  *
  * @method static setCurrentLanguage(string $lang);
  * @method static getCurrentLanguage(): string;
+ * @method static addLanguage(string $lang, array $constructs, string $extends)
  *
  */
 class Code extends Facade

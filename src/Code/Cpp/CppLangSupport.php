@@ -1,0 +1,30 @@
+<?php
+/*
+ * php-fast-code
+ * @file: CppLangSupport.php
+ * @author: ssaez
+ */
+
+namespace ItiCps\Code\Cpp;
+
+
+use ItiCps\Code\Facades\Code;
+
+class CppLangSupport
+{
+    private $constructs = [
+        "class" => \ItiCps\Code\Cpp\CppClass::class,
+        "const" => \ItiCps\Code\Cpp\CppConst::class,
+        "member" => \ItiCps\Code\Cpp\CppMember::class,
+        "method" => \ItiCps\Code\Cpp\CppMethod::class,
+
+        "parameter" => \ItiCps\Code\Cpp\CppParameter::class,
+
+    ];
+
+    public function __construct()
+    {
+        Code::addLanguage("c++", $this->constructs. "c");
+    }
+
+}

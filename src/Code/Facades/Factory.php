@@ -12,7 +12,7 @@ use ItiCps\Support\Facades\Facade;
  *
  * @method static getLang(): string;
  * @method static create(string $nodeName, ...$arguments): Node;
- * @method static createBlock()
+ * @method static createTextBlock(): TextBlock
  */
 class Factory extends Facade
 {

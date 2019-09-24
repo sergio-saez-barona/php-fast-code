@@ -8,10 +8,10 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Expression;
-use ItiCps\Code\FinalNode;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\Text;
 
-class CSentence extends FinalNode
+class CSentence extends Text
 {
     private $sentence;
     private $comment = "";
@@ -48,7 +48,7 @@ class CSentence extends FinalNode
     public function dump()
     {
         $commentStr = ($this->comment != "") ? " // {$this->comment}" : "";
-        $this->put("{$this->sentence};{$commentStr}");
+        Buffer::put("{$this->sentence};{$commentStr}");
     }
 
 }

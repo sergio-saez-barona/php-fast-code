@@ -8,9 +8,9 @@
 
 namespace ItiCps\Code;
 
-
 use ItiCps\Code\Contracts\FactoryInterface;
 use ItiCps\Utilities\Str;
+use ItiCps\Code\Core\Node;
 
 class CodeFactory implements FactoryInterface
 {
@@ -19,6 +19,8 @@ class CodeFactory implements FactoryInterface
 
     /**
      * CodeFactory constructor.
+     * @param $lang
+     * @param array $repository
      */
     public function __construct($lang, array $repository)
     {

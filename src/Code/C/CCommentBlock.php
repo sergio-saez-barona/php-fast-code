@@ -8,10 +8,11 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\FinalNode;
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
 
-class CCommentBlock extends FinalNode
+class CCommentBlock extends Text
 {
 
     private $docFormat = false;
@@ -24,8 +25,6 @@ class CCommentBlock extends FinalNode
      */
     public function __construct(string $line = null, bool $docFormat = false)
     {
-        parent::__construct();
-
         $this->docFormat = $docFormat;
 
         if (!is_null($line)) {
@@ -33,7 +32,11 @@ class CCommentBlock extends FinalNode
         }
     }
 
-    public function addLine($line): Node
+    /**
+     * @param string $line
+     * @return $this
+     */
+    public function addLine(string $line = "")
     {
         $line = rtrim($line);
         if (strpos($line, "\n")) {
@@ -45,6 +48,10 @@ class CCommentBlock extends FinalNode
         return $this;
     }
 
+    /**
+     * @param string $str
+     * @return Node
+     */
     public function addString(string $str): Node
     {
         return $this->addLine($str);
@@ -52,12 +59,12 @@ class CCommentBlock extends FinalNode
 
     public function dump()
     {
-        $this->put("/*" . ($this->docFormat) ? "*" : "");
+        Buffer::put("/*" . ($this->docFormat) ? "*" : "");
         foreach ($this->lines as $line) {
             $line = rtrim($line);
-            $this->put(" * {$line}");
+            Buffer::put(" * {$line}");
         }
-        $this->put(" */");
+        Buffer::put(" */");
     }
 
 }

@@ -6,14 +6,14 @@
  * Time: 0:25
  */
 
-namespace ItiCps\Code\Plain;
+namespace ItiCps\Code\Core;
 
-use ItiCps\Code\FinalNode;
+use ItiCps\Code\Facades\Buffer;
 
-class NewLine extends FinalNode
+class NewLine extends Text
 {
     public function dump()
     {
-        $this->emptyline();
+        Buffer::emptyline();
     }
 }

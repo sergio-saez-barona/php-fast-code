@@ -8,10 +8,11 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Expression;
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
 
-class CWhile extends Node
+class CWhile extends TextBlock
 {
     private $condition;
 
@@ -21,13 +22,12 @@ class CWhile extends Node
      */
     public function __construct($condition)
     {
-        parent::__construct();
-
         $this->condition = $condition;
     }
 
     /**
-     * @param null $condition
+     * @param mixed $condition
+     * @return CWhile
      */
     public function setCondition($condition): CWhile
     {
@@ -40,13 +40,13 @@ class CWhile extends Node
     {
         $condition = Expression::string($this->condition);
 
-        $this->put("while ({$condition}) {");
-        $this->tab();
+        Buffer::put("while ({$condition}) {");
+        Buffer::tab();
 
         parent::dump();
 
-        $this->untab();
-        $this->put("}");
+        Buffer::untab();
+        Buffer::put("}");
     }
 
 }

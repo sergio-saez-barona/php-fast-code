@@ -6,15 +6,15 @@
  * Time: 10:27
  */
 
-namespace ItiCps\Code\Plain;
+namespace ItiCps\Code\Core;
 
-use ItiCps\Code\FinalNode;
+use ItiCps\Code\Facades\Buffer;
 
-class Untab extends FinalNode
+class Untab extends Text
 {
     public function dump()
     {
-        $this->untab();
+        Buffer::untab();
     }
 
 }

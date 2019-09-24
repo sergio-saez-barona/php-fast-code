@@ -2,7 +2,7 @@
 
 namespace ItiCps\Code\Contracts;
 
-use ItiCps\Code\Node;
+use ItiCps\Code\Core\Node;
 
 interface FactoryInterface
 {

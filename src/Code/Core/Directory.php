@@ -1,11 +1,10 @@
 <?php
 
-namespace ItiCps\Code\Plain;
+namespace ItiCps\Code\Core;
 
-use ItiCps\Code\Node;
 use ItiCps\Support\Facades\Log;
 
-class Directory extends Node
+class Directory extends Block
 {
     private $cwd;
     private $name;
@@ -16,8 +15,6 @@ class Directory extends Node
      */
     public function __construct($name)
     {
-        parent::__construct();
-
         $this->name = $name;
     }
 
@@ -38,6 +35,10 @@ class Directory extends Node
     {
         if ($node instanceof Directory) {
             $this->setPlace($node, $node->getName());
+        }
+
+        if (!($node instanceof Directory or $node instanceof File)) {
+            throw new \LogicException("You only can add files or directories into a Directory node");
         }
 
         return parent::appendContents($node);
