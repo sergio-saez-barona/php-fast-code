@@ -30,7 +30,8 @@ class CLangSupport
         "function" => \ItiCps\Code\C\CFunction::class,
         "parameter" => \ItiCps\Code\C\CParameter::class,
 
-        "c-file" => \ItiCps\Code\C\CFile::class,
+        "c-file" => \ItiCps\Code\C\CFileBody::class,
+        "h-file" => \ItiCps\Code\C\CFileSpec::class,
     ];
 
     public function __construct()

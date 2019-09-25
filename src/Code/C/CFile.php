@@ -4,28 +4,32 @@
 namespace ItiCps\Code\C;
 
 
-use ItiCps\Code\Facades\Factory;
-use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\File;
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\Factory;
 use ItiCps\Support\Facades\Config;
 
-class CFile extends File
+
+abstract class CFile extends File
 {
+    protected $sections = [];
 
     /**
      * CFile constructor.
+     * @param string $name
+     * @param string $extension
      */
-    public function __construct(string $name)
+    public function __construct(string $name, string $extension)
     {
-        parent::__construct($name, "c");
+        parent::__construct($name, $extension);
 
         $this->addHeader();
-        Buffer::emptyline();
         $this->addSections();
+        $this->addFooter();
     }
 
-
-    private function addHeader()
+    protected function addHeader()
     {
         /** @var CCommentBlock $header */
         $header = $this->addCommentBlock(null, true);
@@ -36,24 +40,20 @@ class CFile extends File
             $header->addLine("@author {$author}");
         }
 
-        $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
-        $this->addString("#define {$str}");
+        $license = Config::get("code.license", "");
+        if ($license) {
+            $header->addLine("@license {$license}");
+        }
+
+        $this->addNewLine();
     }
 
-    private function addSections()
+    protected function addSections()
     {
-        $sections = [
-            "includes" => "Includes",
-            "global-vars" => "Global Variables",
-            "local-vars" => "Local Variables",
-            "defs" => "", // Without header
-            "local-code" => "Local Functions",
-            "global-code" => "Exported Functions",
-        ];
 
-        foreach ($sections as $id => $label) {
+        foreach ($this->sections as $id => $label) {
             /** @var Node $section */
-            $section = $this->addBlock()->as($id);
+            $section = $this->addTextBlock()->as($id);
 
             if ($label != "") {
                 /** @var Node $header */
@@ -62,6 +62,11 @@ class CFile extends File
                 $section->setHeader($header, true);
             }
         }
+    }
+
+    protected function addFooter()
+    {
+        $this->addNewLine();
     }
 
 }

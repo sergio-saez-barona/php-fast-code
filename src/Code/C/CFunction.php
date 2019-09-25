@@ -9,8 +9,11 @@
 namespace ItiCps\Code\C;
 
 use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\Factory;
 
-class CFunction extends Node
+class CFunction extends TextBlock
 {
     private $name;
     private $hasBody = false;
@@ -20,6 +23,7 @@ class CFunction extends Node
     /**
      * CFunction constructor.
      * @param $name
+     * @param bool $functionDefinition
      */
     public function __construct($name, $functionDefinition = false)
     {
@@ -38,7 +42,12 @@ class CFunction extends Node
         return $this;
     }
 
-    public function addParameter($name, $type = "")
+    /**
+     * @param string $name
+     * @param string $type
+     * @return mixed
+     */
+    public function addParameter(string $name, string $type = "")
     {
         $parameter = Factory::create("parameter", $name, $type);
         $this->parameters[] = $parameter;
@@ -46,15 +55,24 @@ class CFunction extends Node
         return $parameter;
     }
 
-    public function add($node, ...$arguments): Node
+    /**
+     * @param Node $node
+     * @return Node
+     * @throws \Exception
+     */
+    protected function appendContents(Node $node): Node
     {
         if (!$this->hasBody) {
-            throw new \Exception("Function declarations do not accept any nested element");
+            throw new \LogicException("Function declarations do not accept any nested element");
         }
 
-        return parent::add($node, ...$arguments);
+        return parent::appendContents($node);
     }
 
+
+    /**
+     * @param bool $multiline
+     */
     protected function putParameters($multiline = true)
     {
         if (count($this->parameters) == 0)
@@ -78,7 +96,7 @@ class CFunction extends Node
     public function dump()
     {
         Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0));
-        Buffer::putParameters($this->hasBody);
+        $this->putParameters($this->hasBody);
         if ($this->hasBody) {
             Buffer::put(") {");
             Buffer::tab();

@@ -13,7 +13,9 @@ use ItiCps\Code\Core\Expression;
 
 class CParameter extends Expression
 {
+    /** @var string $name */
     private $name;
+    /** @var string $type */
     private $type;
 
     /**
@@ -21,7 +23,7 @@ class CParameter extends Expression
      * @param $name
      * @param $type
      */
-    public function __construct($name, $type = "")
+    public function __construct(string $name, string $type = "")
     {
         $this->name = $name;
         $this->type = $type;
@@ -30,7 +32,7 @@ class CParameter extends Expression
     /**
      * @return mixed
      */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
@@ -38,7 +40,7 @@ class CParameter extends Expression
     /**
      * @return string
      */
-    public function getType()
+    public function getType(): string
     {
         return $this->type;
     }
@@ -47,7 +49,7 @@ class CParameter extends Expression
      * @param string $type
      * @return CParameter
      */
-    public function setType($type)
+    public function setType(string $type)
     {
         $this->type = $type;
         return $this;
