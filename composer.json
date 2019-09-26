@@ -11,7 +11,8 @@
     ],
     "autoload": {
         "psr-4": {
-            "ItiCps\\Code\\": "src/Code"
+            "ItiCps\\Code\\": "src/Code",
+            "ItiCps\\Test\\Code\\": "test/Code"
         }
     }
 }
