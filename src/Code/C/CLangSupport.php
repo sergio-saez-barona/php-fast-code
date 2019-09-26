@@ -28,7 +28,6 @@ class CLangSupport
         "sentence" => \ItiCps\Code\C\CSentence::class,
 
         "function" => \ItiCps\Code\C\CFunction::class,
-        "parameter" => \ItiCps\Code\C\CParameter::class,
 
         "c-file" => \ItiCps\Code\C\CFileBody::class,
         "h-file" => \ItiCps\Code\C\CFileSpec::class,

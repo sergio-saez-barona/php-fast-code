@@ -14,7 +14,7 @@ use ItiCps\Code\Facades\Buffer;
 
 /**
  * Class CFor
- * @package ItiCps\Code\C
+ * @package ItiCps\Code\Core
  */
 class CFor extends TextBlock
 {

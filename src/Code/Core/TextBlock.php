@@ -47,11 +47,6 @@ class TextBlock extends Block
         return $this;
     }
 
-    public function addString(string $str): Node
-    {
-        return $this->appendContents(new TextString($str));
-    }
-
     /**
      * @param Node $node
      * @return Node

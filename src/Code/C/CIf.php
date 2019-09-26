@@ -16,7 +16,7 @@ use ItiCps\Code\Facades\Buffer;
 
 /**
  * Class CIf
- * @package ItiCps\Code\C
+ * @package ItiCps\Code\Core
  */
 class CIf extends TextBlock
 {

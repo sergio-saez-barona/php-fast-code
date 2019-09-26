@@ -4,11 +4,6 @@
 namespace ItiCps\Code\C;
 
 
-use ItiCps\Code\Facades\Factory;
-use ItiCps\Code\Core\Node;
-use ItiCps\Code\Core\File;
-use ItiCps\Support\Facades\Config;
-
 class CFileSpec extends CFile
 {
     protected $sections = [
@@ -43,6 +38,5 @@ class CFileSpec extends CFile
 
         parent::addFooter();
     }
-
 
 }

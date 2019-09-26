@@ -9,8 +9,8 @@
 namespace ItiCps\Code;
 
 use ItiCps\Code\Contracts\FactoryInterface;
-use ItiCps\Utilities\Str;
 use ItiCps\Code\Core\Node;
+use ItiCps\Utilities\Str;
 
 class CodeFactory implements FactoryInterface
 {
@@ -24,7 +24,7 @@ class CodeFactory implements FactoryInterface
      */
     public function __construct($lang, array $repository)
     {
-        $this->setLang($lang);
+        $this->lang = $lang;
         $this->repository = $repository;
     }
 
@@ -36,12 +36,9 @@ class CodeFactory implements FactoryInterface
         return $this->lang;
     }
 
-    /**
-     * @param string $lang
-     */
-    private function setLang(string $lang)
+    public function addConstruct(string $name, string $className)
     {
-        $this->lang = $lang;
+        $this->repository[$name] = $className;
     }
 
     public function create(string $nodeName, ...$arguments): Node

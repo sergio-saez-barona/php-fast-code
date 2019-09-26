@@ -47,7 +47,7 @@ class CFunction extends TextBlock
      * @param string $type
      * @return mixed
      */
-    public function addParameter(string $name, string $type = "")
+    public function addParameter(string $name, string $type = ""): CParameter
     {
         $parameter = Factory::create("parameter", $name, $type);
         $this->parameters[] = $parameter;
@@ -55,20 +55,22 @@ class CFunction extends TextBlock
         return $parameter;
     }
 
-    /**
-     * @param Node $node
-     * @return Node
-     * @throws \Exception
-     */
-    protected function appendContents(Node $node): Node
+    public function dump()
     {
-        if (!$this->hasBody) {
-            throw new \LogicException("Function declarations do not accept any nested element");
+        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0));
+        $this->putParameters($this->hasBody);
+        if ($this->hasBody) {
+            Buffer::put(") {");
+            Buffer::tab();
+
+            parent::dump();
+
+            Buffer::untab();
+            Buffer::put("} /* end {$this->name} */");
+        } else {
+            Buffer::put(");");
         }
-
-        return parent::appendContents($node);
     }
-
 
     /**
      * @param bool $multiline
@@ -93,21 +95,18 @@ class CFunction extends TextBlock
         }
     }
 
-    public function dump()
+    /**
+     * @param Node $node
+     * @return Node
+     * @throws \Exception
+     */
+    protected function appendContents(Node $node): Node
     {
-        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0));
-        $this->putParameters($this->hasBody);
-        if ($this->hasBody) {
-            Buffer::put(") {");
-            Buffer::tab();
-
-            parent::dump();
-
-            Buffer::untab();
-            Buffer::put("} /* end {$this->name} */");
-        } else {
-            Buffer::put(");");
+        if (!$this->hasBody) {
+            throw new \LogicException("Function declarations do not accept any nested element");
         }
+
+        return parent::appendContents($node);
     }
 
 }

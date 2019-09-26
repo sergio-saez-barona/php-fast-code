@@ -26,7 +26,10 @@ class CodeManager implements CodeInterface
             "tab" => \ItiCps\Code\Core\Tab::class,
             "untab" => \ItiCps\Code\Core\Untab::class,
 
-            "block" => \ItiCps\Code\Core\TextBlock::class,
+            "text-block" => \ItiCps\Code\Core\TextBlock::class,
+            "text-string" => \ItiCps\Code\Core\TextString::class,
+            "string" => \ItiCps\Code\Core\TextString::class,
+            "text" => \ItiCps\Code\Core\TextString::class,
         ]
     ];
 
