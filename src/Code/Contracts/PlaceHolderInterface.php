@@ -7,7 +7,7 @@ use ItiCps\Code\Core\Node;
 
 interface PlaceHolderInterface
 {
-    public function at(string $name): Block;
+    public function at(string $name): Node;
 
     public function getPlace(string $name);
 

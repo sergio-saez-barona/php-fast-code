@@ -7,6 +7,7 @@
 
 namespace ItiCps\Test\Code\Core;
 
+use ItiCps\Code\Core\Directory;
 use ItiCps\Code\Facades\Code;
 use ItiCps\Code\Facades\Factory;
 
@@ -20,7 +21,20 @@ class Test1 extends \ItiCps\Test\Code\Support\Test
 
         Code::setCurrentLanguage("core");
 
-        $dir = Factory::create("directory", $dirpath);
+        /** @var Directory $root */
+        $root = Factory::create("directory", $dirpath);
+
+        $cfile = $root->addDirectory("src")
+            ->addFile("test1", "c");
+        $root->addDirectory("include")
+            ->addFile("test1", "h");
+
+        $cfile->addText("Esto es una prueba");
+
+        $root->dump();
+
+        echo "\nTree:\n";
+        system("tree {$dirpath}");
     }
 
 }
