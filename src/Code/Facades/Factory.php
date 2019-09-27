@@ -11,6 +11,8 @@ use ItiCps\Support\Facades\Facade;
  * @package ItiCps\Code\Facades
  *
  * @method static getLang(): string;
+ * @method static addConstruct(string $name, string $className)
+ * @method static getConstructs(): array
  * @method static create(string $nodeName, ...$arguments): Node;
  * @method static createTextBlock(): TextBlock
  */

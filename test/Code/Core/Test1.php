@@ -27,9 +27,11 @@ class Test1 extends \ItiCps\Test\Code\Support\Test
         $cfile = $root->addDirectory("src")
             ->addFile("test1", "c");
         $root->addDirectory("include")
-            ->addFile("test1", "h");
+            ->addFile("test1", "h")->as("f2");
 
         $cfile->addText("Esto es una prueba");
+
+        $root->at("h.f2")->addText("Más pruebas y más");
 
         $root->dump();
 

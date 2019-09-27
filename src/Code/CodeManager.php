@@ -95,6 +95,15 @@ class CodeManager implements CodeInterface
     }
 
     /**
+     * Provides information about the registered languages
+     * @return array
+     */
+    public function getLanguages(): array
+    {
+        return $this->languages;
+    }
+
+    /**
      * @param string $lang
      * @param array $constructs
      * @param string $extends

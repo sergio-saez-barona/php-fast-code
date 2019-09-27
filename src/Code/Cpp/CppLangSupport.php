@@ -24,7 +24,7 @@ class CppLangSupport
 
     public function __construct()
     {
-        Code::addLanguage("c++", $this->constructs. "c");
+        Code::addLanguage("c++", $this->constructs, "c");
     }
 
 }

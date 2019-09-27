@@ -41,6 +41,10 @@ class CodeFactory implements FactoryInterface
         $this->repository[$name] = $className;
     }
 
+    public function getConstructs(): array {
+        return $this->repository;
+    }
+
     public function create(string $nodeName, ...$arguments): Node
     {
         if (!array_key_exists($nodeName, $this->repository)) {

@@ -28,7 +28,7 @@ class PhpLangSupport
 
     public function __construct()
     {
-        Code::addLanguage("php", $this->constructs. "c");
+        Code::addLanguage("php", $this->constructs, "c");
     }
 
 }
