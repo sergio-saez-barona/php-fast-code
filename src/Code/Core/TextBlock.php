@@ -16,6 +16,14 @@ class TextBlock extends Block
     private $conditionalFooter = false;
 
     /**
+     * TextBlock constructor.
+     */
+    public function __construct()
+    {
+        $this->allow += [TextBlock::class, Text::class];
+    }
+
+    /**
      * @param mixed $header
      * @param bool $conditional
      * @return Node
@@ -45,20 +53,6 @@ class TextBlock extends Block
         $this->conditionalFooter = $conditional;
 
         return $this;
-    }
-
-    /**
-     * @param Node $node
-     * @return Node
-     * @throws \Exception
-     */
-    protected function appendContents(Node $node): Node
-    {
-        if (!($node instanceof Text or $node instanceof TextBlock)) {
-            throw new \LogicException("You only can add Text or TextBlocks into a TextBlock node");
-        }
-
-        return parent::appendContents($node);
     }
 
     public function dump()

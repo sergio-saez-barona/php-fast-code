@@ -16,6 +16,8 @@ class File extends Block
      */
     public function __construct(string $filename, string $extension = "")
     {
+        $this->allow += [TextBlock::class, Text::class];
+
         if ($extension == "") {
             $this->filename = $filename;
         } else {
@@ -29,20 +31,6 @@ class File extends Block
     public function getFilename(): string
     {
         return $this->filename;
-    }
-
-    /**
-     * @param Node $node
-     * @return Node
-     * @throws \Exception
-     */
-    protected function appendContents(Node $node): Node
-    {
-        if (!($node instanceof Text or $node instanceof TextBlock)) {
-            throw new \LogicException("You only can add Text or TextBlocks into a File node");
-        }
-
-        return parent::appendContents($node);
     }
 
     public function dump()

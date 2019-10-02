@@ -11,7 +11,7 @@ namespace ItiCps\Code\Core;
 use ItiCps\Code\Contracts\PlaceHolderInterface;
 
 /**
- * Class Group
+ * Class View
  *
  * @brief It groups a set of nodes without hierarchical dependencies.
  *   It allows the user to access the nodes using place names different from the original ones.
@@ -19,17 +19,17 @@ use ItiCps\Code\Contracts\PlaceHolderInterface;
  *
  * @package ItiCps\Code
  */
-class Group implements PlaceHolderInterface
+class View implements PlaceHolderInterface
 {
     use  PlaceHolderTrait;
 
     /**
      * @param Node $node
      * @param string $name
-     * @return Group
+     * @return View
      * @throws \Exception
      */
-    public function link(Node $node, string $name): Group
+    public function link(Node $node, string $name): View
     {
         $this->setPlace($node, $name, false);
 

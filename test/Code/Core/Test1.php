@@ -8,6 +8,7 @@
 namespace ItiCps\Test\Code\Core;
 
 use ItiCps\Code\Core\Directory;
+use ItiCps\Code\Core\View;
 use ItiCps\Code\Facades\Code;
 use ItiCps\Code\Facades\Factory;
 
@@ -24,14 +25,40 @@ class Test1 extends \ItiCps\Test\Code\Support\Test
         /** @var Directory $root */
         $root = Factory::create("directory", $dirpath);
 
+        $view = new View();
+
         $cfile = $root->addDirectory("src")
             ->addFile("test1", "c");
-        $root->addDirectory("include")
+        $view->link($cfile, "c");
+
+        $hfile = $root->addDirectory("include")
             ->addFile("test1", "h")->as("f2");
+        $view->link($hfile, "h");
 
+        // Testing direct text
         $cfile->addText("Esto es una prueba");
+        $cfile->addNewLine();
+        $cfile->addString("Otra línea de prueba"); // Same behaviour than Text
+        $cfile->addEmptyLine(); // Same behaviour than NewLine
 
-        $root->at("h.f2")->addText("Más pruebas y más");
+        $cfile->addText("Texto al nivel normal");
+        $cfile->addTab();
+        $cfile->addText("Texto indentado");
+
+        $cfile->addTab();
+        $cfile->addText("Texto más indentado");
+        $cfile->addUntab();
+
+        $cfile->addUntab();
+        $cfile->addNewLine();
+
+
+        // Testing path names
+        $root->at("include.f2")->addText("Más pruebas y más");
+
+        // Testing the view
+        $view->at("c")->addText("Texto añadido desde la vista al fichero C");
+        $view->at("h")->addText("Texto añadido desde la vista al fichero H");
 
         $root->dump();
 

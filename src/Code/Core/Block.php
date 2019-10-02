@@ -15,6 +15,7 @@ use ItiCps\Utilities\Str;
 class Block extends Node implements PlaceHolderInterface
 {
     private $contents = [];
+    protected $allow = [];
 
     // TRAITS
     use PlaceHolderTrait;
@@ -45,6 +46,21 @@ class Block extends Node implements PlaceHolderInterface
      */
     protected function appendContents(Node $node): Node
     {
+        if (count($this->allow) > 0) {
+            $allowed = false;
+            foreach ($this->allow as $className) {
+                if (is_a($node, $className)) {
+                    $allowed = true;
+                    break;
+                }
+            }
+            if (!$allowed) {
+                $current = basename(str_replace('\\', DIRECTORY_SEPARATOR, get_class($node)));
+                $container = basename(str_replace('\\', DIRECTORY_SEPARATOR, get_class()));
+                throw new \LogicException("Nodes of type '$current' are not allowed in '$container' nodes");
+            }
+        }
+
         $this->contents[] = $node;
         $node->setParent($this);
 

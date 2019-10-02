@@ -23,6 +23,7 @@ class CodeManager implements CodeInterface
             "directory" => \ItiCps\Code\Core\Directory::class,
 
             "new-line" => \ItiCps\Code\Core\NewLine::class,
+            "empty-line" => \ItiCps\Code\Core\NewLine::class,
             "tab" => \ItiCps\Code\Core\Tab::class,
             "untab" => \ItiCps\Code\Core\Untab::class,
 

@@ -15,6 +15,8 @@ class Directory extends Block
      */
     public function __construct($name)
     {
+        $this->allow += [File::class, Directory::class];
+
         $this->name = $name;
     }
 
@@ -24,24 +26,6 @@ class Directory extends Block
     public function getName()
     {
         return $this->name;
-    }
-
-    /**
-     * @param Node $node
-     * @return Node
-     * @throws \Exception
-     */
-    protected function appendContents(Node $node): Node
-    {
-        if ($node instanceof Directory) {
-            $this->setPlace($node, $node->getName());
-        }
-
-        if (!($node instanceof Directory or $node instanceof File)) {
-            throw new \LogicException("You only can add files or directories into a Directory node");
-        }
-
-        return parent::appendContents($node);
     }
 
     /**
@@ -70,6 +54,15 @@ class Directory extends Block
         Log::decTab();
 
         chdir($this->cwd);
+    }
+
+    public function setParent(Node $parent)
+    {
+        parent::setParent($parent);
+
+        // Register the directory as a place in its parent directory using its basename
+        /** @var Directory $parent */
+        $parent->setPlace($this, $this->getName());
     }
 
 
