@@ -1,37 +1,34 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 17/11/17
- * Time: 17:29
- */
 
 namespace ItiCps\Code\Php;
-
 
 use ItiCps\Code\C\CFile;
 
 class PhpFile extends CFile
 {
-    public function __construct($filename, $namespace="")
+    /**
+     * @var string
+     */
+    private $namespace;
+
+    public function __construct(string $filename, string $namespace = "")
     {
-        global $VARS, $FLAGS;
+        parent::__construct($filename, "php");
 
-        parent::__construct($filename);
+        $this->namespace = $namespace;
+    }
 
-        // Prioritizes Php classes over common ones
-        array_unshift($this->namespaces, [__NAMESPACE__, "Php"]);
+    protected function addHeader()
+    {
+        $this->addText("<?php");
 
-        $this->add("<?php");
-        $this->addNewLine();
+        parent::addHeader(); // C style comment header
 
-        if ($FLAGS["use-package-ns"]) {
-            if ($namespace) {
-                $this->add("namespace {$VARS['ROOT-NS']}\\{$namespace};");
-            } else {
-                $this->add("namespace {$VARS['ROOT-NS']};");
-            }
+        if ($this->namespace != "") {
+            $this->addText("namespace {$this->namespace};");
             $this->addNewLine();
         }
     }
+
+
 }
