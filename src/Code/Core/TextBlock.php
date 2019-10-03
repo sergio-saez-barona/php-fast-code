@@ -7,6 +7,7 @@
 
 namespace ItiCps\Code\Core;
 
+use ItiCps\Code\Facades\Factory;
 
 class TextBlock extends Block
 {
@@ -20,7 +21,7 @@ class TextBlock extends Block
      */
     public function __construct()
     {
-        $this->allow += [TextBlock::class, Text::class];
+        $this->allow(TextBlock::class, Text::class);
     }
 
     /**
@@ -30,10 +31,9 @@ class TextBlock extends Block
      */
     public function setHeader($header, $conditional = false): TextBlock
     {
-        $this->header = $header;
-        if ($header instanceof Node) {
-            $header->setParent($this);
-        }
+        $this->header = (is_string($header)) ? Factory::createText($header) : $header;
+
+        $this->header->setParent($this);
         $this->conditionalHeader = $conditional;
 
         return $this;
@@ -46,10 +46,9 @@ class TextBlock extends Block
      */
     public function setFooter($footer, $conditional = false): TextBlock
     {
-        $this->footer = $footer;
-        if ($footer instanceof Node) {
-            $footer->setParent($this);
-        }
+        $this->footer = (is_string($footer)) ? Factory::createText($footer) : $footer;
+
+        $footer->setParent($this);
         $this->conditionalFooter = $conditional;
 
         return $this;

@@ -15,7 +15,7 @@ use ItiCps\Utilities\Str;
 class Block extends Node implements PlaceHolderInterface
 {
     private $contents = [];
-    protected $allow = [];
+    private $allow = [];
 
     // TRAITS
     use PlaceHolderTrait;
@@ -38,6 +38,10 @@ class Block extends Node implements PlaceHolderInterface
         $node = Factory::create($name, ...$arguments);
 
         return $this->appendContents($node);
+    }
+
+    protected function allow(...$classes) {
+        $this->allow += $classes;
     }
 
     /**

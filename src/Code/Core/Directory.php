@@ -15,7 +15,7 @@ class Directory extends Block
      */
     public function __construct($name)
     {
-        $this->allow += [File::class, Directory::class];
+        $this->allow(File::class, Directory::class);
 
         $this->name = $name;
     }

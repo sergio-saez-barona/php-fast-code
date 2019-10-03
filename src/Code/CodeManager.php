@@ -28,7 +28,6 @@ class CodeManager implements CodeInterface
             "untab" => \ItiCps\Code\Core\Untab::class,
 
             "text-block" => \ItiCps\Code\Core\TextBlock::class,
-            "text-string" => \ItiCps\Code\Core\TextString::class,
             "string" => \ItiCps\Code\Core\TextString::class,
             "text" => \ItiCps\Code\Core\TextString::class,
         ]
@@ -116,6 +115,12 @@ class CodeManager implements CodeInterface
         }
 
         $constructs += $this->getLanguageConstructs($extends);
+
+        foreach($constructs as $label => $className) {
+            if (!$className) {
+                unset($constructs[$label]);
+            }
+        }
 
         $this->languages[$lang] = $constructs;
     }

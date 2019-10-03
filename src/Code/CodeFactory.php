@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 14/11/18
- * Time: 12:35
- */
 
 namespace ItiCps\Code;
 

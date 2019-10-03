@@ -16,7 +16,7 @@ class File extends Block
      */
     public function __construct(string $filename, string $extension = "")
     {
-        $this->allow += [TextBlock::class, Text::class];
+        $this->allow(TextBlock::class, Text::class);
 
         if ($extension == "") {
             $this->filename = $filename;
