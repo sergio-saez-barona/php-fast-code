@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 20/10/17
- * Time: 18:13
- */
 
 namespace ItiCps\Code\C;
 
@@ -25,6 +19,7 @@ class CSwitch extends TextBlock
      */
     public function __construct($expression)
     {
+        parent::__construct();
 
         $this->expression = $expression;
 

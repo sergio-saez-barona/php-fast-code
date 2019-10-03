@@ -1,6 +1,5 @@
 <?php
 
-
 namespace ItiCps\Code\C;
 
 
@@ -21,7 +20,6 @@ class CFileSpec extends CFile
     {
         parent::__construct($name, "h");
     }
-
 
     protected function addHeader()
     {

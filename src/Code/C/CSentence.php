@@ -8,19 +8,22 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
 
 class CSentence extends Text
 {
+    /** @var string $sentence */
     private $sentence;
+    /** @var string $comment */
     private $comment = "";
 
     /**
      * CSentence constructor.
-     * @param $sentence
+     * @param string $sentence
+     * @param string $commant
      */
-    public function __construct($sentence)
+    public function __construct(string $sentence, string $commant = "")
     {
         parent::__construct();
 
@@ -28,20 +31,24 @@ class CSentence extends Text
     }
 
     /**
-     * @param mixed $sentence
+     * @param string $sentence
+     * @return CSentence
      */
-    public function setSentence($sentence)
+    public function setSentence(string $sentence)
     {
         $this->sentence = $sentence;
+
         return $this;
     }
 
     /**
-     * @param mixed $comment
+     * @param string $comment
+     * @return CSentence
      */
     public function setComment(string $comment)
     {
         $this->comment = $comment;
+
         return $this;
     }
 

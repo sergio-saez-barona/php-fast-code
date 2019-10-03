@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 20/10/17
- * Time: 19:43
- */
 
 namespace ItiCps\Code\C;
 
@@ -27,6 +21,8 @@ class CFunction extends TextBlock
      */
     public function __construct($name, $functionDefinition = false)
     {
+        parent::__construct();
+
         $this->name = $name;
         $this->hasBody = $functionDefinition;
     }

@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 19/10/17
- * Time: 10:03
- */
 
 namespace ItiCps\Code\C;
 
@@ -29,6 +23,8 @@ class CIf extends TextBlock
      */
     public function __construct($condition)
     {
+        parent::__construct();
+
         $this->condition = $condition;
 
         /** @var TextBlock $else */

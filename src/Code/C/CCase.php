@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 20/10/17
- * Time: 18:19
- */
 
 namespace ItiCps\Code\C;
 
@@ -13,20 +7,44 @@ use ItiCps\Code\Facades\Buffer;
 
 class CCase extends TextBlock
 {
+    /** @var array $labels */
     private $labels = [];
+    /**
+     * @var bool
+     */
+    private $breakRequired;
 
     /**
      * CCase constructor.
-     * @param $label
+     * @param string $label
+     * @param bool $breakRequired
      */
-    public function __construct($label)
+    public function __construct(string $label, bool $breakRequired = true)
     {
+        parent::__construct();
+
         $this->addLabel($label);
+        $this->breakRequired = $breakRequired;
     }
 
+    /**
+     * @param string $label
+     * @return CCase
+     */
     public function addLabel(string $label): CCase
     {
         $this->labels[] = $label;
+
+        return $this;
+    }
+
+    /**
+     * @param bool $breakRequired
+     * @return CCase
+     */
+    public function setBreakRequired(bool $breakRequired): CCase
+    {
+        $this->breakRequired = $breakRequired;
 
         return $this;
     }
@@ -41,7 +59,9 @@ class CCase extends TextBlock
 
         parent::dump();
 
-        Buffer::put("break;");
+        if ($this->breakRequired) {
+            Buffer::put("break;");
+        }
     }
 
 }

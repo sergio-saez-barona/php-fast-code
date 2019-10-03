@@ -24,7 +24,7 @@ class CLangSupport
         "for" => \ItiCps\Code\C\CFor::class,
 
         "var-decl" => \ItiCps\Code\C\CVarDecl::class,
-        "lvalue" => \ItiCps\Code\C\CLValue::class,
+        "l-value" => \ItiCps\Code\C\CLValue::class,
         "sentence" => \ItiCps\Code\C\CSentence::class,
 
         "function" => \ItiCps\Code\C\CFunction::class,
