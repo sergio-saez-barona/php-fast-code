@@ -8,9 +8,10 @@
 
 namespace ItiCps\Code\Cpp;
 
-use ItiCps\Code\NewLine;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Factory;
 
-class CppClass extends CppNode
+class CppClass extends TextBlock
 {
 
     private $name = "";
@@ -31,36 +32,41 @@ class CppClass extends CppNode
         $this->name = $name;
         $this->superclass = $superclass;
 
-        $constants = $this->addNode()->as("constants");
-        $constants->setHeader("public:", true);
-        $constants->setFooter(new NewLine(), true);
+        $this->addTextBlock()->as("constants")
+            ->setHeader("public:", true)
+            ->setFooter(Factory::createNewLine(), true);
 
         $methods = $this->addNode()->as("methods");
-        $methods->addNode()->as("public")->setHeader("public:", true);;
-        $methods->addNode()->as("protected")->setHeader("protected:", true);;
-        $methods->addNode()->as("private")->setHeader("private:", true);;
+        $methods->addTextBlock()->as("public")
+            ->setHeader("public:", true);
+        $methods->addTextBlock()->as("protected")
+            ->setHeader("protected:", true);
+        $methods->addTextBlock()->as("private")
+            ->setHeader("private:", true);
 
-        $members = $this->addNode()->as("members");
-        $members->setHeader("private:", true);
+        $members = $this->addTextBlock()->as("members")
+            ->setHeader("private:", true);
     }
 
     /**
      * @param string $superclass
-     * @return PhpClass
+     * @return CppClass
      */
-    public function setSuperclass($superclass)
+    public function setSuperclass($superclass): CppClass
     {
         $this->superclass = $superclass;
+
         return $this;
     }
 
     /**
      * @param string $namespace
-     * @return PhpClass
+     * @return CppClass
      */
-    public function setNamespace($namespace)
+    public function setNamespace($namespace): CppClass
     {
         $this->namespace = $namespace;
+
         return $this;
     }
 
@@ -74,20 +80,23 @@ class CppClass extends CppNode
 
     /**
      * @param bool $abstract
+     * @return CppClass
      */
-    public function setAbstract($abstract)
+    public function setAbstract($abstract): CppClass
     {
         $this->abstract = $abstract;
+
         return $this;
     }
 
     /**
      * @param string $namespace
-     * @return PhpClass
+     * @return CppClass
      */
-    public function addUse($namespace)
+    public function addUse($namespace): CppClass
     {
         $this->uses[$namespace] = $namespace;
+
         return $this;
     }
 
