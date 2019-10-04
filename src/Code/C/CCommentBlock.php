@@ -59,7 +59,7 @@ class CCommentBlock extends Text
 
     public function dump()
     {
-        Buffer::put("/*" . ($this->docFormat) ? "*" : "");
+        Buffer::put("/*" . (($this->docFormat) ? "*" : ""));
         foreach ($this->lines as $line) {
             $line = rtrim($line);
             Buffer::put(" * {$line}");

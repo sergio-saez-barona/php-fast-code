@@ -7,12 +7,11 @@
 
 namespace ItiCps\Code\Core;
 
-
 use ItiCps\Code\Contracts\PlaceHolderInterface;
 use ItiCps\Code\Facades\Factory;
 use ItiCps\Utilities\Str;
 
-class Block extends Node implements PlaceHolderInterface
+abstract class Block extends Node implements PlaceHolderInterface
 {
     private $contents = [];
     private $allow = [];
@@ -40,7 +39,8 @@ class Block extends Node implements PlaceHolderInterface
         return $this->appendContents($node);
     }
 
-    protected function allow(...$classes) {
+    protected function allow(...$classes)
+    {
         $this->allow += $classes;
     }
 
@@ -73,12 +73,22 @@ class Block extends Node implements PlaceHolderInterface
 
     public function dump()
     {
+        $this->dumpPrefix();
         foreach ($this->contents as $item) {
             $this->dumpNode($item);
         }
+        $this->dumpSuffix();
     }
 
-    protected function dumpNode(Node $node)
+    protected function dumpSuffix()
+    {
+    }
+
+    protected function dumpPrefix()
+    {
+    }
+
+    protected function dumpNode($node)
     {
         if (is_null($node))
             return;

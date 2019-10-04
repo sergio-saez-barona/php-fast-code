@@ -3,6 +3,8 @@
 namespace ItiCps\Code\Php;
 
 use ItiCps\Code\C\CFile;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Factory;
 
 class PhpFile extends CFile
 {
@@ -18,16 +20,20 @@ class PhpFile extends CFile
         $this->namespace = $namespace;
     }
 
-    protected function addHeader()
+    protected function getHeaderNode() : TextBlock
     {
-        $this->addText("<?php");
+        $header = parent::getHeaderNode();
 
-        parent::addHeader(); // C style comment header
+        $text = Factory::createTextBlock();
+        $text->addText("<?php");
+        $text->add($header);
 
         if ($this->namespace != "") {
-            $this->addText("namespace {$this->namespace};");
-            $this->addNewLine();
+            $text->addText("namespace {$this->namespace};");
+            $text->addNewLine();
         }
+
+        return $text;
     }
 
 

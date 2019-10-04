@@ -2,9 +2,6 @@
 
 namespace ItiCps\Code\Core;
 
-use ItiCps\Code\Contracts\PlaceHolderInterface;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\Factory;
 use ItiCps\Utilities\Str;
 
 abstract class Node

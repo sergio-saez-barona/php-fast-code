@@ -33,15 +33,16 @@ class File extends Block
         return $this->filename;
     }
 
-    public function dump()
+    protected function dumpPrefix()
     {
         Log::info("Opening file: '{$this->filename}'");
         Log::incTab();
 
         ob_start();
+    }
 
-        parent::dump();
-
+    protected function dumpSuffix()
+    {
         file_put_contents($this->filename, ob_get_clean());
 
         Log::decTab();

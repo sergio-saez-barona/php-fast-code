@@ -4,6 +4,9 @@
 namespace ItiCps\Code\C;
 
 
+use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\Buffer;
+
 class CFileBody extends CFile
 {
     protected $sections = [
@@ -20,15 +23,13 @@ class CFileBody extends CFile
         parent::__construct($name, "c");
     }
 
-    protected function addHeader()
+    protected function dumpPrefix()
     {
-        parent::addHeader();
+        parent::dumpPrefix();
 
         $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
-        $this->addString("#define {$str}");
-
-        $this->addNewLine();
+        Buffer::put("#define {$str}");
+        Buffer::emptyline();
     }
-
 
 }

@@ -2,6 +2,7 @@
 
 namespace ItiCps\Code\C;
 
+use ItiCps\Code\Facades\Buffer;
 
 class CFileSpec extends CFile
 {
@@ -21,20 +22,22 @@ class CFileSpec extends CFile
         parent::__construct($name, "h");
     }
 
-    protected function addHeader()
+    protected function dumpPrefix()
     {
-        parent::addHeader();
+        parent::dumpPrefix();
 
         $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
-        $this->addString("#ifndef {$str}");
-        $this->addString("#define {$str}");
+        Buffer::put("#ifndef {$str}");
+        Buffer::put("#define {$str}");
+        Buffer::emptyline();
     }
 
-    protected function addFooter()
+    protected function dumpSuffix()
     {
-        $this->addString("#endif");
+        Buffer::emptyline();
+        Buffer::put("#endif");
 
-        parent::addFooter();
+        parent::dumpSuffix();
     }
 
 }

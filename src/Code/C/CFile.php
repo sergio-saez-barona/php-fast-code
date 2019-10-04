@@ -6,6 +6,7 @@ namespace ItiCps\Code\C;
 
 use ItiCps\Code\Core\File;
 use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Facades\Factory;
 use ItiCps\Support\Facades\Config;
@@ -24,28 +25,39 @@ abstract class CFile extends File
     {
         parent::__construct($name, $extension);
 
-        $this->addHeader();
         $this->addSections();
-        $this->addFooter();
     }
 
-    protected function addHeader()
+    protected function dumpPrefix()
     {
-        /** @var CCommentBlock $header */
-        $header = $this->addCommentBlock(null, true);
+        parent::dumpPrefix();
 
-        $header->addLine("@file {$this->getFilename()}");
-        $header->addLine("");
+        $header = $this->getHeaderNode();
+
+        $header->dump();
+    }
+
+    protected function getHeaderNode(): TextBlock
+    {
+        /** @var TextBlock $header */
+        $header = Factory::createTextBlock();
+        /** @var CCommentBlock $comment */
+        $comment = $header->addCommentBlock(null, true);
+
+        $comment->addLine("@file {$this->getFilename()}");
+        $comment->addLine("");
         foreach (Config::get("code.authors", []) as $author) {
-            $header->addLine("@author {$author}");
+            $comment->addLine("@author {$author}");
         }
 
         $license = Config::get("code.license", "");
         if ($license) {
-            $header->addLine("@license {$license}");
+            $comment->addLine("@license {$license}");
         }
 
-        $this->addNewLine();
+        $header->addNewLine();
+
+        return $header;
     }
 
     protected function addSections()
@@ -64,9 +76,11 @@ abstract class CFile extends File
         }
     }
 
-    protected function addFooter()
+    protected function dumpSuffix()
     {
-        $this->addNewLine();
+        Buffer::emptyline();
+
+        parent::dumpSuffix();
     }
 
 }

@@ -11,8 +11,10 @@ use ItiCps\Code\Facades\Factory;
 
 class TextBlock extends Block
 {
+    /** @var TextBlock $header */
     private $header = null;
     private $conditionalHeader = false;
+    /** @var TextBlock $footer */
     private $footer = null;
     private $conditionalFooter = false;
 
@@ -40,6 +42,14 @@ class TextBlock extends Block
     }
 
     /**
+     * @return TextBlock
+     */
+    public function getHeader(): TextBlock
+    {
+        return $this->header;
+    }
+
+    /**
      * @param mixed $footer
      * @param bool $conditional
      * @return Node
@@ -54,14 +64,23 @@ class TextBlock extends Block
         return $this;
     }
 
-    public function dump()
+    /**
+     * @return TextBlock
+     */
+    public function getFooter():TextBlock
+    {
+        return $this->footer;
+    }
+
+    protected function dumpPrefix()
     {
         if (!$this->conditionalHeader || $this->hasContents()) {
             $this->dumpNode($this->header);
         }
+    }
 
-        parent::dump();
-
+    protected function dumpSuffix()
+    {
         if (!$this->conditionalFooter || $this->hasContents()) {
             $this->dumpNode($this->footer);
         }

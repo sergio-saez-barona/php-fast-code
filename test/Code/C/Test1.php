@@ -1,0 +1,69 @@
+<?php
+/*
+ * php-fast-code
+ * @file: Test1.php
+ * @author: ssaez
+ */
+
+namespace ItiCps\Test\Code\C;
+
+use ItiCps\Code\Core\Directory;
+use ItiCps\Code\Core\View;
+use ItiCps\Code\Facades\Code;
+use ItiCps\Code\Facades\Factory;
+
+class Test1 extends \ItiCps\Test\Code\Support\Test
+{
+    protected $description = "Test basic core language capabilities";
+
+    public function run()
+    {
+        $dirpath = sys_get_temp_dir() . "/fast-code-" . (basename(__FILE__, ".php"));
+
+        Code::setCurrentLanguage("c");
+
+        /** @var Directory $root */
+        $root = Factory::create("directory", $dirpath);
+
+        $view = new View();
+
+        $cfile = $root->addDirectory("src")
+            ->addCFile("test1", "c");
+        $view->link($cfile, "c");
+
+        $hfile = $root->addDirectory("include")
+            ->addHFile("test1", "h")->as("f2");
+        $view->link($hfile, "h");
+
+        // Testing direct text
+        $cfile->addText("Esto es una prueba");
+        $cfile->addNewLine();
+        $cfile->addString("Otra línea de prueba"); // Same behaviour than Text
+        $cfile->addEmptyLine(); // Same behaviour than NewLine
+
+        $cfile->addText("Texto al nivel normal");
+        $cfile->addTab();
+        $cfile->addText("Texto indentado");
+
+        $cfile->addTab();
+        $cfile->addText("Texto más indentado");
+        $cfile->addUntab();
+
+        $cfile->addUntab();
+        $cfile->addNewLine();
+
+
+        // Testing path names
+        $root->at("include.f2")->addText("Más pruebas y más");
+
+        // Testing the view
+        $view->at("c")->addText("Texto añadido desde la vista al fichero C");
+        $view->at("h")->addText("Texto añadido desde la vista al fichero H");
+
+        $root->dump();
+
+        echo "\nTree:\n";
+        system("tree {$dirpath}");
+    }
+
+}
