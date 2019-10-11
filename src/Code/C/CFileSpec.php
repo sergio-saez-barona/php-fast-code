@@ -22,9 +22,9 @@ class CFileSpec extends CFile
         parent::__construct($name, "h");
     }
 
-    protected function dumpPrefix()
+    protected function preDump()
     {
-        parent::dumpPrefix();
+        parent::preDump();
 
         $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
         Buffer::put("#ifndef {$str}");
@@ -32,12 +32,12 @@ class CFileSpec extends CFile
         Buffer::emptyline();
     }
 
-    protected function dumpSuffix()
+    protected function postDump()
     {
         Buffer::emptyline();
         Buffer::put("#endif");
 
-        parent::dumpSuffix();
+        parent::postDump();
     }
 
 }

@@ -32,6 +32,13 @@ abstract class Block extends Node implements PlaceHolderInterface
         }
     }
 
+    protected function prependNode($name, $arguments): Node
+    {
+        $node = Factory::create($name, ...$arguments);
+
+        return $this->prependContents($node);
+    }
+
     protected function appendNode($name, $arguments): Node
     {
         $node = Factory::create($name, ...$arguments);
@@ -44,12 +51,7 @@ abstract class Block extends Node implements PlaceHolderInterface
         $this->allow += $classes;
     }
 
-    /**
-     * @param Node $node
-     * @return Node
-     */
-    protected function appendContents(Node $node): Node
-    {
+    private function checkContent(Node $node) {
         if (count($this->allow) > 0) {
             $allowed = false;
             foreach ($this->allow as $className) {
@@ -58,14 +60,38 @@ abstract class Block extends Node implements PlaceHolderInterface
                     break;
                 }
             }
+
             if (!$allowed) {
                 $current = basename(str_replace('\\', DIRECTORY_SEPARATOR, get_class($node)));
                 $container = basename(str_replace('\\', DIRECTORY_SEPARATOR, get_class()));
                 throw new \LogicException("Nodes of type '$current' are not allowed in '$container' nodes");
             }
         }
+    }
 
-        $this->contents[] = $node;
+    /**
+     * @param Node $node
+     * @return Node
+     */
+    protected function prependContents(Node $node): Node
+    {
+        $this->checkContent($node);
+
+        array_unshift($this->contents, $node);
+        $node->setParent($this);
+
+        return $node;
+    }
+
+    /**
+     * @param Node $node
+     * @return Node
+     */
+    protected function appendContents(Node $node): Node
+    {
+        $this->checkContent($node);
+
+        array_push($this->contents, $node);
         $node->setParent($this);
 
         return $node;
@@ -73,22 +99,22 @@ abstract class Block extends Node implements PlaceHolderInterface
 
     public function dump()
     {
-        $this->dumpPrefix();
+        $this->preDump();
         foreach ($this->contents as $item) {
             $this->dumpNode($item);
         }
-        $this->dumpSuffix();
+        $this->postDump();
     }
 
-    protected function dumpSuffix()
+    protected function postDump()
     {
     }
 
-    protected function dumpPrefix()
+    protected function preDump()
     {
     }
 
-    protected function dumpNode($node)
+    protected function dumpNode(Node $node)
     {
         if (is_null($node))
             return;
@@ -116,7 +142,11 @@ abstract class Block extends Node implements PlaceHolderInterface
         $name = Str::capsCase2Slug($first);
         switch ($method) {
             case "add":
+            case "append":
                 return $this->appendNode($name, $arguments);
+                break;
+            case "prepend":
+                return $this->prependNode($name, $arguments);
                 break;
             default:
                 parent::__call($methodName, $arguments);

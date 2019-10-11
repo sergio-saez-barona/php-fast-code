@@ -28,9 +28,9 @@ abstract class CFile extends File
         $this->addSections();
     }
 
-    protected function dumpPrefix()
+    protected function preDump()
     {
-        parent::dumpPrefix();
+        parent::preDump();
 
         $header = $this->getHeaderNode();
 
@@ -76,11 +76,11 @@ abstract class CFile extends File
         }
     }
 
-    protected function dumpSuffix()
+    protected function postDump()
     {
         Buffer::emptyline();
 
-        parent::dumpSuffix();
+        parent::postDump();
     }
 
 }

@@ -67,19 +67,36 @@ class TextBlock extends Block
     /**
      * @return TextBlock
      */
-    public function getFooter():TextBlock
+    public function getFooter(): TextBlock
     {
         return $this->footer;
     }
 
-    protected function dumpPrefix()
+    /**
+     * @param bool $conditionalHeader
+     */
+    public function setConditionalHeader(bool $conditionalHeader): void
+    {
+        $this->conditionalHeader = $conditionalHeader;
+    }
+
+    /**
+     * @param bool $conditionalFooter
+     */
+    public function setConditionalFooter(bool $conditionalFooter): void
+    {
+        $this->conditionalFooter = $conditionalFooter;
+    }
+
+
+    protected function preDump()
     {
         if (!$this->conditionalHeader || $this->hasContents()) {
             $this->dumpNode($this->header);
         }
     }
 
-    protected function dumpSuffix()
+    protected function postDump()
     {
         if (!$this->conditionalFooter || $this->hasContents()) {
             $this->dumpNode($this->footer);

@@ -33,7 +33,7 @@ class File extends Block
         return $this->filename;
     }
 
-    protected function dumpPrefix()
+    protected function preDump()
     {
         Log::info("Opening file: '{$this->filename}'");
         Log::incTab();
@@ -41,7 +41,7 @@ class File extends Block
         ob_start();
     }
 
-    protected function dumpSuffix()
+    protected function postDump()
     {
         file_put_contents($this->filename, ob_get_clean());
 

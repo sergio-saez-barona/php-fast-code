@@ -23,9 +23,9 @@ class CFileBody extends CFile
         parent::__construct($name, "c");
     }
 
-    protected function dumpPrefix()
+    protected function preDump()
     {
-        parent::dumpPrefix();
+        parent::preDump();
 
         $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
         Buffer::put("#define {$str}");
