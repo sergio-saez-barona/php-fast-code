@@ -22,22 +22,27 @@ class CFileSpec extends CFile
         parent::__construct($name, "h");
     }
 
-    protected function preDump()
+    protected function addHeader()
     {
-        parent::preDump();
+        parent::addHeader();
+
+        $header = $this->getHeader();
 
         $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
-        Buffer::put("#ifndef {$str}");
-        Buffer::put("#define {$str}");
-        Buffer::emptyline();
+        $header->addText("#ifndef {$str}");
+        $header->addText("#define {$str}");
+        $header->addEmptyLine();
     }
 
-    protected function postDump()
+    protected function addFooter()
     {
-        Buffer::emptyline();
-        Buffer::put("#endif");
+        parent::addFooter();
 
-        parent::postDump();
+        $footer = $this->getFooter();
+
+        // Added in reverse order. It will be clear to create a TextBlock and prepend it
+        $footer->prependText("#endif");
+        $footer->prependEmptyLine();
     }
 
 }

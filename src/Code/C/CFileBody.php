@@ -23,13 +23,15 @@ class CFileBody extends CFile
         parent::__construct($name, "c");
     }
 
-    protected function preDump()
+    protected function addHeader()
     {
-        parent::preDump();
+        parent::addHeader();
+
+        $header = $this->getHeader();
 
         $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
-        Buffer::put("#define {$str}");
-        Buffer::emptyline();
+        $header->addText("#define {$str}");
+        $header->addEmptyLine();
     }
 
 }

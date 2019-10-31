@@ -92,23 +92,28 @@ abstract class Block extends Node implements PlaceHolderInterface
 
     public function dump()
     {
-        $this->preDump();
         foreach ($this->contents as $item) {
             $this->dumpNode($item);
         }
-        $this->postDump();
     }
 
-    protected function preDump()
-    {
-    }
-
-    protected function dumpNode(Node $node)
+    protected function dumpNode($node)
     {
         if (is_null($node))
             return;
 
+        if ($node instanceof Block)
+            $node->preDump();
+
+        /** @var Node $node */
         $node->dump();
+
+        if ($node instanceof Block)
+            $node->postDump();
+    }
+
+    protected function preDump()
+    {
     }
 
     protected function postDump()
