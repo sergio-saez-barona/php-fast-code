@@ -6,6 +6,8 @@ use ItiCps\Support\Facades\Log;
 
 class File extends Block
 {
+    use HeaderFooterTrait;
+
     /** @var string */
     private $filename;
 
@@ -31,6 +33,15 @@ class File extends Block
     public function getFilename(): string
     {
         return $this->filename;
+    }
+
+    public function dump()
+    {
+        $this->dumpNode($this->header);
+
+        parent::dump();
+
+        $this->dumpNode($this->footer);
     }
 
     protected function preDump()

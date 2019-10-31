@@ -5,10 +5,7 @@ namespace ItiCps\Code\C;
 
 
 use ItiCps\Code\Core\File;
-use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\Factory;
 use ItiCps\Support\Facades\Config;
 
 
@@ -25,22 +22,15 @@ abstract class CFile extends File
     {
         parent::__construct($name, $extension);
 
+        $this->addHeader();
         $this->addSections();
+        $this->addFooter();
     }
 
-    protected function preDump()
+    protected function addHeader()
     {
-        parent::preDump();
+        $header = $this->getHeader();
 
-        $header = $this->getHeaderNode();
-
-        $header->dump();
-    }
-
-    protected function getHeaderNode(): TextBlock
-    {
-        /** @var TextBlock $header */
-        $header = Factory::createTextBlock();
         /** @var CCommentBlock $comment */
         $comment = $header->addCommentBlock(null, true);
 
@@ -57,30 +47,24 @@ abstract class CFile extends File
 
         $header->addNewLine();
 
-        return $header;
     }
 
     protected function addSections()
     {
-
         foreach ($this->sections as $id => $label) {
-            /** @var Node $section */
+            /** @var TextBlock $section */
             $section = $this->addTextBlock()->as($id);
 
             if ($label != "") {
-                /** @var Node $header */
-                $header = Factory::create("comment-line-sep", $label, 80);
-
-                $section->setHeader($header, true);
+                $section->getHeader()->addCommentLineSep($label, 80);
+                $section->setConditionalHeader(true);
             }
         }
     }
 
-    protected function postDump()
+    protected function addFooter()
     {
-        Buffer::emptyline();
-
-        parent::postDump();
+        $this->getFooter()->addNewLine();
     }
 
 }

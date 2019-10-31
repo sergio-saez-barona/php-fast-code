@@ -19,39 +19,34 @@ abstract class Block extends Node implements PlaceHolderInterface
     // TRAITS
     use PlaceHolderTrait;
 
-    public function add($node, ...$arguments): Node
+    public function prepend(string $name, ...$arguments): Node
     {
-        if (is_string($node)) {
-            // $node is the name of the Node
-            return $this->appendNode($node, $arguments);
-        } elseif ($node instanceof Node && count($arguments) == 0) {
-            // $node is already a Node, so no arguments are expected
-            return $this->appendContents($node);
-        } else {
-            throw new \LogicException("Invalid invocation to add method");
-        }
+        return $this->prependNode($name, $arguments);
     }
 
-    protected function prependNode($name, $arguments): Node
+    protected function prependNode(string $name, $arguments): Node
     {
         $node = Factory::create($name, ...$arguments);
 
         return $this->prependContents($node);
     }
 
-    protected function appendNode($name, $arguments): Node
+    /**
+     * @param Node $node
+     * @return Node
+     */
+    protected function prependContents(Node $node): Node
     {
-        $node = Factory::create($name, ...$arguments);
+        $this->checkContent($node);
 
-        return $this->appendContents($node);
+        array_unshift($this->contents, $node);
+        $node->setParent($this);
+
+        return $node;
     }
 
-    protected function allow(...$classes)
+    private function checkContent(Node $node)
     {
-        $this->allow += $classes;
-    }
-
-    private function checkContent(Node $node) {
         if (count($this->allow) > 0) {
             $allowed = false;
             foreach ($this->allow as $className) {
@@ -69,18 +64,16 @@ abstract class Block extends Node implements PlaceHolderInterface
         }
     }
 
-    /**
-     * @param Node $node
-     * @return Node
-     */
-    protected function prependContents(Node $node): Node
+    public function append(string $name, ...$arguments): Node
     {
-        $this->checkContent($node);
+        return $this->appendNode($name, $arguments);
+    }
 
-        array_unshift($this->contents, $node);
-        $node->setParent($this);
+    protected function appendNode(string $name, $arguments): Node
+    {
+        $node = Factory::create($name, ...$arguments);
 
-        return $node;
+        return $this->appendContents($node);
     }
 
     /**
@@ -106,10 +99,6 @@ abstract class Block extends Node implements PlaceHolderInterface
         $this->postDump();
     }
 
-    protected function postDump()
-    {
-    }
-
     protected function preDump()
     {
     }
@@ -120,6 +109,10 @@ abstract class Block extends Node implements PlaceHolderInterface
             return;
 
         $node->dump();
+    }
+
+    protected function postDump()
+    {
     }
 
     public function hasContents(): bool
@@ -151,6 +144,11 @@ abstract class Block extends Node implements PlaceHolderInterface
             default:
                 parent::__call($methodName, $arguments);
         }
+    }
+
+    protected function allow(...$classes)
+    {
+        $this->allow += $classes;
     }
 
 }
