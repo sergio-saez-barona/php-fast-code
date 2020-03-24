@@ -40,7 +40,7 @@ class CCommentLine extends Text
     {
         $prefix = ($this->blockComments) ? "/*" : "//";
         $prefix .= (substr($this->line, 0, 1) == "*") ? "*" : " ";
-        $suffix = ($this->blockComments) ? "*/" : "";
+        $suffix = ($this->blockComments) ? " */" : "";
         $suffix .= (substr($this->line, -1, 1) == "*") ? "" : " ";
 
         Buffer::put("{$prefix}{$this->line}{$suffix}");
