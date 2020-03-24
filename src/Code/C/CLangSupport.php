@@ -17,7 +17,7 @@ class CLangSupport
         "comment-block" => \ItiCps\Code\C\CCommentBlock::class,
 
         "if" => \ItiCps\Code\C\CIf::class,
-        "swicth" => \ItiCps\Code\C\CSwitch::class,
+        "switch" => \ItiCps\Code\C\CSwitch::class,
         "case" => \ItiCps\Code\C\CCase::class,
         "while" => \ItiCps\Code\C\CWhile::class,
         "do" => \ItiCps\Code\C\CDo::class,
@@ -28,6 +28,7 @@ class CLangSupport
         "sentence" => \ItiCps\Code\C\CSentence::class,
 
         "function" => \ItiCps\Code\C\CFunction::class,
+        "parameter" => \ItiCps\Code\C\CParameter::class,
 
         "c-file" => \ItiCps\Code\C\CFileBody::class,
         "h-file" => \ItiCps\Code\C\CFileSpec::class,
