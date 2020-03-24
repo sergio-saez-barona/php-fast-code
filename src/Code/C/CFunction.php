@@ -6,6 +6,7 @@ use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\C\CParameter;
 
 class CFunction extends TextBlock
 {
