@@ -13,6 +13,13 @@ abstract class Node
     private $parent = null;
 
     /**
+     * Node constructor.
+     */
+    public function __construct()
+    {
+    }
+
+    /**
      * @return string
      */
     public function getNodeName(): string
