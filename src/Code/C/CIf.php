@@ -15,30 +15,34 @@ use ItiCps\Code\Facades\Buffer;
 class CIf extends TextBlock
 {
     private $condition;
+    private $hasElse;
 
     /**
      * CIf constructor.
      * @param $condition
      * @throws \Exception
      */
-    public function __construct($condition)
+    public function __construct($condition, $hasElse = false)
     {
         parent::__construct();
 
         $this->condition = $condition;
+        $this->hasElse = $hasElse;
 
-        /** @var TextBlock $else */
-        $else = Factory::createTextBlock();
+        if($hasElse) {
+            /** @var TextBlock $else */
+            $else = Factory::createTextBlock();
 
-        /** @var TextBlock $elseHeader */
-        $elseHeader = Factory::createTextBlock();
-        $elseHeader->addUntab();
-        $elseHeader->addString("} else {");
-        $elseHeader->addTab();
+            /** @var TextBlock $elseHeader */
+            $elseHeader = Factory::createTextBlock();
+            $elseHeader->addUntab();
+            $elseHeader->addString("} else {");
+            $elseHeader->addTab();
 
-        $else->setHeader($elseHeader, true);
+            $else->setHeader($elseHeader, true);
 
-        $this->setPlace($else, "else");
+            $this->setPlace($else, "else");
+        }
     }
 
     /**
@@ -66,7 +70,9 @@ class CIf extends TextBlock
         parent::dump();
 
         // else, if any
-        $this->getPlace("else")->dump();
+        if($hasElse) {
+            $this->getPlace("else")->dump();
+        }
 
         Buffer::untab();
         Buffer::put("}");
