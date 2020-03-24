@@ -41,7 +41,8 @@ class CFileSpec extends CFile
         $footer = $this->getFooter();
 
         // Added in reverse order. It will be clear to create a TextBlock and prepend it
-        $footer->prependText("#endif");
+        $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
+        $footer->prependText("#endif /* {$str} */");
         $footer->prependEmptyLine();
     }
 
