@@ -45,7 +45,7 @@ class CFunction extends TextBlock
      */
     public function addParameter(string $name, string $type = ""): CParameter
     {
-        $parameter = Factory::create("parameter", $name, $type);
+        $parameter = new CPparameter($name, $type);
         $this->parameters[] = $parameter;
 
         return $parameter;
