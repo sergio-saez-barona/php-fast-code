@@ -54,7 +54,7 @@ class CFunction extends TextBlock
 
     public function dump()
     {
-        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0));
+        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0 && $this->hasBody));
         $this->putParameters($this->hasBody);
         if ($this->hasBody) {
             Buffer::put(") {");
