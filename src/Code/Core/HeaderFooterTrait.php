@@ -38,4 +38,23 @@ trait HeaderFooterTrait
         return $this->footer;
     }
 
+    /**
+     * @param string $type
+     * @return HeaderFooterTrait
+     */
+    public function setHeader(TextBlock $header)
+    {
+        $this->header = $header;
+        return $this;
+    }
+
+    /**
+     * @param string $type
+     * @return HeaderFooterTrait
+     */
+    public function setFooter(TextBlock $footer)
+    {
+        $this->footer = $footer;
+        return $this;
+    }
 }
