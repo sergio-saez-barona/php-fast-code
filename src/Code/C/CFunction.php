@@ -46,7 +46,7 @@ class CFunction extends TextBlock
      */
     public function addParameter(string $name, string $type = ""): CParameter
     {
-        $parameter = new CPparameter($name, $type);
+        $parameter = new CParameter($name, $type);
         $this->parameters[] = $parameter;
 
         return $parameter;
