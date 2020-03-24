@@ -29,7 +29,7 @@ class CIf extends TextBlock
         $this->condition = $condition;
         $this->hasElse = $hasElse;
 
-        if($hasElse) {
+        if($this->hasElse) {
             /** @var TextBlock $else */
             $else = Factory::createTextBlock();
 
@@ -70,7 +70,7 @@ class CIf extends TextBlock
         parent::dump();
 
         // else, if any
-        if($hasElse) {
+        if($this->hasElse) {
             $this->getPlace("else")->dump();
         }
 
