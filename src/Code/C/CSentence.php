@@ -21,13 +21,14 @@ class CSentence extends Text
     /**
      * CSentence constructor.
      * @param string $sentence
-     * @param string $commant
+     * @param string $comment
      */
-    public function __construct(string $sentence, string $commant = "")
+    public function __construct(string $sentence, string $comment = "")
     {
         parent::__construct();
 
         $this->sentence = $sentence;
+        $this->comment = $comment;
     }
 
     /**
