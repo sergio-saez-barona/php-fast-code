@@ -35,30 +35,18 @@ class Test1 extends \ItiCps\Test\Code\Support\Test
             ->addHFile("test1", "h")->as("f2");
         $view->link($hfile, "h");
 
-        // Testing direct text
-        $cfile->addText("Esto es una prueba");
-        $cfile->addNewLine();
-        $cfile->addString("Otra línea de prueba"); // Same behaviour than Text
-        $cfile->addEmptyLine(); // Same behaviour than NewLine
-
-        $cfile->addText("Texto al nivel normal");
-        $cfile->addTab();
-        $cfile->addText("Texto indentado");
-
-        $cfile->addTab();
-        $cfile->addText("Texto más indentado");
-        $cfile->addUntab();
-
-        $cfile->addUntab();
-        $cfile->addNewLine();
-
-
         // Testing path names
-        $root->at("include.f2")->addText("Más pruebas y más");
+        $root->at("include.f2")->addText("#define MACRO1 \"Más pruebas y más\"");
 
         // Testing the view
-        $view->at("c")->addText("Texto añadido desde la vista al fichero C");
-        $view->at("h")->addText("Texto añadido desde la vista al fichero H");
+        $view->at("c")->addText("funcion(\"Texto añadido desde la vista al fichero C al final del fichero\");");
+        $view->at("h")->addText("#define MACRO2 \"Texto añadido desde la vista al fichero H\"");
+
+        $view->at("c.includes")->addText("// Los includes van aquí");
+        $view->at("c.global-vars")->addText("// Aquí las variables globales");
+        $view->at("c.local-vars")->addText("// Aquí las variables locales");
+        $view->at("c.local-code")->addText("// Una función local");
+        $view->at("c.global-code")->addText("// Una función local");
 
         $root->dump();
 

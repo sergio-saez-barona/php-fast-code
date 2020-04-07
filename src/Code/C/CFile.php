@@ -59,6 +59,9 @@ abstract class CFile extends File
                 $section->getHeader()->addCommentLineSep($label, 80);
                 $section->setConditionalHeader(true);
             }
+
+            $section->getFooter()->addNewLine();
+            $section->setConditionalFooter(true);
         }
     }
 
