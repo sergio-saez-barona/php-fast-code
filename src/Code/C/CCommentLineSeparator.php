@@ -16,7 +16,7 @@ class CCommentLineSeparator extends CCommentLine
      * @param $line
      * @param int $width
      */
-    public function __construct(string $line, $width = 0)
+    public function __construct(string $line, int $width = 0)
     {
         $str = "*** {$line} ";
         if ($width == 0) {

@@ -12,6 +12,10 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CFor extends TextBlock
 {
+    public static $sections = [
+        "<default>" => "Adds stuff to the loop body"
+    ];
+
     private $init;
     private $condition;
     private $step;
@@ -29,39 +33,6 @@ class CFor extends TextBlock
         $this->init = $init;
         $this->condition = $condition;
         $this->step = $step;
-    }
-
-    /**
-     * @param mixed $init
-     * @return CFor
-     */
-    public function setInit($init): CFor
-    {
-        $this->init = $init;
-
-        return $this;
-    }
-
-    /**
-     * @param mixed $condition
-     * @return CFor
-     */
-    public function setCondition($condition): CFor
-    {
-        $this->condition = $condition;
-
-        return $this;
-    }
-
-    /**
-     * @param mixed $step
-     * @return CFor
-     */
-    public function setStep($step): CFor
-    {
-        $this->step = $step;
-
-        return $this;
     }
 
     public function dump()

@@ -11,6 +11,10 @@ use ItiCps\Code\Facades\Factory;
 
 class CSwitch extends TextBlock
 {
+    public static $sections = [
+        "default" => "Default case (optional)"
+    ];
+
     private $expression;
 
     /**
@@ -20,6 +24,8 @@ class CSwitch extends TextBlock
     public function __construct($expression)
     {
         parent::__construct();
+
+        $this->allow(CCase::class);
 
         $this->expression = $expression;
 
@@ -31,7 +37,8 @@ class CSwitch extends TextBlock
 
         /** @var TextBlock $default */
         $default = Factory::createTextBlock();
-        $default->setHeader($defaultHeader, true);
+        $default->setHeader($defaultHeader);
+        $default->setConditionalHeader(true);
 
         $this->setPlace($default, "default");
     }
@@ -61,19 +68,4 @@ class CSwitch extends TextBlock
         Buffer::untab(2);
         Buffer::put("}");
     }
-
-    /**
-     * @param Node $node
-     * @return Node
-     * @throws \Exception
-     */
-    protected function appendContents(Node $node): Node
-    {
-        if (!($node instanceof CCase)) {
-            throw new \LogicException("'Switch' nodes only accept 'Case' nodes");
-        }
-
-        return parent::appendContents($node);
-    }
-
 }

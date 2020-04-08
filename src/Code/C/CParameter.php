@@ -46,6 +46,8 @@ class CParameter extends Expression
     }
 
     /**
+     * Sets the type of this parameter
+     * 
      * @param string $type
      * @return CParameter
      */

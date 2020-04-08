@@ -14,25 +14,26 @@ use ItiCps\Code\Facades\Buffer;
 
 class CCommentBlock extends Text
 {
-
     private $docFormat = false;
     private $lines = [];
 
     /**
      * CCommentNode constructor.
+     *
      * @param string|null $line
      * @param bool $docFormat
      */
-    public function __construct(string $line = null, bool $docFormat = false)
+    public function __construct(string $line = "", bool $docFormat = false)
     {
         $this->docFormat = $docFormat;
 
-        if (!is_null($line)) {
+        if (!$line) {
             $this->addLine($line);
         }
     }
 
     /**
+     * Adds a new text line to the comment block
      * @param string $line
      * @return $this
      */
@@ -49,6 +50,7 @@ class CCommentBlock extends Text
     }
 
     /**
+     * Adds a new text line to the comment block
      * @param string $str
      * @return Node
      */

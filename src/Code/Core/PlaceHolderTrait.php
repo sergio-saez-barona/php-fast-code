@@ -13,6 +13,7 @@ use ItiCps\Code\Contracts\PlaceHolderInterface;
 trait PlaceHolderTrait
 {
     private $places = [];
+    private $placesDoc = [];
 
     /**
      * @param string $name
@@ -63,6 +64,27 @@ trait PlaceHolderTrait
         } else {
             throw new \Exception("Invalid node with name '$name'");
         }
+    }
+
+    /**
+     * @param string $name
+     * @return string
+     */
+    public function getPlaceDoc(string $name) : string
+    {
+        if (isset($this->placesDoc[$name])) {
+            return $this->placesDoc[$name];
+        } else {
+            return "";
+        }
+    }
+
+    /**
+     * @param string $name
+     */
+    public function setPlaceDoc(string $name, string $text)
+    {
+        $this->placesDoc[$name] = $text;
     }
 
 }

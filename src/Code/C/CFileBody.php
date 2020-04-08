@@ -9,7 +9,7 @@ use ItiCps\Code\Facades\Buffer;
 
 class CFileBody extends CFile
 {
-    protected $sections = [
+    public static $sections = [
         "includes" => "Includes",
         "global-vars" => "Global Variables",
         "local-vars" => "Local Variables",

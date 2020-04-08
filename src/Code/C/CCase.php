@@ -7,6 +7,7 @@ use ItiCps\Code\Facades\Buffer;
 
 class CCase extends TextBlock
 {
+
     /** @var array $labels */
     private $labels = [];
     /**
@@ -28,6 +29,8 @@ class CCase extends TextBlock
     }
 
     /**
+     * Adds an extra label to this case
+     *
      * @param string $label
      * @return CCase
      */
@@ -39,10 +42,12 @@ class CCase extends TextBlock
     }
 
     /**
+     * Set if a final breask is required or not (default: true)
+     *
      * @param bool $breakRequired
      * @return CCase
      */
-    public function setBreakRequired(bool $breakRequired): CCase
+    public function setBreakRequired(bool $breakRequired = true): CCase
     {
         $this->breakRequired = $breakRequired;
 

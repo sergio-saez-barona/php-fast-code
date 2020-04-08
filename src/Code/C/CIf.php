@@ -14,6 +14,11 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CIf extends TextBlock
 {
+    public static $sections = [
+        "<default>" => "Adds stuff to the if-then body",
+        "else" => "Adds stuff to the if-else body (optional)",
+    ];
+
     private $condition;
     private $hasElse;
 
@@ -43,17 +48,6 @@ class CIf extends TextBlock
 
             $this->setPlace($else, "else");
         }
-    }
-
-    /**
-     * @param mixed $condition
-     * @return CIf
-     */
-    public function setCondition($condition): CIf
-    {
-        $this->condition = $condition;
-
-        return $this;
     }
 
     /**

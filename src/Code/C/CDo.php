@@ -8,6 +8,10 @@ use ItiCps\Code\Facades\Buffer;
 
 class CDo extends TextBlock
 {
+    public static $sections = [
+        "<default>" => "Adds stuff to the loop body"
+    ];
+
     private $condition;
 
     /**
@@ -19,17 +23,6 @@ class CDo extends TextBlock
         parent::__construct();
 
         $this->condition = $condition;
-    }
-
-    /**
-     * @param mixed $condition
-     * @return CDo
-     */
-    public function setCondition($condition): CDo
-    {
-        $this->condition = $condition;
-
-        return $this;
     }
 
     public function dump()

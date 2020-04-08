@@ -39,6 +39,8 @@ trait HeaderFooterTrait
     }
 
     /**
+     * Sets a TextBlock to be used as the header
+     *
      * @param string $type
      * @return HeaderFooterTrait
      */
@@ -49,6 +51,8 @@ trait HeaderFooterTrait
     }
 
     /**
+     * Sets a TextBlock to be used as the footer
+     *
      * @param string $type
      * @return HeaderFooterTrait
      */

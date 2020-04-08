@@ -10,6 +10,10 @@ use ItiCps\Code\C\CParameter;
 
 class CFunction extends TextBlock
 {
+    public static $sections = [
+        "<default>" => "Adds stuff to function body (only in function definition)"
+    ];
+
     private $name;
     private $hasBody = false;
     private $parameters = [];

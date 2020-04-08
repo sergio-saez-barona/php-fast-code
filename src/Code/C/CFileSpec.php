@@ -6,7 +6,7 @@ use ItiCps\Code\Facades\Buffer;
 
 class CFileSpec extends CFile
 {
-    protected $sections = [
+    public static $sections = [
         "includes" => "Includes",
         "defines" => "Defines",
         "macros" => "Macros",

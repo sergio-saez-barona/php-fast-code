@@ -11,7 +11,7 @@ use ItiCps\Support\Facades\Config;
 
 abstract class CFile extends File
 {
-    protected $sections = [];
+    public static $sections = [];
 
     /**
      * CFile constructor.
@@ -53,7 +53,7 @@ abstract class CFile extends File
     {
         foreach ($this->sections as $id => $label) {
             /** @var TextBlock $section */
-            $section = $this->addTextBlock()->as($id);
+            $section = $this->addTextBlock()->as($id, $label);
 
             if ($label != "") {
                 $section->getHeader()->addCommentLineSep($label, 80);

@@ -25,6 +25,8 @@ class TextBlock extends Block
     }
 
     /**
+     * If true, the header is shown iff the TextBlock has contents
+     *
      * @param bool $conditionalHeader
      */
     public function setConditionalHeader(bool $conditionalHeader): void
@@ -33,6 +35,8 @@ class TextBlock extends Block
     }
 
     /**
+     * If true, the footer is shown iff the TextBlock has contents
+     *
      * @param bool $conditionalFooter
      */
     public function setConditionalFooter(bool $conditionalFooter): void

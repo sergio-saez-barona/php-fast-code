@@ -14,7 +14,7 @@ use ItiCps\Utilities\Str;
 abstract class Block extends Node implements PlaceHolderInterface
 {
     private $contents = [];
-    private $allow = [];
+    private $allowedClasses = [];
 
     // TRAITS
     use PlaceHolderTrait;
@@ -47,9 +47,9 @@ abstract class Block extends Node implements PlaceHolderInterface
 
     private function checkContent(Node $node)
     {
-        if (count($this->allow) > 0) {
+        if (count($this->allowedClasses) > 0) {
             $allowed = false;
-            foreach ($this->allow as $className) {
+            foreach ($this->allowedClasses as $className) {
                 if (is_a($node, $className)) {
                     $allowed = true;
                     break;
@@ -57,11 +57,24 @@ abstract class Block extends Node implements PlaceHolderInterface
             }
 
             if (!$allowed) {
-                $current = basename(str_replace('\\', DIRECTORY_SEPARATOR, get_class($node)));
-                $container = basename(str_replace('\\', DIRECTORY_SEPARATOR, get_class()));
-                throw new \LogicException("Nodes of type '$current' are not allowed in '$container' nodes");
+                $current = $node->getNodeClassName();
+                $container = $this->getNodeClassName();
+                throw new \LogicException("Nodes of type '{$current}' are not allowed in '{$container}' nodes");
             }
         }
+    }
+
+    /**
+     * Returns the names of the node classes that are allowed.
+     * An empty array means any node is allowed.
+     */
+    public function getAllowInfo()
+    {
+        $info = [];
+        foreach ($this->allowedClasses as $className) {
+            $info[] = $this->getNodeClassName($className);
+        }
+        return $info;
     }
 
     public function append(string $name, ...$arguments): Node
@@ -90,6 +103,26 @@ abstract class Block extends Node implements PlaceHolderInterface
         return $node;
     }
 
+    /**
+     * @param string $name
+     * @param string $doc = ""
+     * @return $this
+     * @throws \Exception
+     */
+    public function as(string $name, string $doc = "")
+    {
+        if (!is_null($this->parent)) {
+            $this->parent->setPlace($this, $name);
+            if ($doc) {
+                $this->parent->setPlaceDoc($name, $doc);
+            }
+        } else {
+            throw new \LogicException("Trying to set a new name '$name' to node without a parent block");
+        }
+
+        return $this;
+    }
+
     public function dump()
     {
         foreach ($this->contents as $item) {
@@ -102,14 +135,16 @@ abstract class Block extends Node implements PlaceHolderInterface
         if (is_null($node))
             return;
 
-        if ($node instanceof Block)
+        if ($node instanceof Block) {
             $node->preDump();
+        }
 
         /** @var Node $node */
         $node->dump();
 
-        if ($node instanceof Block)
+        if ($node instanceof Block) {
             $node->postDump();
+        }
     }
 
     protected function preDump()
@@ -153,7 +188,7 @@ abstract class Block extends Node implements PlaceHolderInterface
 
     protected function allow(...$classes)
     {
-        $this->allow += $classes;
+        $this->allowedClasses = $classes;
     }
 
 }

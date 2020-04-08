@@ -18,9 +18,11 @@ class Test1 extends \ItiCps\Test\Code\Support\Test
 
     public function run()
     {
-        $dirpath = sys_get_temp_dir() . "/fast-code-" . (basename(__FILE__, ".php"));
+        $lang = "c";
 
-        Code::setCurrentLanguage("c");
+        $dirpath = sys_get_temp_dir() . "/fast-code-{$lang}-" . (basename(__FILE__, ".php"));
+
+        Code::setCurrentLanguage($lang);
 
         /** @var Directory $root */
         $root = Factory::create("directory", $dirpath);

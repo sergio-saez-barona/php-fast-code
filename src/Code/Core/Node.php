@@ -7,10 +7,10 @@ use ItiCps\Utilities\Str;
 abstract class Node
 {
     protected $nodeName = "";
+    protected $placeName = "";
 
-    private $placeName = "";
     /** @var Block $parent */
-    private $parent = null;
+    protected $parent = null;
 
     /**
      * Node constructor.
@@ -36,6 +36,18 @@ abstract class Node
     }
 
     /**
+     * Returns the name of the node class.
+     *
+     * @return string
+     */
+    public function getNodeClassName(string $className = "") {
+        if (!$className) {
+            $className = get_class($this);
+        }
+        return basename(str_replace('\\', DIRECTORY_SEPARATOR, $className));
+    }
+
+    /**
      * @return string
      */
     public function getPlaceName()
@@ -49,22 +61,6 @@ abstract class Node
     public function setPlaceName($placeName)
     {
         $this->placeName = $placeName;
-    }
-
-    /**
-     * @param string $name
-     * @return $this
-     * @throws \Exception
-     */
-    public function as(string $name)
-    {
-        if (!is_null($this->parent)) {
-            $this->parent->setPlace($this, $name);
-        } else {
-            throw new \LogicException("Trying to set a new name '$name' to node without a parent block");
-        }
-
-        return $this;
     }
 
     abstract public function dump();
@@ -102,7 +98,7 @@ abstract class Node
     /**
      * @param Node $parent
      */
-    public function setParent(Node $parent)
+    public function setParent(Block $parent)
     {
         $this->parent = $parent;
     }

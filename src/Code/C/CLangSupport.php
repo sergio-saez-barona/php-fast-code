@@ -15,7 +15,6 @@ class CLangSupport
         "comment-line" => \ItiCps\Code\C\CCommentLine::class,
         "comment-line-sep" => \ItiCps\Code\C\CCommentLineSeparator::class,
         "comment-block" => \ItiCps\Code\C\CCommentBlock::class,
-        "new-line" => \ItiCps\Code\Core\NewLine::class,
 
         "if" => \ItiCps\Code\C\CIf::class,
         "switch" => \ItiCps\Code\C\CSwitch::class,
