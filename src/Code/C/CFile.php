@@ -32,7 +32,7 @@ abstract class CFile extends File
         $header = $this->getHeader();
 
         /** @var CCommentBlock $comment */
-        $comment = $header->addCommentBlock(null, true);
+        $comment = $header->addCommentBlock("", true);
 
         $comment->addLine("@file {$this->getFilename()}");
         $comment->addLine("");
