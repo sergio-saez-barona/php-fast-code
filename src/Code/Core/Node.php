@@ -98,7 +98,7 @@ abstract class Node
     /**
      * @param Node $parent
      */
-    public function setParent(Block $parent)
+    public function setParent(Node $parent)
     {
         $this->parent = $parent;
     }
