@@ -32,6 +32,17 @@ class CSentence extends Text
     }
 
     /**
+     * @param string $sentence
+     * @return CSentence
+     */
+    public function setSentence(string $sentence)
+    {
+        $this->sentence = $sentence;
+
+        return $this;
+    }
+
+    /**
      * Sets a string as the comment for this sentence
      *
      * @param string $comment
