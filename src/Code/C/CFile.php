@@ -51,7 +51,7 @@ abstract class CFile extends File
 
     protected function addSections()
     {
-        foreach ($this->sections as $id => $label) {
+        foreach (static::$sections as $id => $label) {
             /** @var TextBlock $section */
             $section = $this->addTextBlock()->as($id, $label);
 
