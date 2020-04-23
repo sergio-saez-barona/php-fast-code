@@ -13,6 +13,7 @@ class CFileBody extends CFile
         "includes" => "Includes",
         "global-vars" => "Global Variables",
         "local-vars" => "Local Variables",
+        "decls" => "Function Declarations",
         "defs" => "", // Without header
         "local-code" => "Local Functions",
         "global-code" => "Exported Functions",

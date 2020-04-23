@@ -11,6 +11,7 @@ class CFileSpec extends CFile
         "defines" => "Defines",
         "macros" => "Macros",
         "types" => "Types",
+        "decls" => "Function Declarations",
         "inlines" => "Inline Functions",
     ];
 
