@@ -27,7 +27,7 @@ class CCommentBlock extends Text
     {
         $this->docFormat = $docFormat;
 
-        if (!$line) {
+        if ($line) {
             $this->addLine($line);
         }
     }
