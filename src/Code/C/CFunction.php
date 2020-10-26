@@ -79,7 +79,7 @@ class CFunction extends TextBlock
     protected function putParameters($multiline = true)
     {
         if (count($this->parameters) == 0) {
-            Buffer::put("void");
+            Buffer::put("void", false);
             return;
         }
 
