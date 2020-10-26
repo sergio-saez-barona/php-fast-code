@@ -78,8 +78,10 @@ class CFunction extends TextBlock
      */
     protected function putParameters($multiline = true)
     {
-        if (count($this->parameters) == 0)
+        if (count($this->parameters) == 0) {
+            Buffer::put("void");
             return;
+        }
 
         if ($multiline) {
             Buffer::tab();
