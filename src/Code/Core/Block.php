@@ -35,7 +35,7 @@ abstract class Block extends Node implements PlaceHolderInterface
      * @param Node $node
      * @return Node
      */
-    protected function prependContents(Node $node): Node
+    public function prependContents(Node $node): Node
     {
         $this->checkContent($node);
 
@@ -93,7 +93,7 @@ abstract class Block extends Node implements PlaceHolderInterface
      * @param Node $node
      * @return Node
      */
-    protected function appendContents(Node $node): Node
+    public function appendContents(Node $node): Node
     {
         $this->checkContent($node);
 
