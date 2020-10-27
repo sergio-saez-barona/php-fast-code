@@ -34,23 +34,23 @@ class PhpClass extends TextBlock
         $this->name = $name;
         $this->superclass = $superclass;
 
-        $prolog= $this->addNode()->as("prolog");
+        $prolog= $this->addTextBlock()->as("prolog");
         $prolog->setFooter(new NewLine(), true);
 
-        $constants= $this->addNode()->as("constants");
+        $constants= $this->addTextBlock()->as("constants");
         $constants->setFooter(new NewLine(), true);
 
-        $members = $this->addNode()->as("members");
-        $members->addNode()->as("public");
-        $members->addNode()->as("protected");
-        $members->addNode()->as("private");
+        $members = $this->addTextBlock()->as("members");
+        $members->addTextBlock()->as("public");
+        $members->addTextBlock()->as("protected");
+        $members->addTextBlock()->as("private");
 
         $this->addNewLine();
 
-        $methods = $this->addNode()->as("methods");
-        $methods->addNode()->as("public");
-        $methods->addNode()->as("protected");
-        $methods->addNode()->as("private");
+        $methods = $this->addTextBlock()->as("methods");
+        $methods->addTextBlock()->as("public");
+        $methods->addTextBlock()->as("protected");
+        $methods->addTextBlock()->as("private");
     }
 
     /**
