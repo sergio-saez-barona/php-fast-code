@@ -2,11 +2,11 @@
 
 namespace ItiCps\Code;
 
-use ItiCps\Code\Contracts\FactoryInterface;
+use ItiCps\Code\Contracts\CodeFactoryInterface;
 use ItiCps\Code\Core\Node;
 use ItiCps\Utilities\Str;
 
-class CodeFactory implements FactoryInterface
+class CodeFactory implements CodeFactoryInterface
 {
     private $lang;
     private $repository = [];

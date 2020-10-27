@@ -4,7 +4,7 @@ namespace ItiCps\Code\Contracts;
 
 use ItiCps\Code\Core\Node;
 
-interface FactoryInterface
+interface CodeFactoryInterface
 {
     public function getLang(): string;
 
