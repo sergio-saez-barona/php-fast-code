@@ -9,7 +9,7 @@
 namespace ItiCps\Code\Php;
 
 
-use ItiCps\Code\CodeFactory;
+use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\Core\NewLine;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
