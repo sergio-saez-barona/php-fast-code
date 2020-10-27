@@ -8,7 +8,7 @@
 
 namespace ItiCps\Code\Php;
 
-use ItiCps\Code\Expression;
+use ItiCps\Code\Core\Expression;
 
 class PhpParameter extends Expression
 {

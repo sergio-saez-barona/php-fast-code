@@ -9,9 +9,11 @@
 namespace ItiCps\Code\Php;
 
 
-use ItiCps\Code\NewLine;
+use ItiCps\Code\Core\NewLine;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
 
-class PhpClass extends PhpNode
+class PhpClass extends TextBlock
 {
 
     private $name = "";
@@ -101,33 +103,33 @@ class PhpClass extends PhpNode
     public function dump()
     {
         if ($this->namespace != "") {
-            $this->put("namespace {$this->namespace};");
-            $this->emptyline();
+            Buffer::put("namespace {$this->namespace};");
+            Buffer::emptyline();
         }
 
         if (count($this->uses) > 0) {
             foreach ($this->uses as $classname) {
-                $this->put("use {$classname};");
+                Buffer::put("use {$classname};");
             }
-            $this->emptyline();
+            Buffer::emptyline();
         }
 
         if ($this->isAbstract()) {
-            $this->put("abstract ", false);
+            Buffer::put("abstract ", false);
         }
 
-        $this->put("class {$this->name}", false);
+        Buffer::put("class {$this->name}", false);
         if ($this->superclass != "") {
-            $this->put(" extends {$this->superclass}", false);
+            Buffer::put(" extends {$this->superclass}", false);
         }
-        $this->emptyline(); // newline after class declaration
-        $this->put("{");
-        $this->tab();
+        Buffer::emptyline(); // newline after class declaration
+        Buffer::put("{");
+        Buffer::tab();
 
         parent::dump();
 
-        $this->untab();
-        $this->put("}");
+        Buffer::untab();
+        Buffer::put("}");
     }
 
 }

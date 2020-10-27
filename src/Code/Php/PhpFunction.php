@@ -8,8 +8,10 @@
 
 namespace ItiCps\Code\Php;
 
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
 
-class PhpFunction extends PhpNode
+class PhpFunction extends TextBlock
 {
     private $name;
     private $parameters = [];
@@ -36,9 +38,9 @@ class PhpFunction extends PhpNode
 
     /**
      * @param string $return
-     * @return PhpMethod
+     * @return PhpFunction
      */
-    public function setReturn($return)
+    public function setReturn($return) : PhpFunction
     {
         $this->return = $return;
         return $this;
@@ -61,29 +63,29 @@ class PhpFunction extends PhpNode
         foreach ($this->parameters as $parameter) {
             $list[] = $parameter->toString();
         }
-        $this->write(implode(", ", $list), false);
+        Buffer::write(implode(", ", $list), false);
     }
 
     public function dump()
     {
         // Method name and parameters
-        $this->put("function {$this->name}(", false);
+        Buffer::put("function {$this->name}(", false);
         $this->putParameters();
-        $this->write(")", ($this->return == ""));
+        Buffer::write(")", ($this->return == ""));
 
         // Return name, if any
         if ($this->return != "") {
-            $this->put(": {$this->return}");
+            Buffer::put(": {$this->return}");
         }
 
-        $this->put("{");
-        $this->tab();
+        Buffer::put("{");
+        Buffer::tab();
 
         parent::dump();
 
-        $this->untab();
-        $this->put("}");
-        $this->emptyline();
+        Buffer::untab();
+        Buffer::put("}");
+        Buffer::emptyline();
     }
 
 }
