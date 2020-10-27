@@ -9,6 +9,7 @@
 namespace ItiCps\Code\Php;
 
 
+use ItiCps\Code\CodeFactory;
 use ItiCps\Code\Core\NewLine;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
@@ -35,10 +36,15 @@ class PhpClass extends TextBlock
         $this->superclass = $superclass;
 
         $prolog= $this->addTextBlock()->as("prolog");
-        $prolog->setFooter(new NewLine(), true);
+        $newline = CodeFactory::create("text-block");
+        $newline->addNewLine();
+
+        $prolog->setFooter($newline, true);
 
         $constants= $this->addTextBlock()->as("constants");
-        $constants->setFooter(new NewLine(), true);
+        $newline = CodeFactory::create("text-block");
+        $newline->addNewLine();
+        $constants->setFooter($newline, true);
 
         $members = $this->addTextBlock()->as("members");
         $members->addTextBlock()->as("public");
