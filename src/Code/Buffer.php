@@ -9,6 +9,7 @@ class Buffer implements BufferInterface
 {
     private $tabSize = 3;
     private $column = 0;
+    private $lastNewline = true;
 
     /**
      * @return int
@@ -54,9 +55,13 @@ class Buffer implements BufferInterface
      * @param string $input
      * @param bool $newline
      */
-    public function put($input, $newline = true)
+    public function put(string $input, bool $newline = true)
     {
-        $this->write($this->indent($input, $this->column), $newline);
+        if ($this->lastNewline) {
+            $input = $this->indent($input, $this->column);
+        }
+        $this->write($input, $newline);
+        $this->lastNewline = $newline;
     }
 
     /**
@@ -64,7 +69,7 @@ class Buffer implements BufferInterface
      * @param string $input
      * @param bool $newline
      */
-    public function write($input, $newline = true)
+    public function write(string $input, bool $newline = true)
     {
         echo $input . (($newline) ? "\n" : "");
     }
@@ -75,6 +80,7 @@ class Buffer implements BufferInterface
     public function emptyline()
     {
         echo "\n";
+        $this->lastNewline = true;
     }
 
 
