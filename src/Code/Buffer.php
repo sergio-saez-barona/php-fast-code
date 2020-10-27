@@ -27,12 +27,12 @@ class Buffer implements BufferInterface
         $this->tabSize = $tabSize;
     }
 
-    public function tab($inc = 1)
+    public function tab(int $inc = 1)
     {
         $this->column += $inc;
     }
 
-    public function untab($dec = 1)
+    public function untab(int $dec = 1)
     {
         $this->column -= $dec;
 
@@ -61,7 +61,6 @@ class Buffer implements BufferInterface
             $input = $this->indent($input, $this->column);
         }
         $this->write($input, $newline);
-        $this->lastNewline = $newline;
     }
 
     /**
@@ -72,6 +71,7 @@ class Buffer implements BufferInterface
     public function write(string $input, bool $newline = true)
     {
         echo $input . (($newline) ? "\n" : "");
+        $this->lastNewline = $newline;
     }
 
     /**
