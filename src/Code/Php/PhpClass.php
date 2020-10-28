@@ -35,24 +35,22 @@ class PhpClass extends TextBlock
         $this->name = $name;
         $this->superclass = $superclass;
 
+        /** @var TextBlock $prolog */
         $prolog = $this->addTextBlock()->as("prolog");
-        $newline = CodeFactory::create("text-block");
-        $newline->addNewLine();
-        $prolog->setFooter($newline, true);
+        $prolog->getFooter()->addNewLine();
+        $prolog->setConditionalFooter(true);
 
         $constants = $this->addTextBlock()->as("constants");
-        $newline = CodeFactory::create("text-block");
-        $newline->addNewLine();
-        $constants->setFooter($newline, true);
+        $constants->getFooter()->addNewLine();
+        $constants->setConditionalFooter(true);
 
         $members = $this->addTextBlock()->as("members");
         $members->addTextBlock()->as("public");
         $members->addTextBlock()->as("protected");
         $members->addTextBlock()->as("private");
 
-        $newline = CodeFactory::create("text-block");
-        $newline->addNewLine();
-        $members->setFooter($newline, true);
+        $members->getFooter()->addNewLine();
+        $members->setConditionalFooter(true);
 
         $methods = $this->addTextBlock()->as("methods");
         $methods->addTextBlock()->as("public");
