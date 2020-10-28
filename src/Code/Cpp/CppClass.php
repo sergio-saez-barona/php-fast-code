@@ -36,7 +36,7 @@ class CppClass extends TextBlock
             ->setHeader("public:", true)
             ->setFooter(CodeFactory::createNewLine(), true);
 
-        $methods = $this->addNode()->as("methods");
+        $methods = $this->addTexBlock()->as("methods");
         $methods->addTextBlock()->as("public")
             ->setHeader("public:", true);
         $methods->addTextBlock()->as("protected")

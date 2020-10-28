@@ -10,6 +10,7 @@ namespace ItiCps\Code\Php;
 
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\CodeFactory;
 
 class PhpFunction extends TextBlock
 {
@@ -48,7 +49,7 @@ class PhpFunction extends TextBlock
 
     public function addParameter($name, $type = "", $value = "", $isString = false)
     {
-        $parameter = $this->createNode("PhpParameter", [$name, $type, $value, $isString]);
+        $parameter = CodeFactory::create("parameter", $name, $type, $value, $isString);
         $this->parameters[] = $parameter;
         
         return $parameter;
