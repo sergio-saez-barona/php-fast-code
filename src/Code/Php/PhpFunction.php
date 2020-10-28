@@ -49,7 +49,7 @@ class PhpFunction extends TextBlock
 
     public function addParameter($name, $type = "", $value = "", $isString = false)
     {
-        $parameter = CodeFactory::create("parameter", $name, $type, $value, $isString);
+        $parameter = new PhpParameter($name, $type, $value, $isString);
         $this->parameters[] = $parameter;
         
         return $parameter;
