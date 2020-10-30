@@ -103,7 +103,7 @@ class CFunction extends TextBlock
      * @return Node
      * @throws \Exception
      */
-    protected function appendContents(Node $node): Node
+    public function appendContents(Node $node): Node
     {
         if (!$this->hasBody) {
             throw new \LogicException("Function declarations do not accept any nested element");
