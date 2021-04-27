@@ -3,7 +3,7 @@
 
 namespace ItiCps\Code\Facades;
 
-use ItiCps\Code\Contracts\FactoryInterface;
+use ItiCps\Code\Contracts\CodeFactoryInterface;
 use ItiCps\Support\Facades\Facade;
 
 /**
@@ -16,7 +16,7 @@ use ItiCps\Support\Facades\Facade;
  * @method static create(string $nodeName, ...$arguments): Node;
  * @method static createTextBlock(): TextBlock
  */
-class Factory extends Facade
+class CodeFactory extends Facade
 {
     /**
      * Get the registered name of the component.
@@ -25,7 +25,7 @@ class Factory extends Facade
      */
     protected static function getFacadeAccessor()
     {
-        return FactoryInterface::class;
+        return CodeFactoryInterface::class;
     }
 
 }

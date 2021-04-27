@@ -5,7 +5,7 @@ namespace ItiCps\Code\C;
 use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\C\CParameter;
 
 class CFunction extends TextBlock
@@ -78,8 +78,10 @@ class CFunction extends TextBlock
      */
     protected function putParameters($multiline = true)
     {
-        if (count($this->parameters) == 0)
+        if (count($this->parameters) == 0) {
+            Buffer::put("void", false);
             return;
+        }
 
         if ($multiline) {
             Buffer::tab();
@@ -101,7 +103,7 @@ class CFunction extends TextBlock
      * @return Node
      * @throws \Exception
      */
-    protected function appendContents(Node $node): Node
+    public function appendContents(Node $node): Node
     {
         if (!$this->hasBody) {
             throw new \LogicException("Function declarations do not accept any nested element");

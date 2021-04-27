@@ -8,7 +8,7 @@
 namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Contracts\PlaceHolderInterface;
-use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Utilities\Str;
 
 abstract class Block extends Node implements PlaceHolderInterface
@@ -26,7 +26,7 @@ abstract class Block extends Node implements PlaceHolderInterface
 
     protected function prependNode(string $name, $arguments): Node
     {
-        $node = Factory::create($name, ...$arguments);
+        $node = CodeFactory::create($name, ...$arguments);
 
         return $this->prependContents($node);
     }
@@ -35,7 +35,7 @@ abstract class Block extends Node implements PlaceHolderInterface
      * @param Node $node
      * @return Node
      */
-    protected function prependContents(Node $node): Node
+    public function prependContents(Node $node): Node
     {
         $this->checkContent($node);
 
@@ -84,7 +84,7 @@ abstract class Block extends Node implements PlaceHolderInterface
 
     protected function appendNode(string $name, $arguments): Node
     {
-        $node = Factory::create($name, ...$arguments);
+        $node = CodeFactory::create($name, ...$arguments);
 
         return $this->appendContents($node);
     }
@@ -93,7 +93,7 @@ abstract class Block extends Node implements PlaceHolderInterface
      * @param Node $node
      * @return Node
      */
-    protected function appendContents(Node $node): Node
+    public function appendContents(Node $node): Node
     {
         $this->checkContent($node);
 

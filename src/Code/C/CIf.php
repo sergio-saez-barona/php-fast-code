@@ -5,7 +5,7 @@ namespace ItiCps\Code\C;
 use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\Facades\Buffer;
 
 /**
@@ -36,10 +36,10 @@ class CIf extends TextBlock
 
         if($this->hasElse) {
             /** @var TextBlock $else */
-            $else = Factory::createTextBlock();
+            $else = CodeFactory::createTextBlock();
 
             /** @var TextBlock $elseHeader */
-            $elseHeader = Factory::createTextBlock();
+            $elseHeader = CodeFactory::createTextBlock();
             $elseHeader->addUntab();
             $elseHeader->addString("} else {");
             $elseHeader->addTab();

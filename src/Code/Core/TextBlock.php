@@ -7,7 +7,7 @@
 
 namespace ItiCps\Code\Core;
 
-use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\CodeFactory;
 
 class TextBlock extends Block
 {

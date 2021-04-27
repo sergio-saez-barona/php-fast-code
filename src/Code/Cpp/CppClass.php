@@ -9,8 +9,8 @@
 namespace ItiCps\Code\Cpp;
 
 use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Factory;
 use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\CodeFactory;
 
 class CppClass extends TextBlock
 {
@@ -35,9 +35,9 @@ class CppClass extends TextBlock
 
         $this->addTextBlock()->as("constants")
             ->setHeader("public:", true)
-            ->setFooter(Factory::createNewLine(), true);
+            ->setFooter(CodeFactory::createNewLine(), true);
 
-        $methods = $this->addNode()->as("methods");
+        $methods = $this->addTexBlock()->as("methods");
         $methods->addTextBlock()->as("public")
             ->setHeader("public:", true);
         $methods->addTextBlock()->as("protected")

@@ -10,7 +10,7 @@ namespace ItiCps\Test\Code\C;
 use ItiCps\Code\Core\Directory;
 use ItiCps\Code\Core\View;
 use ItiCps\Code\Facades\Code;
-use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\CodeFactory;
 
 class Test1 extends \ItiCps\Test\Code\Support\Test
 {
@@ -25,7 +25,7 @@ class Test1 extends \ItiCps\Test\Code\Support\Test
         Code::setCurrentLanguage($lang);
 
         /** @var Directory $root */
-        $root = Factory::create("directory", $dirpath);
+        $root = CodeFactory::create("directory", $dirpath);
 
         $view = new View();
 

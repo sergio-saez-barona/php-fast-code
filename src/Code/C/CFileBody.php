@@ -4,7 +4,7 @@
 namespace ItiCps\Code\C;
 
 
-use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\Facades\Buffer;
 
 class CFileBody extends CFile

@@ -34,23 +34,27 @@ class PhpClass extends TextBlock
         $this->name = $name;
         $this->superclass = $superclass;
 
-        $prolog= $this->addTextBlock()->as("prolog");
-        $prolog->setFooter(new NewLine(), true);
+        /** @var TextBlock $prolog */
+        $prolog = $this->addTextBlock()->as("prolog");
+        $prolog->getFooter()->addNewLine();
+        $prolog->setConditionalFooter(true);
 
-        $constants= $this->addTextBlock()->as("constants");
-        $constants->setFooter(new NewLine(), true);
+        $constants = $this->addTextBlock()->as("constants");
+        $constants->getFooter()->addNewLine();
+        $constants->setConditionalFooter(true);
 
         $members = $this->addTextBlock()->as("members");
-        $members->addNode()->as("public");
-        $members->addNode()->as("protected");
-        $members->addNode()->as("private");
+        $members->addTextBlock()->as("public");
+        $members->addTextBlock()->as("protected");
+        $members->addTextBlock()->as("private");
 
-        $this->addNewLine();
+        $members->getFooter()->addNewLine();
+        $members->setConditionalFooter(true);
 
         $methods = $this->addTextBlock()->as("methods");
-        $methods->addNode()->as("public");
-        $methods->addNode()->as("protected");
-        $methods->addNode()->as("private");
+        $methods->addTextBlock()->as("public");
+        $methods->addTextBlock()->as("protected");
+        $methods->addTextBlock()->as("private");
     }
 
     /**

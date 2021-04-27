@@ -6,7 +6,7 @@ use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\CodeFactory;
 
 
 class CSwitch extends TextBlock
@@ -30,13 +30,13 @@ class CSwitch extends TextBlock
         $this->expression = $expression;
 
         /** @var TextBlock $defaultHeader */
-        $defaultHeader = Factory::createTextBlock();
+        $defaultHeader = CodeFactory::createTextBlock();
         $defaultHeader->addUntab();
         $defaultHeader->addString("default:");
         $defaultHeader->addTab();
 
         /** @var TextBlock $default */
-        $default = Factory::createTextBlock();
+        $default = CodeFactory::createTextBlock();
         $default->setHeader($defaultHeader);
         $default->setConditionalHeader(true);
 

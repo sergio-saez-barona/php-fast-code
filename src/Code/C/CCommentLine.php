@@ -39,9 +39,10 @@ class CCommentLine extends Text
     public function dump()
     {
         $prefix = ($this->blockComments) ? "/*" : "//";
-        $prefix .= (substr($this->line, 0, 1) == "*") ? "*" : " ";
-        $suffix = ($this->blockComments) ? " */" : "";
-        $suffix .= (substr($this->line, -1, 1) == "*") ? "" : " ";
+        $prefix .= (substr($this->line, 0, 1) == "*") ? "" : " ";
+
+        $suffix = (substr($this->line, -1, 1) == "*") ? "" : " ";
+        $suffix .= ($this->blockComments) ? "*/" : "";
 
         Buffer::put("{$prefix}{$this->line}{$suffix}");
         if ($this->bottomEmptyLine) {

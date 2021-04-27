@@ -10,7 +10,7 @@ namespace ItiCps\Code;
 
 use ItiCps\Code\Contracts\BufferInterface;
 use ItiCps\Code\Contracts\CodeInterface;
-use ItiCps\Code\Contracts\FactoryInterface;
+use ItiCps\Code\Contracts\CodeFactoryInterface;
 
 class CodeManager implements CodeInterface
 {
@@ -60,7 +60,7 @@ class CodeManager implements CodeInterface
 
         // Sets the default factory in the app container
         $factory = $this->findFactory($lang);
-        app()->instance(FactoryInterface::class, $factory);
+        app()->instance(CodeFactoryInterface::class, $factory);
 
         $this->currentLanguage = $lang;
     }
