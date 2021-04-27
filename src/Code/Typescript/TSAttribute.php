@@ -8,6 +8,7 @@
 
 namespace ItiCps\Code\Typescript;
 
+use ItiCps\Code\Facades\Buffer;
 
 class TSAttribute extends TSStructuralFeature
 {
@@ -18,9 +19,9 @@ class TSAttribute extends TSStructuralFeature
         $typeStr = $this->getTypeName();
 
         if ($this->getArity() != self::MANY) {
-            $this->put("{$this->getName()}: {$typeStr}; $comment");
+            Buffer::put("{$this->getName()}: {$typeStr}; $comment");
         } else {
-            $this->put("{$this->getName()}: Array<{$typeStr}>; $comment");
+            Buffer::put("{$this->getName()}: Array<{$typeStr}>; $comment");
         }
     }
 }

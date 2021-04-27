@@ -10,6 +10,7 @@ namespace ItiCps\Code\Cpp;
 
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Factory;
+use ItiCps\Code\Facades\Buffer;
 
 class CppClass extends TextBlock
 {
@@ -103,37 +104,37 @@ class CppClass extends TextBlock
     public function dump()
     {
         if ($this->namespace != "") {
-            $this->put("namespace {$this->namespace} {");
-            $this->emptyline();
+            Buffer::put("namespace {$this->namespace} {");
+            Buffer::emptyline();
         }
 
         if (count($this->uses) > 0) {
             foreach ($this->uses as $namespace) {
-                $this->put("using namespace {$namespace};");
+                Buffer::put("using namespace {$namespace};");
             }
-            $this->emptyline();
+            Buffer::emptyline();
         }
 
 //        if ($this->isAbstract()) {
-//            $this->put("abstract ", false);
+//            Buffer::put("abstract ", false);
 //        }
 
-        $this->put("class {$this->name}", false);
+        Buffer::put("class {$this->name}", false);
         if ($this->superclass != "") {
-            $this->put(" : public {$this->superclass}", false);
+            Buffer::put(" : public {$this->superclass}", false);
         }
-        $this->put("{");
-        $this->emptyline(); // newline after class declaration
-        $this->tab();
+        Buffer::put("{");
+        Buffer::emptyline(); // newline after class declaration
+        Buffer::tab();
 
         parent::dump();
 
-        $this->untab();
-        $this->put("}");
+        Buffer::untab();
+        Buffer::put("}");
 
         if ($this->namespace != "") {
-            $this->emptyline();
-            $this->put("}");
+            Buffer::emptyline();
+            Buffer::put("}");
         }
 
     }

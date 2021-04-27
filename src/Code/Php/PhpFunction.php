@@ -67,23 +67,23 @@ class PhpFunction extends PhpNode
     public function dump()
     {
         // Method name and parameters
-        $this->put("function {$this->name}(", false);
-        $this->putParameters();
+        Buffer::put("function {$this->name}(", false);
+        Buffer::putParameters();
         $this->write(")", ($this->return == ""));
 
         // Return name, if any
         if ($this->return != "") {
-            $this->put(": {$this->return}");
+            Buffer::put(": {$this->return}");
         }
 
-        $this->put("{");
-        $this->tab();
+        Buffer::put("{");
+        Buffer::tab();
 
         parent::dump();
 
-        $this->untab();
-        $this->put("}");
-        $this->emptyline();
+        Buffer::untab();
+        Buffer::put("}");
+        Buffer::emptyline();
     }
 
 }

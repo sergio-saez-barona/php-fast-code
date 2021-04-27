@@ -35,16 +35,16 @@ class TSDataType extends TSNamedElement
     public function dump()
     {
         $this->imports->dump();
-        $this->put();
+        Buffer::put();
 
-        $this->put("export class {$this->getName()} {");
+        Buffer::put("export class {$this->getName()} {");
 
-        $this->tab();
+        Buffer::tab();
         parent::dump();
         $this->constructor->dump();
-        $this->untab();
+        Buffer::untab();
 
-        $this->put("}");
+        Buffer::put("}");
     }
 
 }

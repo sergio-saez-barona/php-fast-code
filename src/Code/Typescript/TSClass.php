@@ -8,7 +8,7 @@
 
 namespace ItiCps\Code\Typescript;
 
-use ItiCps\Code\Node;
+use ItiCps\Code\Facades\Buffer;
 
 class TSClass extends TSNamedElement
 {
@@ -53,7 +53,7 @@ class TSClass extends TSNamedElement
     public function dump()
     {
         $this->imports->dump();
-        $this->put();
+        Buffer::put();
 
         $extends= "";
         if ($this->parentClass) {
@@ -63,14 +63,14 @@ class TSClass extends TSNamedElement
         if ($this->abstract) {
             $abstract = "abstract ";
         }
-        $this->put("export {$abstract}class {$this->getName()}$extends {");
+        Buffer::put("export {$abstract}class {$this->getName()}$extends {");
 
-        $this->tab();
+        Buffer::tab();
         parent::dump();
         $this->constructor->dump();
-        $this->untab();
+        Buffer::untab();
 
-        $this->put("}");
+        Buffer::put("}");
     }
 
 }

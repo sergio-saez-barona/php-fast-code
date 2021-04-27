@@ -76,13 +76,13 @@ class TSReference extends TSStructuralFeature
         }
 
         if ($this->getArity() != self::MANY) {
-            $this->put("{$this->getName()}: {$typeStr}; $comment");
+            Buffer::put("{$this->getName()}: {$typeStr}; $comment");
         } else {
             if ($this->isMap()) {
                 $comment = "// MAP indexedBy {$this->getMapKey()}";
-                $this->put("{$this->getName()}: {[key: string]: {$typeStr}}; $comment");
+                Buffer::put("{$this->getName()}: {[key: string]: {$typeStr}}; $comment");
             } else {
-                $this->put("{$this->getName()}: Array<{$typeStr}>; $comment");
+                Buffer::put("{$this->getName()}: Array<{$typeStr}>; $comment");
             }
         }
     }

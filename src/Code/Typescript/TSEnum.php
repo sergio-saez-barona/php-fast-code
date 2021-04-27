@@ -8,6 +8,7 @@
 
 namespace ItiCps\Code\Typescript;
 
+use ItiCps\Code\Facades\Buffer;
 
 class TSEnum extends TSNamedElement
 {
@@ -20,15 +21,15 @@ class TSEnum extends TSNamedElement
 
     public function dump()
     {
-        $this->put("export enum {$this->getName()} {");
+        Buffer::put("export enum {$this->getName()} {");
 
-        $this->tab();
+        Buffer::tab();
         foreach ($this->literals as $name => $label) {
-            $this->put("$name = '$label',");
+            Buffer::put("$name = '$label',");
         }
-        $this->untab();
+        Buffer::untab();
 
-        $this->put("}");
+        Buffer::put("}");
     }
 
 }

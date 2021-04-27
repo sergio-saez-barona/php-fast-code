@@ -29,20 +29,20 @@ class TSClassConstructor extends TSNode
 
     public function dump()
     {
-        $this->put(" ");
-        $this->put("constructor (eId: string, container: string, eType: string". ( ($this->abstract) ? "" : " = null") .") {");
+        Buffer::put(" ");
+        Buffer::put("constructor (eId: string, container: string, eType: string". ( ($this->abstract) ? "" : " = null") .") {");
 
-        $this->tab();
+        Buffer::tab();
         if ($this->superParameters && !$this->abstract) {
-            $this->put("super(eId, container, eType != null ? eType : {$this->superParameters});");
+            Buffer::put("super(eId, container, eType != null ? eType : {$this->superParameters});");
         } else {
-            $this->put("super(eId, container, eType);");
+            Buffer::put("super(eId, container, eType);");
         }
 
         parent::dump();
-        $this->untab();
+        Buffer::untab();
 
-        $this->put("}");
+        Buffer::put("}");
     }
 
 

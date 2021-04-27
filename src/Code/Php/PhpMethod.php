@@ -19,7 +19,7 @@ class PhpMethod extends PhpFunction
 
         // Visibility, if any
         if ($this->getVisibility() != "") {
-            $this->put("{$this->getVisibility()} ", false);
+            Buffer::put("{$this->getVisibility()} ", false);
         }
 
         parent::dump();

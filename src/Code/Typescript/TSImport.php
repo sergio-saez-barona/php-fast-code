@@ -55,7 +55,7 @@ class TSImport extends TSNode
             $path = "a2k-" . Str::kebab($this->requiredPackage->getModuleName());
         }
 
-        $this->put("import {{$typeName}} from '$path';");
+        Buffer::put("import {{$typeName}} from '$path';");
     }
 
 

@@ -23,18 +23,18 @@ class TSDataTypeConstructor extends TSNode
     public function dump()
     {
         if ($this->hasContents()) {
-            $this->put(" ");
-            $this->put("constructor () {");
+            Buffer::put(" ");
+            Buffer::put("constructor () {");
 
-            $this->tab();
+            Buffer::tab();
             if ($this->superParameters) {
-                $this->put("super({$this->superParameters});");
+                Buffer::put("super({$this->superParameters});");
             }
 
             parent::dump();
-            $this->untab();
+            Buffer::untab();
 
-            $this->put("}");
+            Buffer::put("}");
         }
     }
 
