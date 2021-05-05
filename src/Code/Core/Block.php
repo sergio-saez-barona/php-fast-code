@@ -147,6 +147,14 @@ abstract class Block extends Node implements PlaceHolderInterface
         }
     }
 
+    /**
+     * @return array
+     */
+    protected function getContents(): array
+    {
+        return $this->contents;
+    }
+
     protected function preDump()
     {
     }
