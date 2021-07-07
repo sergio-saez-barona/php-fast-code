@@ -37,7 +37,7 @@ class CppTry extends TextBlock
         $condition = Expression::string($catchCondition);
         $catchHeader = CodeFactory::createTextBlock();
         $catchHeader->addUntab();
-        $catchHeader->addString("} catch ({$condition} {");
+        $catchHeader->addString("} catch ({$condition}) {");
         $catchHeader->addTab();
 
         $catch->setHeader($catchHeader, true);
