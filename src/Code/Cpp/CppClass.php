@@ -33,20 +33,43 @@ class CppClass extends TextBlock
         $this->name = $name;
         $this->superclass = $superclass;
 
+        $header = CodeFactory::createTextBlock();
+        $header->addUntab();
+        $header->addString("public:");
+        $header->addTab();
         $this->addTextBlock()->as("constants")
-            ->setHeader("public:", true)
-            ->setFooter(CodeFactory::createNewLine(), true);
+            ->setHeader($header, true)
+            ->getFooter()->addNewLine();
 
-        $methods = $this->addTexBlock()->as("methods");
+        $methods = $this->addTextBlock()->as("methods");
+
+        $header = CodeFactory::createTextBlock();
+        $header->addUntab();
+        $header->addString("public:");
+        $header->addTab();
         $methods->addTextBlock()->as("public")
-            ->setHeader("public:", true);
-        $methods->addTextBlock()->as("protected")
-            ->setHeader("protected:", true);
-        $methods->addTextBlock()->as("private")
-            ->setHeader("private:", true);
+            ->setHeader($header, true);
 
+        $header = CodeFactory::createTextBlock();
+        $header->addUntab();
+        $header->addString("protected:");
+        $header->addTab();
+        $methods->addTextBlock()->as("protected")
+            ->setHeader($header, true);
+
+        $header = CodeFactory::createTextBlock();
+        $header->addUntab();
+        $header->addString("private:");
+        $header->addTab();
+        $methods->addTextBlock()->as("private")
+            ->setHeader($header, true);
+
+        $header = CodeFactory::createTextBlock();
+        $header->addUntab();
+        $header->addString("private:");
+        $header->addTab();
         $members = $this->addTextBlock()->as("members")
-            ->setHeader("private:", true);
+            ->setHeader($header, true);
     }
 
     /**
