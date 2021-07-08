@@ -1,0 +1,94 @@
+<?php
+
+namespace ItiCps\Code\Cpp;
+
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\CodeFactory;
+use ItiCps\Code\C\CFunction;
+
+class CppMethod extends CFunction
+{
+    public static $sections = [
+        "<default>" => "Adds stuff to method body (only in method definition)"
+    ];
+
+    private $suffix;
+
+    /**
+     * CFunction constructor.
+     * @param $name
+     * @param bool $functionDefinition
+     */
+    public function __construct($name, $functionDefinition = false)
+    {
+        parent::__construct($name, $functionDefinition);
+    }
+
+     /**
+     * @param string $suffix
+     * @return CFunction
+     */
+    public function setSuffix($suffix): CFunction
+    {
+        $this->suffix = $suffix;
+
+        return $this;
+    }
+
+     /**
+     * @param bool $multiline
+     */
+    protected function putParameters($multiline = true)
+    {
+        if (count($this->parameters) == 0) {
+            return;
+        }
+
+        if ($multiline) {
+            Buffer::tab();
+        }
+
+        $list = [];
+        foreach ($this->parameters as $parameter) {
+            $list[] = $parameter->toString();
+        }
+        Buffer::put(implode(($multiline) ? ",\n" : ", ", $list), $multiline);
+
+        if ($multiline) {
+            Buffer::untab();
+        }
+    }
+
+    public function dump()
+    {
+        if($this->return) {
+            $signature = "{$this->return} {$this->name} (";
+        }
+        else {
+            $signature = "{$this->name} (";
+        }
+
+        Buffer::put($signature, (count($this->parameters) > 0 && $this->hasBody));
+        
+        $this->putParameters($this->hasBody);
+        if($this->suffix) {
+            Buffer::put(") {$this->suffix}", false);
+        }
+        else {
+            Buffer::put(")", false);
+        }
+
+        if ($this->hasBody) {
+            Buffer::put(" {");
+            Buffer::tab();
+
+            TextBlock::dump();
+
+            Buffer::untab();
+            Buffer::put("} /* end {$this->name} */");
+        } else {
+            Buffer::put(";");
+        }
+    }
+}
