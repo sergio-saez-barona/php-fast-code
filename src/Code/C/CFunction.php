@@ -14,10 +14,10 @@ class CFunction extends TextBlock
         "<default>" => "Adds stuff to function body (only in function definition)"
     ];
 
-    private $name;
-    private $hasBody = false;
-    private $parameters = [];
-    private $return = "void";
+    protected $name;
+    protected $hasBody = false;
+    protected $parameters = [];
+    protected $return = "void";
 
     /**
      * CFunction constructor.
