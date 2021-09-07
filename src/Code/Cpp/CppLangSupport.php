@@ -19,7 +19,7 @@ class CppLangSupport
         "method" => \ItiCps\Code\Cpp\CppMethod::class,
 
         "parameter" => \ItiCps\Code\Cpp\CppParameter::class,
-        "try" => \ItiCps\Code\Cpp\CppTry::class,
+        "try" => \ItiCps\Code\Cpp\CppTry::class
     ];
 
     public function __construct()
