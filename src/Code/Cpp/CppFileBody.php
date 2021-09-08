@@ -6,6 +6,7 @@ namespace ItiCps\Code\Cpp;
 
 use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\C\CFile;
 
 class CppFileBody extends CFile
 {
