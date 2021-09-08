@@ -153,7 +153,7 @@ class CppClass extends TextBlock
         parent::dump();
 
         Buffer::untab();
-        Buffer::put("}");
+        Buffer::put("};");
 
         if ($this->namespace != "") {
             Buffer::emptyline();
