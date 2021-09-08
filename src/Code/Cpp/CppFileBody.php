@@ -1,0 +1,26 @@
+<?php
+
+
+namespace ItiCps\Code\Cpp;
+
+
+use ItiCps\Code\Facades\CodeFactory;
+use ItiCps\Code\Facades\Buffer;
+
+class CppFileBody extends CFile
+{
+    public static $sections = [
+        "includes" => "Includes",
+        "global-vars" => "Global Variables",
+        "local-vars" => "Local Variables",
+        "decls" => "Function Declarations",
+        "defs" => "", // Without header
+        "local-code" => "Local Functions",
+        "global-code" => "Exported Functions",
+    ];
+
+    public function __construct(string $name, string $extension = "c")
+    {
+        parent::__construct($name, $extension);
+    }
+}
