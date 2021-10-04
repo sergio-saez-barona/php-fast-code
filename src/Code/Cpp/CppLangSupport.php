@@ -14,6 +14,7 @@ class CppLangSupport
 {
     private $constructs = [
         "class" => \ItiCps\Code\Cpp\CppClass::class,
+        "enum-class" => \ItiCps\Code\Cpp\CppEnumClass::class,
         "const" => \ItiCps\Code\Cpp\CppConst::class,
         "member" => \ItiCps\Code\Cpp\CppMember::class,
         "method" => \ItiCps\Code\Cpp\CppMethod::class,
