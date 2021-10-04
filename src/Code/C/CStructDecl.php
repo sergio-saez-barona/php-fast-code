@@ -9,6 +9,7 @@
 namespace ItiCps\Code\C;
 
 use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
 
 class CStructDecl extends Text
 {
