@@ -21,7 +21,7 @@ class CFileBody extends CFile
 
     public function __construct(string $name, string $extension = "c", string $brief = "")
     {
-        parent::__construct($name, $extension);
+        parent::__construct($name, $extension, $brief);
     }
 
     protected function addHeader()

@@ -18,8 +18,9 @@ abstract class CFile extends File
      * CFile constructor.
      * @param string $name
      * @param string $extension
+     * * @param string $brief
      */
-    public function __construct(string $name, string $extension)
+    public function __construct(string $name, string $extension, string $brief = "")
     {
         parent::__construct($name, $extension);
         $this->brief = $brief;
