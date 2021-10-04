@@ -12,7 +12,6 @@ use ItiCps\Support\Facades\Config;
 abstract class CFile extends File
 {
     public static $sections = [];
-    public $note;
     public $brief;
 
     /**
@@ -27,17 +26,6 @@ abstract class CFile extends File
         $this->addHeader();
         $this->addSections();
         $this->addFooter();
-    }
-
-    /**
-     * @param string $note
-     * @return CFile
-     */
-    public function setNote(string $note): CFile
-    {
-        $this->note = $note;
-
-        return $this;
     }
 
     /**
@@ -69,15 +57,16 @@ abstract class CFile extends File
             $comment->addLine("@license {$license}");
         }
 
+        $note = Config::get("code.note", "");
         if ($note) {
             $comment->addLine("");
             $comment->addLine("@note {$note}");
         }
 
-        if ($brief) {
+        if ($this->brief) {
             $comment->addLine("");
             $comment->addLine("@brief");
-            $comment->addLine(Buffer::getTab() . $brief);
+            $comment->addLine(Buffer::getTab() . $this->brief);
         }
 
         $header->addNewLine();
