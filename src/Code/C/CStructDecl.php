@@ -74,27 +74,23 @@ class CStructDecl extends Text
             throw new \Exception("Struct '{$this->varname}' declaration has no type");
         }
 
-        if (!is_null($this->value)) {
-            Buffer::put("{$this->type} {$this->varname} = {");
-            Buffer::tab();
-    
-            $len = count($this->values);
-            foreach ($this->values as $value) {
-                $implodedValue = implode(",", $value);
-                Buffer::put("{ {$implodedValue} }", false);
-                if($len > 1) {
-                    Buffer::put(",");
-                }
-                else {
-                    Buffer::put("");
-                }
-                $len--;
+        Buffer::put("{$this->type} {$this->varname} = {");
+        Buffer::tab();
+
+        $len = count($this->values);
+        foreach ($this->values as $value) {
+            $implodedValue = implode(",", $value);
+            Buffer::put("{ {$implodedValue} }", false);
+            if($len > 1) {
+                Buffer::put(",");
             }
-    
-            Buffer::untab();
-            Buffer::put("};");
-        } else {
-            Buffer::put("{$this->type} {$this->varname}");
+            else {
+                Buffer::put("");
+            }
+            $len--;
         }
+
+        Buffer::untab();
+        Buffer::put("};");
     }
 }
