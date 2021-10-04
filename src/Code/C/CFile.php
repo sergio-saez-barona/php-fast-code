@@ -62,7 +62,7 @@ abstract class CFile extends File
             $comment->addLine("");
             $comment->addLine("@note {$note}");
         }
-
+        $comment->addLine("brief: {$this->brief}");
         if ($this->brief) {
             $comment->addLine("");
             $comment->addLine("@brief");
