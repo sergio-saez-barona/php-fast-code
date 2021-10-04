@@ -8,7 +8,7 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\Text;
 
 class CStructDecl extends Text
 {
