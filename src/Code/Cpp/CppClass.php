@@ -22,7 +22,7 @@ class CppClass extends TextBlock
     private $abstract = false;
 
     /**
-     * PhpClass constructor.
+     * CppClass constructor.
      * @param string $name
      * @param string $superclass
      */

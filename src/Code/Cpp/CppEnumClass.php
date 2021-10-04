@@ -19,9 +19,8 @@ class CppEnumClass extends Text
     private $values = [];
 
     /**
-     * PhpClass constructor.
+     * CppEnumClass constructor.
      * @param string $name
-     * @param string $superclass
      */
     public function __construct($name)
     {
@@ -34,7 +33,7 @@ class CppEnumClass extends Text
      * @param string $namespace
      * @return CppClass
      */
-    public function setNamespace($namespace): CppEnumClass
+    public function setNamespace($namespace)
     {
         $this->namespace = $namespace;
 
@@ -45,7 +44,7 @@ class CppEnumClass extends Text
      * @param string $value
      * @return CppClass
      */
-    public function addValue($value): CppEnumClass
+    public function addValue($value)
     {
         $this->values[$value] = $value;
 
@@ -60,17 +59,17 @@ class CppEnumClass extends Text
             Buffer::emptyline();
         }
 
-        Buffer::put("enum class {$this->name}", false);
-        Buffer::put("{");
+        Buffer::put("enum class {$this->name} {");
         Buffer::tab();
 
         $len=count($this->values);
         foreach ($this->values as $value) {
+            Buffer::put($value, false);
             if($len > 1) {
-                Buffer::put("{$value},");
+                Buffer::put(",");
             }
             else {
-                Buffer::put($value);
+                Buffer::put("");
             }
             $len--;
         }
