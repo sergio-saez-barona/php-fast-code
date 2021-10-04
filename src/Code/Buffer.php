@@ -27,6 +27,13 @@ class Buffer implements BufferInterface
         $this->tabSize = $tabSize;
     }
 
+    /**
+     * @return string
+     */
+    public function getTab(): string {
+        return str_repeat(" ", $this->tabSize);
+    }
+
     public function tab(int $inc = 1)
     {
         $this->column += $inc;

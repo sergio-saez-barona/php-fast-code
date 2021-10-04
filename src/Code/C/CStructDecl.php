@@ -48,9 +48,9 @@ class CStructDecl extends Text
 
     /**
      * @param string $type
-     * @return CVarDecl
+     * @return CStructDecl
      */
-    public function setType(string $type)
+    public function setType(string $type): CStructDecl
     {
         $this->type = $type;
 
@@ -59,9 +59,9 @@ class CStructDecl extends Text
 
      /**
      * @param string $value
-     * @return CppClass
+     * @return CStructDecl
      */
-    public function addValue($value)
+    public function addValue($value): CStructDecl
     {
         $this->values[] = $value;
 

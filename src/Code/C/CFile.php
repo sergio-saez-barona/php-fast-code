@@ -12,6 +12,8 @@ use ItiCps\Support\Facades\Config;
 abstract class CFile extends File
 {
     public static $sections = [];
+    public $note;
+    public $brief;
 
     /**
      * CFile constructor.
@@ -27,6 +29,28 @@ abstract class CFile extends File
         $this->addFooter();
     }
 
+    /**
+     * @param string $note
+     * @return CFile
+     */
+    public function setNote(string $note): CFile
+    {
+        $this->note = $note;
+
+        return $this;
+    }
+
+    /**
+     * @param string $brief
+     * @return CFile
+     */
+    public function setBrief(string $brief): CFile
+    {
+        $this->brief = $brief;
+
+        return $this;
+    }
+
     protected function addHeader()
     {
         $header = $this->getHeader();
@@ -35,7 +59,7 @@ abstract class CFile extends File
         $comment = $header->addCommentBlock("", true);
 
         $comment->addLine("@file {$this->getFilename()}");
-        $comment->addLine("");
+        $comment->addNewLine();
         foreach (Config::get("code.authors", []) as $author) {
             $comment->addLine("@author {$author}");
         }
@@ -45,8 +69,18 @@ abstract class CFile extends File
             $comment->addLine("@license {$license}");
         }
 
-        $header->addNewLine();
+        if ($note) {
+            $comment->addNewLine();
+            $comment->addLine("@note {$note}");
+        }
 
+        if ($brief) {
+            $comment->addNewLine();
+            $comment->addLine("@brief");
+            $comment->addLine(Buffer::getTab() . $brief);
+        }
+
+        $header->addNewLine();
     }
 
     protected function addSections()
