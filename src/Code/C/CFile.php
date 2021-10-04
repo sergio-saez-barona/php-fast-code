@@ -12,7 +12,7 @@ use ItiCps\Support\Facades\Config;
 abstract class CFile extends File
 {
     public static $sections = [];
-    public $brief;
+    public $brief = "";
 
     /**
      * CFile constructor.
