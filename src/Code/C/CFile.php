@@ -12,35 +12,22 @@ use ItiCps\Support\Facades\Config;
 abstract class CFile extends File
 {
     public static $sections = [];
-    private $brief = "";
 
     /**
      * CFile constructor.
      * @param string $name
      * @param string $extension
      */
-    public function __construct(string $name, string $extension)
+    public function __construct(string $name, string $extension, string $brief = "")
     {
         parent::__construct($name, $extension);
 
-        $this->addHeader();
+        $this->addHeader($brief);
         $this->addSections();
         $this->addFooter();
     }
 
-    /**
-     * @param string $brief
-     * @return CFile
-     */
-    public function setBrief(string $brief): CFile
-    {
-        echo "setBrief: $brief\n";
-        $this->brief = $brief;
-
-        return $this;
-    }
-
-    protected function addHeader()
+    protected function addHeader(string $brief)
     {
         $header = $this->getHeader();
 
@@ -63,11 +50,11 @@ abstract class CFile extends File
             $comment->addLine("");
             $comment->addLine("@note {$note}");
         }
-        $comment->addLine("brief: {$this->brief}");
-        if ($this->brief) {
+
+        if ($brief) {
             $comment->addLine("");
             $comment->addLine("@brief");
-            $comment->addLine(Buffer::getTab() . $this->brief);
+            $comment->addLine(Buffer::getTab() . $brief);
         }
 
         $header->addNewLine();

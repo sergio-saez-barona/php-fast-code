@@ -19,7 +19,7 @@ class CFileBody extends CFile
         "global-code" => "Exported Functions",
     ];
 
-    public function __construct(string $name, string $extension = "c")
+    public function __construct(string $name, string $extension = "c", string $brief = "")
     {
         parent::__construct($name, $extension);
     }

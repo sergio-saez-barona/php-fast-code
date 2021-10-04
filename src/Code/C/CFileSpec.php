@@ -18,7 +18,7 @@ class CFileSpec extends CFile
     /**
      * CFileSpec constructor.
      */
-    public function __construct(string $name, string $extension = "h")
+    public function __construct(string $name, string $extension = "h", string $brief = "")
     {
         parent::__construct($name, $extension);
     }
