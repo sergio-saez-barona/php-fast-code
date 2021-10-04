@@ -45,7 +45,7 @@ class CppEnumClass extends Text
      * @param string $value
      * @return CppClass
      */
-    public function addEnumValue($value): CppEnumClass
+    public function addValue($value): CppEnumClass
     {
         $this->values[$value] = $value;
 
