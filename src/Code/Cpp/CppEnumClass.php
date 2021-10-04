@@ -25,8 +25,6 @@ class CppEnumClass
      */
     public function __construct($name)
     {
-        parent::__construct();
-
         $this->name = $name;
     }
 
