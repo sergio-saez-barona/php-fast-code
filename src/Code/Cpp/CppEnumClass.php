@@ -32,7 +32,7 @@ class CppEnumClass
      * @param string $namespace
      * @return CppClass
      */
-    public function setNamespace($namespace): CppClass
+    public function setNamespace($namespace): CppEnumClass
     {
         $this->namespace = $namespace;
 
@@ -43,7 +43,7 @@ class CppEnumClass
      * @param string $value
      * @return CppClass
      */
-    public function addValue($value): CppClass
+    public function addEnumValue($value): CppEnumClass
     {
         $this->values[$value] = $value;
 
