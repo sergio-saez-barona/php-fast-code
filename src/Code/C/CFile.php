@@ -59,7 +59,7 @@ abstract class CFile extends File
         $comment = $header->addCommentBlock("", true);
 
         $comment->addLine("@file {$this->getFilename()}");
-        $comment->addNewLine();
+        $comment->addLine("");
         foreach (Config::get("code.authors", []) as $author) {
             $comment->addLine("@author {$author}");
         }
@@ -70,12 +70,12 @@ abstract class CFile extends File
         }
 
         if ($note) {
-            $comment->addNewLine();
+            $comment->addLine("");
             $comment->addLine("@note {$note}");
         }
 
         if ($brief) {
-            $comment->addNewLine();
+            $comment->addLine("");
             $comment->addLine("@brief");
             $comment->addLine(Buffer::getTab() . $brief);
         }
