@@ -78,7 +78,7 @@ class CStructDecl extends Text
             Buffer::put("{$this->type} {$this->varname} = {");
             Buffer::tab();
     
-            $len=count($this->values);
+            $len = count($this->values);
             foreach ($this->values as $value) {
                 $implodedValue = implode(",", $value);
                 Buffer::put("{ {$implodedValue} }", false);
@@ -96,8 +96,5 @@ class CStructDecl extends Text
         } else {
             Buffer::put("{$this->type} {$this->varname}");
         }
-
-        parent::dump();
     }
-
 }

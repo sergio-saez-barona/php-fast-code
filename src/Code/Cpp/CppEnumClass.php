@@ -62,7 +62,7 @@ class CppEnumClass extends Text
         Buffer::put("enum class {$this->name} {");
         Buffer::tab();
 
-        $len=count($this->values);
+        $len = count($this->values);
         foreach ($this->values as $value) {
             Buffer::put($value, false);
             if($len > 1) {
