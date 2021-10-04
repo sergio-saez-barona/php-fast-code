@@ -79,7 +79,11 @@ class CStructDecl extends Text
 
         $len = count($this->values);
         foreach ($this->values as $value) {
-            $implodedValue = implode(",", $value);
+            $implodedValue = $value;
+            if(is_array($value)) {
+                $implodedValue = implode(", ", $value);
+            }
+            
             Buffer::put("{ {$implodedValue} }", false);
             if($len > 1) {
                 Buffer::put(",");
