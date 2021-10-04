@@ -12,7 +12,7 @@ use ItiCps\Support\Facades\Config;
 abstract class CFile extends File
 {
     public static $sections = [];
-    public $brief = "";
+    private $brief = "";
 
     /**
      * CFile constructor.
@@ -34,6 +34,7 @@ abstract class CFile extends File
      */
     public function setBrief(string $brief): CFile
     {
+        echo "setBrief: $brief\n";
         $this->brief = $brief;
 
         return $this;
