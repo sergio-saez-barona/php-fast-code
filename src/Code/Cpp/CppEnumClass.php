@@ -8,10 +8,10 @@
 
 namespace ItiCps\Code\Cpp;
 
+use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
 
-class CppEnumClass
+class CppEnumClass extends Text
 {
 
     private $name = "";
