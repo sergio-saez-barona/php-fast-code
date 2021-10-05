@@ -10,28 +10,41 @@ use ItiCps\Code\C\CParameter;
 
 class CCodeBlock extends TextBlock
 {
+    protected $startComment;
     protected $endComment;
 
     /**
      * CCodeBlock constructor.
      * @param $endComment
      */
-    public function __construct($endComment)
+    public function __construct($startComment = "", $endComment = "")
     {
         parent::__construct();
         
+        $this->startComment = $startComment;
         $this->endComment = $endComment;
     }
 
 
     public function dump()
     {
-        Buffer::put("{");
+        if($this->startComment) {
+            Buffer::put("/* {$this->startComment} */ {");
+        }
+        else {
+            Buffer::put("{");
+        }
         Buffer::tab();
 
         parent::dump();
 
         Buffer::untab();
-        Buffer::put("} /* {$this->endComment} */");
+        if($this->endComment) {
+            Buffer::put("} /* {$this->endComment} */");
+        }
+        else {
+            Buffer::put("}");
+        }
+
     }
 }
