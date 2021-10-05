@@ -28,6 +28,7 @@ class CLangSupport
         "l-value" => \ItiCps\Code\C\CLValue::class,
         "sentence" => \ItiCps\Code\C\CSentence::class,
 
+        "code-block" => \ItiCps\Code\C\CCodeBlock::class,
         "function" => \ItiCps\Code\C\CFunction::class,
         "parameter" => \ItiCps\Code\C\CParameter::class,
 
