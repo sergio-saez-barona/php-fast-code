@@ -146,13 +146,14 @@ class CppClass extends TextBlock
         $first = true;
         foreach($this->superclasses as $superclass) {
             if($first) {
+                $first = false;
                 Buffer::put(" : public {$superclass}", false);
             }
             else {
                 Buffer::put(", {$superclass}", false);
             }
         }
-        Buffer::put("{");
+        Buffer::put(" {");
         Buffer::emptyline(); // newline after class declaration
         Buffer::tab();
 
