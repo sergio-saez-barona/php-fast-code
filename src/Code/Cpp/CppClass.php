@@ -16,7 +16,7 @@ class CppClass extends TextBlock
 {
 
     private $name = "";
-    private $superclass = "";
+    private $superclasses = [];
     private $namespace = "";
     private $uses = [];
     private $abstract = false;
@@ -26,12 +26,12 @@ class CppClass extends TextBlock
      * @param string $name
      * @param string $superclass
      */
-    public function __construct($name, $superclass = "")
+    public function __construct($name, $superclasses = [])
     {
         parent::__construct();
 
         $this->name = $name;
-        $this->superclass = $superclass;
+        $this->superclasses = $superclasses;
 
         $header = CodeFactory::createTextBlock();
         $header->addUntab();
@@ -76,9 +76,9 @@ class CppClass extends TextBlock
      * @param string $superclass
      * @return CppClass
      */
-    public function setSuperclass($superclass): CppClass
+    public function addSuperclass($superclass): CppClass
     {
-        $this->superclass = $superclass;
+        $this->superclasses[] = $superclass;
 
         return $this;
     }
@@ -143,8 +143,14 @@ class CppClass extends TextBlock
 //        }
 
         Buffer::put("class {$this->name}", false);
-        if ($this->superclass != "") {
-            Buffer::put(" : public {$this->superclass}", false);
+        $first = true;
+        foreach($this->superclasses as $superclass) {
+            if($first) {
+                Buffer::put(" : public {$superclass}", false);
+            }
+            else {
+                Buffer::put(", {$superclass}", false);
+            }
         }
         Buffer::put("{");
         Buffer::emptyline(); // newline after class declaration
