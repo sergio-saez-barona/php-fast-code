@@ -12,6 +12,10 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CFor extends TextBlock
 {
+    public static $sections = [
+        "<default>" => "Adds stuff to the loop body"
+    ];
+
     private $init;
     private $condition;
     private $step;

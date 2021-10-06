@@ -12,6 +12,10 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CppForEach extends TextBlock
 {
+    public static $sections = [
+        "<default>" => "Adds stuff to the loop body"
+    ];
+
     private $arrayName;
     private $arrayType;
     private $elementName;
