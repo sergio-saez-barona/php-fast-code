@@ -13,6 +13,8 @@ use ItiCps\Code\Facades\Code;
 class CppLangSupport
 {
     private $constructs = [
+        "for-each" => \ItiCps\Code\Cpp\CppForEach::class,
+
         "class" => \ItiCps\Code\Cpp\CppClass::class,
         "enum-class" => \ItiCps\Code\Cpp\CppEnumClass::class,
         "const" => \ItiCps\Code\Cpp\CppConst::class,
