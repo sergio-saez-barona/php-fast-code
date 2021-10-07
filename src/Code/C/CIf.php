@@ -20,34 +20,30 @@ class CIf extends TextBlock
     ];
 
     private $condition;
-    private $hasElse;
 
     /**
      * CIf constructor.
      * @param $condition
      * @throws \Exception
      */
-    public function __construct($condition, $hasElse = false)
+    public function __construct($condition)
     {
         parent::__construct();
 
         $this->condition = $condition;
-        $this->hasElse = $hasElse;
 
-        if($this->hasElse) {
-            /** @var TextBlock $else */
-            $else = CodeFactory::createTextBlock();
+        /** @var TextBlock $else */
+        $else = CodeFactory::createTextBlock();
 
-            /** @var TextBlock $elseHeader */
-            $elseHeader = CodeFactory::createTextBlock();
-            $elseHeader->addUntab();
-            $elseHeader->addString("} else {");
-            $elseHeader->addTab();
+        /** @var TextBlock $elseHeader */
+        $elseHeader = CodeFactory::createTextBlock();
+        $elseHeader->addUntab();
+        $elseHeader->addString("} else {");
+        $elseHeader->addTab();
 
-            $else->setHeader($elseHeader, true);
+        $else->setHeader($elseHeader, true);
 
-            $this->setPlace($else, "else");
-        }
+        $this->setPlace($else, "else");
     }
 
     /**
@@ -64,9 +60,7 @@ class CIf extends TextBlock
         parent::dump();
 
         // else, if any
-        if($this->hasElse) {
-            $this->getPlace("else")->dump();
-        }
+        $this->getPlace("else")->dump();
 
         Buffer::untab();
         Buffer::put("}");
