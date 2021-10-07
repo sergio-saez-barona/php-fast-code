@@ -39,6 +39,10 @@ class CIf extends TextBlock
         $elseHeader->addTab();
 
         /** @var TextBlock $else */
+        $elseIf = CodeFactory::createTextBlock();
+        $this->setPlace($elseIf, "else-if");
+
+        /** @var TextBlock $else */
         $else = CodeFactory::createTextBlock();
         $else->setHeader($elseHeader);
         $else->setConditionalHeader(true);
@@ -58,6 +62,9 @@ class CIf extends TextBlock
 
         // then
         parent::dump();
+
+        // else if, if any
+        $this->getPlace("else-if")->dump();
 
         // else, if any
         $this->getPlace("else")->dump();

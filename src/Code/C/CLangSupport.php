@@ -17,6 +17,7 @@ class CLangSupport
         "comment-block" => \ItiCps\Code\C\CCommentBlock::class,
 
         "if" => \ItiCps\Code\C\CIf::class,
+        "else-if" => \ItiCps\Code\C\CElseIf::class,
         "switch" => \ItiCps\Code\C\CSwitch::class,
         "case" => \ItiCps\Code\C\CCase::class,
         "while" => \ItiCps\Code\C\CWhile::class,
