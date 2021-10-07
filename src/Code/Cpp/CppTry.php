@@ -40,7 +40,7 @@ class CppTry extends TextBlock
         $catchHeader->addString("} catch ({$condition}) {");
         $catchHeader->addTab();
 
-        $catch->setHeader($catchHeader, true);
+        $catch->setHeader($catchHeader);
 
         $this->setPlace($catch, "catch");
     }

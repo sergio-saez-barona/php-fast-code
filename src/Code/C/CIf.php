@@ -32,16 +32,16 @@ class CIf extends TextBlock
 
         $this->condition = $condition;
 
-        /** @var TextBlock $else */
-        $else = CodeFactory::createTextBlock();
-
         /** @var TextBlock $elseHeader */
         $elseHeader = CodeFactory::createTextBlock();
         $elseHeader->addUntab();
         $elseHeader->addString("} else {");
         $elseHeader->addTab();
 
-        $else->setHeader($elseHeader, true);
+        /** @var TextBlock $else */
+        $else = CodeFactory::createTextBlock();
+        $else->setHeader($elseHeader);
+        $else->setConditionalHeader(true);
 
         $this->setPlace($else, "else");
     }

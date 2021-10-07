@@ -38,7 +38,7 @@ class CppClass extends TextBlock
         $header->addString("public:");
         $header->addTab();
         $this->addTextBlock()->as("constants")
-            ->setHeader($header, true)
+            ->setHeader($header)
             ->getFooter()->addNewLine();
 
         $methods = $this->addTextBlock()->as("methods");
@@ -48,28 +48,28 @@ class CppClass extends TextBlock
         $header->addString("public:");
         $header->addTab();
         $methods->addTextBlock()->as("public")
-            ->setHeader($header, true);
+            ->setHeader($header);
 
         $header = CodeFactory::createTextBlock();
         $header->addUntab();
         $header->addString("protected:");
         $header->addTab();
         $methods->addTextBlock()->as("protected")
-            ->setHeader($header, true);
+            ->setHeader($header);
 
         $header = CodeFactory::createTextBlock();
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
         $methods->addTextBlock()->as("private")
-            ->setHeader($header, true);
+            ->setHeader($header);
 
         $header = CodeFactory::createTextBlock();
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
         $members = $this->addTextBlock()->as("members")
-            ->setHeader($header, true);
+            ->setHeader($header);
     }
 
     /**
