@@ -37,11 +37,12 @@ class CppClass extends TextBlock
         $header->addUntab();
         $header->addString("public:");
         $header->addTab();
-        $this->addTextBlock()->as("constants")
-            ->setHeader($header)
-            ->setConditionalHeader(true)
-            ->setConditionalFooter(true)
-            ->getFooter()->addNewLine();
+
+        $visibilityBlock = $this->addTextBlock()->as("constants");
+        $visibilityBlock->setHeader($header);;
+        $visibilityBlock->setConditionalHeader(true);
+        $visibilityBlock->getFooter()->addNewLine();
+        $visibilityBlock->setConditionalFooter(true);
 
         $methods = $this->addTextBlock()->as("methods");
 
@@ -49,33 +50,37 @@ class CppClass extends TextBlock
         $header->addUntab();
         $header->addString("public:");
         $header->addTab();
-        $methods->addTextBlock()->as("public")
-            ->setHeader($header)
-            ->setConditionalHeader(true);
+        
+        $visibilityBlock = $methods->addTextBlock()->as("public");
+        $visibilityBlock->setHeader($header);
+        $visibilityBlock->setConditionalHeader(true);
 
         $header = CodeFactory::createTextBlock();
         $header->addUntab();
         $header->addString("protected:");
         $header->addTab();
-        $methods->addTextBlock()->as("protected")
-            ->setHeader($header)
-            ->setConditionalHeader(true);
+
+        $visibilityBlock = $methods->addTextBlock()->as("protected");
+        $visibilityBlock->setHeader($header);
+        $visibilityBlock->setConditionalHeader(true);
 
         $header = CodeFactory::createTextBlock();
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
-        $methods->addTextBlock()->as("private")
-            ->setHeader($header)
-            ->setConditionalHeader(true);
+        
+        $visibilityBlock = $methods->addTextBlock()->as("private");
+        $visibilityBlock->setHeader($header);
+        $visibilityBlock->setConditionalHeader(true);
 
         $header = CodeFactory::createTextBlock();
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
-        $members = $this->addTextBlock()->as("members")
-            ->setHeader($header)
-            ->setConditionalHeader(true);
+        
+        $visibilityBlock =  $this->addTextBlock()->as("members");
+        $visibilityBlock->setHeader($header);
+        $visibilityBlock->setConditionalHeader(true);
     }
 
     /**
