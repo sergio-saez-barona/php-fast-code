@@ -64,9 +64,7 @@ class CIf extends TextBlock
         parent::dump();
 
         // else, if any
-        if($this->hasElse) {
-            $this->getPlace("else")->dump();
-        }
+        $this->getPlace("else")->dump();
 
         Buffer::untab();
         Buffer::put("}");
