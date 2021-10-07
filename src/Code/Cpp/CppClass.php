@@ -34,48 +34,48 @@ class CppClass extends TextBlock
         $this->superclasses = $superclasses;
 
         $header = CodeFactory::createTextBlock();
-        $header->setConditionalHeader(true);
-        $header->setConditionalFooter(true);
         $header->addUntab();
         $header->addString("public:");
         $header->addTab();
         $this->addTextBlock()->as("constants")
             ->setHeader($header)
+            ->setConditionalHeader(true)
+            ->setConditionalFooter(true)
             ->getFooter()->addNewLine();
 
         $methods = $this->addTextBlock()->as("methods");
 
         $header = CodeFactory::createTextBlock();
-        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("public:");
         $header->addTab();
         $methods->addTextBlock()->as("public")
-            ->setHeader($header);
+            ->setHeader($header)
+            ->setConditionalHeader(true);
 
         $header = CodeFactory::createTextBlock();
-        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("protected:");
         $header->addTab();
         $methods->addTextBlock()->as("protected")
-            ->setHeader($header);
+            ->setHeader($header)
+            ->setConditionalHeader(true);
 
         $header = CodeFactory::createTextBlock();
-        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
         $methods->addTextBlock()->as("private")
-            ->setHeader($header);
+            ->setHeader($header)
+            ->setConditionalHeader(true);
 
         $header = CodeFactory::createTextBlock();
-        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
         $members = $this->addTextBlock()->as("members")
-            ->setHeader($header);
+            ->setHeader($header)
+            ->setConditionalHeader(true);
     }
 
     /**
