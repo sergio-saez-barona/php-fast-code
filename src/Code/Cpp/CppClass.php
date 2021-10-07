@@ -34,6 +34,8 @@ class CppClass extends TextBlock
         $this->superclasses = $superclasses;
 
         $header = CodeFactory::createTextBlock();
+        $header->setConditionalHeader(true);
+        $header->setConditionalFooter(true);
         $header->addUntab();
         $header->addString("public:");
         $header->addTab();
@@ -44,6 +46,7 @@ class CppClass extends TextBlock
         $methods = $this->addTextBlock()->as("methods");
 
         $header = CodeFactory::createTextBlock();
+        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("public:");
         $header->addTab();
@@ -51,6 +54,7 @@ class CppClass extends TextBlock
             ->setHeader($header);
 
         $header = CodeFactory::createTextBlock();
+        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("protected:");
         $header->addTab();
@@ -58,6 +62,7 @@ class CppClass extends TextBlock
             ->setHeader($header);
 
         $header = CodeFactory::createTextBlock();
+        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
@@ -65,6 +70,7 @@ class CppClass extends TextBlock
             ->setHeader($header);
 
         $header = CodeFactory::createTextBlock();
+        $header->setConditionalHeader(true);
         $header->addUntab();
         $header->addString("private:");
         $header->addTab();
