@@ -39,12 +39,11 @@ class CElseIf extends TextBlock
     {
         $condition = Expression::string($this->condition);
 
+        Buffer::untab();
         Buffer::put("} else if ({$condition}) {");
         Buffer::tab();
 
         // then
         parent::dump();
-
-        Buffer::untab();
     }
 }
