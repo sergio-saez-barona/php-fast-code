@@ -46,5 +46,4 @@ class CFileSpec extends CFile
         $footer->prependText("#endif /* {$str} */");
         $footer->prependEmptyLine();
     }
-
 }

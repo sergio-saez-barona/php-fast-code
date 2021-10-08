@@ -20,11 +20,12 @@ class CppLangSupport
         "const" => \ItiCps\Code\Cpp\CppConst::class,
         "member" => \ItiCps\Code\Cpp\CppMember::class,
         "method" => \ItiCps\Code\Cpp\CppMethod::class,
+        "namespace" => \ItiCps\Code\Cpp\CppNamespace::class,
 
         "parameter" => \ItiCps\Code\Cpp\CppParameter::class,
         "try" => \ItiCps\Code\Cpp\CppTry::class,
 
-        "c-file" => \ItiCps\Code\Cpp\CppFileBody::class,
+        "h-file" => \ItiCps\Code\C\CFileSpec::class,
     ];
 
     public function __construct()

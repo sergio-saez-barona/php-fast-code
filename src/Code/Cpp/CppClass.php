@@ -17,8 +17,6 @@ class CppClass extends TextBlock
 
     private $name = "";
     private $superclasses = [];
-    private $namespace = "";
-    private $uses = [];
     private $abstract = false;
 
     /**
@@ -95,17 +93,6 @@ class CppClass extends TextBlock
     }
 
     /**
-     * @param string $namespace
-     * @return CppClass
-     */
-    public function setNamespace($namespace): CppClass
-    {
-        $this->namespace = $namespace;
-
-        return $this;
-    }
-
-    /**
      * @return bool
      */
     public function isAbstract()
@@ -124,35 +111,8 @@ class CppClass extends TextBlock
         return $this;
     }
 
-    /**
-     * @param string $namespace
-     * @return CppClass
-     */
-    public function addUse($namespace): CppClass
-    {
-        $this->uses[$namespace] = $namespace;
-
-        return $this;
-    }
-
     public function dump()
     {
-        if ($this->namespace != "") {
-            Buffer::put("namespace {$this->namespace} {");
-            Buffer::emptyline();
-        }
-
-        if (count($this->uses) > 0) {
-            foreach ($this->uses as $namespace) {
-                Buffer::put("using namespace {$namespace};");
-            }
-            Buffer::emptyline();
-        }
-
-//        if ($this->isAbstract()) {
-//            Buffer::put("abstract ", false);
-//        }
-
         Buffer::put("class {$this->name}", false);
         $first = true;
         foreach($this->superclasses as $superclass) {
@@ -172,12 +132,5 @@ class CppClass extends TextBlock
 
         Buffer::untab();
         Buffer::put("};");
-
-        if ($this->namespace != "") {
-            Buffer::emptyline();
-            Buffer::put("}");
-        }
-
     }
-
 }
