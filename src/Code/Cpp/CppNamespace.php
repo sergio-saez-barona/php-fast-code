@@ -1,6 +1,6 @@
 <?php
 
-namespace ItiCps\Code\C;
+namespace ItiCps\Code\Cpp;
 
 use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Core\TextBlock;
