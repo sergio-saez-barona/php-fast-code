@@ -14,6 +14,7 @@ abstract class CFile extends File
 {
     public static $sections = [];
     private $brief;
+    private $allowDate;
     private $allowNote;
 
     /**
@@ -22,10 +23,11 @@ abstract class CFile extends File
      * @param string $extension
      * * @param string $brief
      */
-    public function __construct(string $name, string $extension, string $brief = "", bool $allowNote = true)
+    public function __construct(string $name, string $extension, string $brief = "", bool $allowDate = true, bool $allowNote = true)
     {
         parent::__construct($name, $extension);
         $this->brief = $brief;
+        $this->allowDate = $allowDate;
         $this->allowNote = $allowNote;
 
         $this->addHeader();
@@ -49,6 +51,14 @@ abstract class CFile extends File
         $license = Config::get("code.license", "");
         if ($license) {
             $comment->addLine("@license {$license}");
+        }
+
+        $timeZone = Config::get("code.time_zone", "");
+        if ($this->allowDate && $timeZone) {
+            $comment->addLine("");
+            $dateTime = new \DateTime("now", new \DateTimeZone($timeZone));
+            $date = $dateTime->format("Y-m-d H:i");
+            $comment->addLine("@date {$date}");
         }
 
         $note = Config::get("code.note", "");
