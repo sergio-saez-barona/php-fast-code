@@ -14,6 +14,7 @@ abstract class CFile extends File
 {
     public static $sections = [];
     private $brief;
+    private $allowNote;
 
     /**
      * CFile constructor.
@@ -21,10 +22,11 @@ abstract class CFile extends File
      * @param string $extension
      * * @param string $brief
      */
-    public function __construct(string $name, string $extension, string $brief = "")
+    public function __construct(string $name, string $extension, string $brief = "", bool $allowNote = true)
     {
         parent::__construct($name, $extension);
         $this->brief = $brief;
+        $this->allowNote = $allowNote;
 
         $this->addHeader();
         $this->addSections();
@@ -50,7 +52,7 @@ abstract class CFile extends File
         }
 
         $note = Config::get("code.note", "");
-        if ($note) {
+        if ($this->allowNote && $note) {
             $comment->addLine("");
             $comment->addLine("@note {$note}");
         }
