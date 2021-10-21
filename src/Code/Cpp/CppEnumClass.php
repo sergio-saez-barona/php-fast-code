@@ -15,7 +15,6 @@ class CppEnumClass extends Text
 {
 
     private $name = "";
-    private $namespace = "";
     private $values = [];
 
     /**
@@ -29,16 +28,6 @@ class CppEnumClass extends Text
         $this->name = $name;
     }
 
-    /**
-     * @param string $namespace
-     * @return CppClass
-     */
-    public function setNamespace($namespace)
-    {
-        $this->namespace = $namespace;
-
-        return $this;
-    }
 
     /**
      * @param string $value
@@ -54,11 +43,6 @@ class CppEnumClass extends Text
 
     public function dump()
     {
-        if ($this->namespace != "") {
-            Buffer::put("namespace {$this->namespace} {");
-            Buffer::emptyline();
-        }
-
         Buffer::put("enum class {$this->name} {");
         Buffer::tab();
 
@@ -76,10 +60,5 @@ class CppEnumClass extends Text
 
         Buffer::untab();
         Buffer::put("};");
-
-        if ($this->namespace != "") {
-            Buffer::emptyline();
-            Buffer::put("}");
-        }
     }
 }
