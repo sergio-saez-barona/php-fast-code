@@ -37,7 +37,7 @@ class CppClass extends TextBlock
         $header->addTab();
 
         $visibilityBlock = $this->addTextBlock()->as("constants");
-        $visibilityBlock->setHeader($header);;
+        $visibilityBlock->setHeader($header);
         $visibilityBlock->setConditionalHeader(true);
         $visibilityBlock->getFooter()->addNewLine();
         $visibilityBlock->setConditionalFooter(true);
@@ -79,6 +79,14 @@ class CppClass extends TextBlock
         $visibilityBlock =  $this->addTextBlock()->as("members");
         $visibilityBlock->setHeader($header);
         $visibilityBlock->setConditionalHeader(true);
+    }
+
+    /**
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name;
     }
 
     /**

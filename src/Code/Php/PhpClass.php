@@ -111,13 +111,6 @@ class PhpClass extends TextBlock
             Buffer::emptyline();
         }
 
-        if (count($this->uses) > 0) {
-            foreach ($this->uses as $classname) {
-                Buffer::put("use {$classname};");
-            }
-            Buffer::emptyline();
-        }
-
         if ($this->isAbstract()) {
             Buffer::put("abstract ", false);
         }
@@ -129,6 +122,12 @@ class PhpClass extends TextBlock
         Buffer::emptyline(); // newline after class declaration
         Buffer::put("{");
         Buffer::tab();
+
+        if (count($this->uses) > 0) {
+            foreach ($this->uses as $classname) {
+                Buffer::put("use {$classname};");
+            }
+        }
 
         parent::dump();
 

@@ -3,9 +3,7 @@
 namespace ItiCps\Code\C;
 
 use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\Facades\Buffer;
 
 /**

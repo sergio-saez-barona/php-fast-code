@@ -11,11 +11,11 @@ class PhpFile extends CFile
      */
     private $namespace;
 
-    public function __construct(string $filename, string $namespace = "")
+    public function __construct(string $filename, string $namespace = "", string $brief = "", bool $allowDate = true, bool $allowNote = true)
     {
         $this->namespace = $namespace;
 
-        parent::__construct($filename, "php");
+        parent::__construct($filename, "php", $brief, $allowDate, $allowNote);
     }
 
     protected function addHeader()

@@ -18,7 +18,12 @@ class PhpLangSupport
         "function" => \ItiCps\Code\Php\PhpFunction::class,
         "parameter" => \ItiCps\Code\Php\PhpParameter::class,
 
+        "for-each" => \ItiCps\Code\Php\PhpForEach::class,
+        "try" => \ItiCps\Code\Php\PhpTry::class,
+        "struct-decl" => \ItiCps\Code\Php\PhpStructDecl::class,
+
         "class" => \ItiCps\Code\Php\PhpClass::class,
+        "trait" => \ItiCps\Code\Php\PhpTrait::class,
         "const" => \ItiCps\Code\Php\PhpConst::class,
         "member" => \ItiCps\Code\Php\PhpMember::class,
         "method" => \ItiCps\Code\Php\PhpMethod::class,
@@ -31,5 +36,4 @@ class PhpLangSupport
     {
         Code::addLanguage("php", $this->constructs, "c");
     }
-
 }

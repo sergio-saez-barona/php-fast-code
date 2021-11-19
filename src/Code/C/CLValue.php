@@ -19,9 +19,9 @@ class CLValue extends CSentence
     /**
      * CLValue constructor.
      * @param string $name
-     * @param string $expression
+     * @param mixed $expression
      */
-    public function __construct($name, $expression= "")
+    public function __construct($name, $expression = "")
     {
         parent::__construct("");
 
@@ -30,7 +30,7 @@ class CLValue extends CSentence
     }
 
     /**
-     * @param string $expression
+     * @param mixed $expression
      *
      * @return $this
      */

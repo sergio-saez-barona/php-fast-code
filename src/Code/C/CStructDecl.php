@@ -13,9 +13,9 @@ use ItiCps\Code\Facades\Buffer;
 
 class CStructDecl extends Text
 {
-    private $varname = "";
-    private $type = "";
-    private $values = [];
+    protected $varname = "";
+    protected $type = "";
+    protected $values = [];
 
     /**
      * CStructDecl constructor.

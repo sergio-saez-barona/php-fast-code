@@ -18,7 +18,7 @@ class CCommentBlock extends Text
     private $lines = [];
 
     /**
-     * CCommentNode constructor.
+     * CCommentBlock constructor.
      *
      * @param string|null $line
      * @param bool $docFormat

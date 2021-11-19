@@ -8,21 +8,45 @@
 
 namespace ItiCps\Code\Typescript;
 
+use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 
-class TSClass extends TSNamedElement
+class TSClass extends TextBlock
 {
-    private $imports;
+    private $name = "";
     private $abstract = false;
     private $parentClass = "";
-    private $constructor;
+    /**
+     * CppClass constructor.
+     * @param string $name
+     * @param string $superclass
+     */
+    public function __construct($name)
+    {
+        parent::__construct();
+
+        $this->name = $name;
+
+        $membersBlock = $this->addTextBlock()->as("members");
+        $membersBlock->getFooter()->addNewLine();
+        $membersBlock->setConditionalFooter(true);
+        $methodsBlock = $this->addTextBlock()->as("methods");
+    }
 
     /**
-     * @param mixed $imports
+     * @return string
      */
-    public function setImports(Node $imports)
+    public function getName(): string
     {
-        $this->imports = $imports;
+        return $this->name;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isAbstract(): bool
+    {
+        return $this->abstract;
     }
 
     /**
@@ -41,20 +65,9 @@ class TSClass extends TSNamedElement
         $this->parentClass = $parentClass;
     }
 
-    /**
-     * @param TSClassConstructor $constructor
-     */
-    public function setConstructor(TSClassConstructor $constructor)
-    {
-        $this->constructor = $constructor;
-    }
-
 
     public function dump()
     {
-        $this->imports->dump();
-        Buffer::put();
-
         $extends= "";
         if ($this->parentClass) {
             $extends = " extends {$this->parentClass}";
@@ -64,12 +77,11 @@ class TSClass extends TSNamedElement
             $abstract = "abstract ";
         }
         Buffer::put("export {$abstract}class {$this->getName()}$extends {");
-
         Buffer::tab();
-        parent::dump();
-        $this->constructor->dump();
-        Buffer::untab();
 
+        parent::dump();
+
+        Buffer::untab();
         Buffer::put("}");
     }
 

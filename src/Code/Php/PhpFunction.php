@@ -15,6 +15,7 @@ use ItiCps\Code\Facades\CodeFactory;
 class PhpFunction extends TextBlock
 {
     private $name;
+    protected $hasBody = false;
     private $parameters = [];
     private $return = "";
 
@@ -22,11 +23,12 @@ class PhpFunction extends TextBlock
      * CFunction constructor.
      * @param $name
      */
-    public function __construct($name)
+    public function __construct($name, $functionDefinition = true)
     {
         parent::__construct();
 
         $this->name = $name;
+        $this->hasBody = $functionDefinition;
     }
 
     /**
@@ -72,21 +74,23 @@ class PhpFunction extends TextBlock
         // Method name and parameters
         Buffer::put("function {$this->name}(", false);
         $this->putParameters();
-        Buffer::write(")", ($this->return == ""));
+        Buffer::write(")", false);
 
         // Return name, if any
         if ($this->return != "") {
-            Buffer::put(": {$this->return}");
+            Buffer::put(": {$this->return}", false);
         }
 
-        Buffer::put("{");
-        Buffer::tab();
-
-        parent::dump();
-
-        Buffer::untab();
-        Buffer::put("}");
-        Buffer::emptyline();
+        if ($this->hasBody) {
+            Buffer::put(" {");
+            Buffer::tab();
+    
+            parent::dump();
+    
+            Buffer::untab();
+            Buffer::put("}");
+        } else {
+            Buffer::put(";");
+        }
     }
-
 }

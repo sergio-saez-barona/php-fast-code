@@ -22,9 +22,9 @@ class CppForEach extends TextBlock
 
     /**
      * CppForEach constructor.
-     * @param $init
-     * @param $condition
-     * @param $step
+     * @param $arrayName
+     * @param $arrayType
+     * @param $elementName
      */
     public function __construct($arrayName, $arrayType, $elementName)
     {

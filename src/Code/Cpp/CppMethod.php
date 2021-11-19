@@ -25,7 +25,7 @@ class CppMethod extends CFunction
         parent::__construct($name, $functionDefinition);
     }
 
-     /**
+    /**
      * @param string $suffix
      * @return CFunction
      */

@@ -8,11 +8,32 @@
 
 namespace ItiCps\Code\Typescript;
 
+use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
 
-class TSEnum extends TSNamedElement
+class TSEnum extends Text
 {
     private $literals = [];
+    private $name = "";
+
+    /**
+     * TSEnum constructor.
+     * @param string $name
+     */
+    public function __construct($name)
+    {
+        parent::__construct();
+
+        $this->name = $name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name;
+    }
 
     public function addLiteral($name, $label)
     {

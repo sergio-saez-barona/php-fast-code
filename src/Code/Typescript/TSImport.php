@@ -8,54 +8,31 @@
 
 namespace ItiCps\Code\Typescript;
 
-
-use ItiCps\Model\Classifier;
-use ItiCps\Model\Package;
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
 use ItiCps\Utilities\Str;
 
-class TSImport extends TSNode
+class TSImport extends Text
 {
-    private $currentClassifier;
-    private $requiredPackage;
-    private $typeName;
-    private $typeFilename;
+    private $name;
+    private $path;
 
     /**
      * TSImport constructor.
-     * @param $currentClassifier
-     * @param $requiredClassifier
+     * @param $name
+     * @param $path
      */
-    public function __construct(Classifier $currentClassifier, Package $requiredPackage,
-                                string $typeName, string $typeFilename = null)
+    public function __construct(string $name, string $path)
     {
         parent::__construct();
 
-        $this->currentClassifier = $currentClassifier;
-        $this->requiredPackage = $requiredPackage;
-        $this->typeName = $typeName;
-        $this->typeFilename = $typeFilename;
+        $this->name = $name;
+        $this->path = $path;
     }
 
     public function dump()
     {
-        $typeName = Str::studly(Str::separateCapsCase($this->typeName));
-
-        if (is_null($this->typeFilename)) {
-            $this->typeFilename = Str::kebab(Str::separateCapsCase($this->typeName));
-        }
-
-        if ($this->currentClassifier->getPackage()->getName() == $this->requiredPackage->getName()) {
-            $path = "./{$this->typeFilename}";
-        } elseif ($this->requiredPackage->getModuleName() == "" ||
-            $this->requiredPackage->getModuleName() == $this->currentClassifier->getPackage()->getModuleName()) {
-
-            $packageFilename = Str::kebab(Str::separateCapsCase($this->requiredPackage->getName()));
-            $path = "../{$packageFilename}/{$this->typeFilename}";
-        } else {
-            $path = "a2k-" . Str::kebab($this->requiredPackage->getModuleName());
-        }
-
-        Buffer::put("import {{$typeName}} from '$path';");
+        Buffer::put("import {{$this->name}} from '{$this->path}';");
     }
 
 

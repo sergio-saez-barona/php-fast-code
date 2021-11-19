@@ -8,21 +8,13 @@
 
 namespace ItiCps\Code\Typescript;
 
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\CodeFactory;
 
-use ItiCps\Code\Node;
-
-class TSDataType extends TSNamedElement
+class TSDataType extends TextBlock
 {
-    private $imports;
     private $constructor;
-
-    /**
-     * @param mixed $imports
-     */
-    public function setImports(Node $imports)
-    {
-        $this->imports = $imports;
-    }
 
     /**
      * @param TSDataTypeConstructor $constructor
@@ -34,9 +26,6 @@ class TSDataType extends TSNamedElement
 
     public function dump()
     {
-        $this->imports->dump();
-        Buffer::put();
-
         Buffer::put("export class {$this->getName()} {");
 
         Buffer::tab();
