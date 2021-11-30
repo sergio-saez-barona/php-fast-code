@@ -27,7 +27,7 @@ class PhpClass extends TextBlock
      * @param string $name
      * @param string $superclass
      */
-    public function __construct($name, $superclass = "")
+    public function __construct($name, string $superclass = "")
     {
         parent::__construct();
 
