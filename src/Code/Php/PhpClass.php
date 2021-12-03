@@ -15,7 +15,6 @@ use ItiCps\Code\Core\TextBlock;
 
 class PhpClass extends TextBlock
 {
-
     private $name = "";
     private $superclass = "";
     private $namespace = "";
@@ -134,5 +133,4 @@ class PhpClass extends TextBlock
         Buffer::untab();
         Buffer::put("}");
     }
-
 }

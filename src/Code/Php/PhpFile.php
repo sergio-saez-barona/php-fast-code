@@ -24,12 +24,11 @@ class PhpFile extends CFile
 
         $header = $this->getHeader();
 
-        $header->prependText("<?php");
+        $header->prependText("<?php\n");
 
         if ($this->namespace != "") {
             $header->addText("namespace {$this->namespace};");
             $header->addNewLine();
         }
     }
-
 }

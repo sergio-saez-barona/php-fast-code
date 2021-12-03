@@ -1,0 +1,147 @@
+<?php
+
+namespace ItiCps\Code\Java;
+
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\CodeFactory;
+use ItiCps\Code\C\CParameter;
+
+class JavaFunction extends TextBlock
+{
+    public static $sections = [
+        "<default>" => "Adds stuff to function body (only in function definition)"
+    ];
+
+    protected $name;
+    protected $hasBody = false;
+    protected $parameters = [];
+    protected $return = "void";
+    protected $suffix = "";
+    protected $annotations = [];
+
+    /**
+     * JavaFunction constructor.
+     * @param $name
+     * @param bool $functionDefinition
+     */
+    public function __construct($name, $functionDefinition = true)
+    {
+        parent::__construct();
+
+        $this->name = $name;
+        $this->hasBody = $functionDefinition;
+    }
+
+    /**
+     * @param string $return
+     * @return JavaFunction
+     */
+    public function setReturn($return): JavaFunction
+    {
+        $this->return = $return;
+
+        return $this;
+    }
+
+    /**
+     * @param string $suffix
+     * @return JavaFunction
+     */
+    public function setSuffix($suffix): JavaFunction
+    {
+        $this->suffix = $suffix;
+
+        return $this;
+    }
+
+    /**
+     * @param string $name
+     * @param string $type
+     * @return mixed
+     */
+    public function addParameter(string $name, string $type = ""): CParameter
+    {
+        $parameter = new CParameter($name, $type);
+        $this->parameters[] = $parameter;
+
+        return $parameter;
+    }
+
+    /**
+     * @param string $annotation
+     * @return JavaFunction
+     */
+    public function addAnnotation($annotation): JavaFunction
+    {
+        $this->annotations[$annotation] = $annotation;
+        return $this;
+    }
+
+    public function dump()
+    {
+        if (count($this->annotations) > 0) {
+            foreach ($this->annotations as $annotation) {
+                Buffer::put($annotation);
+            }
+        }
+
+        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0 && $this->hasBody));
+        $this->putParameters($this->hasBody);
+
+        if($this->suffix != "") {
+            Buffer::put(") {$this->suffix}", false);
+        }
+        else {
+            Buffer::put(")", false);
+        }
+
+        if ($this->hasBody) {
+            Buffer::put(" {");
+            Buffer::tab();
+
+            parent::dump();
+
+            Buffer::untab();
+            Buffer::put("} /* end {$this->name} */");
+        } else {
+            Buffer::put(";");
+        }
+    }
+
+    /**
+     * @param bool $multiline
+     */
+    protected function putParameters($multiline = true)
+    {
+        if ($multiline) {
+            Buffer::tab();
+        }
+
+        $list = [];
+        foreach ($this->parameters as $parameter) {
+            $list[] = $parameter->toString();
+        }
+        Buffer::put(implode(($multiline) ? ",\n" : ", ", $list), $multiline);
+
+        if ($multiline) {
+            Buffer::untab();
+        }
+    }
+
+    /**
+     * @param Node $node
+     * @return Node
+     * @throws \Exception
+     */
+    public function appendContents(Node $node): Node
+    {
+        if (!$this->hasBody) {
+            throw new \LogicException("Function declarations do not accept any nested element");
+        }
+
+        return parent::appendContents($node);
+    }
+
+}

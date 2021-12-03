@@ -20,7 +20,6 @@ class CppLangSupport
         "method" => \ItiCps\Code\Cpp\CppMethod::class,
         "namespace" => \ItiCps\Code\Cpp\CppNamespace::class,
 
-        "parameter" => \ItiCps\Code\Cpp\CppParameter::class,
         "try" => \ItiCps\Code\Cpp\CppTry::class,
 
         "h-file" => \ItiCps\Code\C\CFileSpec::class,

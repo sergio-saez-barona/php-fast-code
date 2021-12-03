@@ -8,10 +8,10 @@
 
 namespace ItiCps\Code\Cpp;
 
-use ItiCps\Code\Core\Text;
+use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 
-class CppEnumClass extends Text
+class CppEnumClass extends TextBlock
 {
 
     private $name = "";
@@ -31,7 +31,7 @@ class CppEnumClass extends Text
 
     /**
      * @param string $value
-     * @return CppClass
+     * @return CppEnumClass
      */
     public function addValue($value)
     {
@@ -57,6 +57,12 @@ class CppEnumClass extends Text
             }
             $len--;
         }
+
+        if(count($this->values)) {
+            Buffer::emptyline();
+        }
+
+        parent::dump();
 
         Buffer::untab();
         Buffer::put("};");
