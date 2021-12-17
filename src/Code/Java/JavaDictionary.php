@@ -13,21 +13,21 @@ use ItiCps\Code\Facades\Buffer;
 
 class JavaDictionary extends Text
 {
-    protected $varname = "";
+    protected $name = "";
     protected $type = "";
     protected $prefix = "";
     protected $values = [];
 
     /**
      * JavaDictionary constructor.
-     * @param string $varname
+     * @param string $name
      * @param string $type
      */
-    public function __construct($varname, $type = "", $prefix = "")
+    public function __construct($name, $type = "", $prefix = "")
     {
         parent::__construct();
 
-        $this->varname = $varname;
+        $this->name = $name;
         $this->type = $type;
         $this->prefix = $prefix;
     }
@@ -35,9 +35,9 @@ class JavaDictionary extends Text
     /**
      * @return string
      */
-    public function getVarname(): string
+    public function getName(): string
     {
-        return $this->varname;
+        return $this->name;
     }
 
     /**
@@ -92,14 +92,14 @@ class JavaDictionary extends Text
     public function dump()
     {
         if ($this->type == "") {
-            throw new \Exception("Struct '{$this->varname}' declaration has no type");
+            throw new \Exception("Dictionary '{$this->name}' declaration has no type");
         }
 
         if($this->prefix != "") {
             Buffer::put("{$this->prefix} ", false);
         }
 
-        Buffer::put("{$this->type} {$this->varname} = new {$this->type}() {{");
+        Buffer::put("{$this->type} {$this->name} = new {$this->type}() {{");
         Buffer::tab();
 
         $len = count($this->values);

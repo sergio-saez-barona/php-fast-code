@@ -126,6 +126,7 @@ class PhpClass extends TextBlock
             foreach ($this->uses as $classname) {
                 Buffer::put("use {$classname};");
             }
+            Buffer::emptyline();
         }
 
         parent::dump();
