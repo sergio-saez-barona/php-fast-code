@@ -24,7 +24,7 @@ class PlantUmlFile extends File
     {
         $header = $this->getHeader();
 
-        $header->addLine("@startuml");
+        $header->addText("@startuml");
         $header->addNewLine();
     }
 
@@ -33,6 +33,6 @@ class PlantUmlFile extends File
         $footer = $this->getFooter();
 
         $footer->addNewLine();
-        $footer->addLine("@enduml");
+        $footer->addText("@enduml");
     }
 }

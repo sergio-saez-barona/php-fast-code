@@ -7,7 +7,6 @@
 
 namespace ItiCps\Code\PlantUml;
 
-
 use ItiCps\Code\Facades\Code;
 
 class PlantUmlLangSupport
