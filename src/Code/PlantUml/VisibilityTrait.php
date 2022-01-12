@@ -6,7 +6,7 @@
  * Time: 18:48
  */
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 trait VisibilityTrait
 {

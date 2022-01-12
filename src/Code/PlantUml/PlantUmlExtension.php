@@ -6,18 +6,18 @@
  * Time: 17:04
  */
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Core\Node;
 
-class PlantUMLComposition extends PlantUMLSentence
+class PlantUmlExtension extends PlantUmlSentence
 {
     private $name = "";
     private $expression = "";
 
     /**
-     * PlantUMLComposition constructor.
+     * PlantUmlExtension constructor.
      * @param string $name
      * @param mixed $expression
      */
@@ -44,8 +44,10 @@ class PlantUMLComposition extends PlantUMLSentence
     {
         $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
         
-        $this->setSentence("{$this->name} *-- {$expression}");
+        $this->setSentence("{$this->name} <|-- {$expression}");
 
         parent::dump();
     }
+
+
 }

@@ -6,16 +6,16 @@
  * Time: 18:26
  */
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 use ItiCps\Code\Core\Expression;
 
-class PlantUMLParameter extends Expression
+class PlantUmlParameter extends Expression
 {
     private $type;
 
     /**
-     * PlantUMLParameter constructor.
+     * PlantUmlParameter constructor.
      * @param $type
      */
     public function __construct($type)

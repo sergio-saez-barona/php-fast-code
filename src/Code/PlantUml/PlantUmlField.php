@@ -6,9 +6,9 @@
  * Time: 17:57
  */
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
-class PlantUMLField extends Text
+class PlantUmlField extends Text
 {
     use VisibilityTrait;
 
@@ -17,7 +17,7 @@ class PlantUMLField extends Text
     private $prefix = "";
 
      /**
-     * PlantUMLField constructor.
+     * PlantUmlField constructor.
      * @param string $name
      */
     public function __construct($name, $type)
@@ -43,7 +43,7 @@ class PlantUMLField extends Text
 
     /**
      * @param string $type
-     * @return PlantUMLField
+     * @return PlantUmlField
      */
     public function setType(string $type)
     {
@@ -63,9 +63,9 @@ class PlantUMLField extends Text
 
      /**
      * @param string $prefix
-     * @return PlantUMLField
+     * @return PlantUmlField
      */
-    public function setPrefix(string $prefix): PlantUMLField
+    public function setPrefix(string $prefix): PlantUmlField
     {
         $this->prefix = $prefix;
 

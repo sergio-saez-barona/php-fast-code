@@ -6,18 +6,18 @@
  * Time: 16:58
  */
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
 
-class PlantUMLSentence extends Text
+class PlantUmlSentence extends Text
 {
     /** @var string $sentence */
     private $sentence;
     
     /**
-     * PlantUMLSentence constructor.
+     * PlantUmlSentence constructor.
      * @param string $sentence
      */
     public function __construct(string $sentence)
@@ -29,7 +29,7 @@ class PlantUMLSentence extends Text
 
     /**
      * @param string $sentence
-     * @return PlantUMLSentence
+     * @return PlantUmlSentence
      */
     public function setSentence(string $sentence)
     {

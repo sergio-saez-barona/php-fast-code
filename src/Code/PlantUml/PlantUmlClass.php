@@ -1,6 +1,6 @@
 <?php
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
@@ -8,13 +8,13 @@ use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\C\CParameter;
 
-class PlantUMLClass extends TextBlock
+class PlantUmlClass extends TextBlock
 {
     protected $name;
     protected $hasBody = false;
 
     /**
-     * PlantUMLClass constructor.
+     * PlantUmlClass constructor.
      * @param $name
      * @param bool $functionDefinition
      */

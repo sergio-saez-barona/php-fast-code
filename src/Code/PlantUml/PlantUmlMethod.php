@@ -6,13 +6,13 @@
  * Time: 18:18
  */
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Facades\CodeFactory;
 
-class PlantUMLMethod extends TextBlock
+class PlantUmlMethod extends TextBlock
 {
     use VisibilityTrait;
 
@@ -22,7 +22,7 @@ class PlantUMLMethod extends TextBlock
     private $prefix = "";
 
     /**
-     * PlantUMLMethod constructor.
+     * PlantUmlMethod constructor.
      * @param $name
      */
     public function __construct($name, $prefix = "")
@@ -42,9 +42,9 @@ class PlantUMLMethod extends TextBlock
 
     /**
      * @param string $return
-     * @return PlantUMLMethod
+     * @return PlantUmlMethod
      */
-    public function setReturn($return) : PlantUMLMethod
+    public function setReturn($return) : PlantUmlMethod
     {
         $this->return = $return;
         return $this;
@@ -60,9 +60,9 @@ class PlantUMLMethod extends TextBlock
 
      /**
      * @param string $prefix
-     * @return PlantUMLMethod
+     * @return PlantUmlMethod
      */
-    public function setPrefix(string $prefix): PlantUMLMethod
+    public function setPrefix(string $prefix): PlantUmlMethod
     {
         $this->prefix = $prefix;
 
@@ -71,7 +71,7 @@ class PlantUMLMethod extends TextBlock
 
     public function addParameter($type)
     {
-        $parameter = new PlantUMLParameter($type);
+        $parameter = new PlantUmlParameter($type);
         $this->parameters[] = $parameter;
         
         return $parameter;

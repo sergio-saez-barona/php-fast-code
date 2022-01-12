@@ -6,18 +6,18 @@
  * Time: 17:04
  */
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Core\Node;
 
-class PlantUMLAggregation extends PlantUMLSentence
+class PlantUmlAggregation extends PlantUmlSentence
 {
     private $name = "";
     private $expression = "";
 
     /**
-     * PlantUMLAggregation constructor.
+     * PlantUmlAggregation constructor.
      * @param string $name
      * @param mixed $expression
      */

@@ -1,16 +1,16 @@
 <?php
 
-namespace ItiCps\Code\PlantUML;
+namespace ItiCps\Code\PlantUml;
 
 use ItiCps\Code\Core\File;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 use ItiCps\Support\Facades\Config;
 
-class PlantUMLFile extends File
+class PlantUmlFile extends File
 {
     /**
-     * PlantUMLFile constructor.
+     * PlantUmlFile constructor.
      */
     public function __construct(string $name)
     {
