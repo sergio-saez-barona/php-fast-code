@@ -21,6 +21,7 @@ class PlantUmlLangSupport
         "method" => \ItiCps\Code\PlantUml\PlantUmlMethod::class,
         "parameter" => \ItiCps\Code\PlantUml\PlantUmlParameter::class,
 
+        "link" => \ItiCps\Code\PlantUml\PlantUmlLink::class,
         "extension" => \ItiCps\Code\PlantUml\PlantUmlExtension::class,
         "composition" => \ItiCps\Code\PlantUml\PlantUmlComposition::class,
         "aggregation" => \ItiCps\Code\PlantUml\PlantUmlAggregation::class,
