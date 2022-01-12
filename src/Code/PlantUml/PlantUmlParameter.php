@@ -12,29 +12,45 @@ use ItiCps\Code\Core\Expression;
 
 class PlantUmlParameter extends Expression
 {
+    /** @var string $name */
+    private $name;
+    /** @var string $type */
     private $type;
 
     /**
      * PlantUmlParameter constructor.
+     * @param $name
      * @param $type
      */
-    public function __construct($type)
+    public function __construct(string $name, string $type = "")
     {
+        $this->name = $name;
         $this->type = $type;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getName(): string
+    {
+        return $this->name;
     }
 
     /**
      * @return string
      */
-    public function getType()
+    public function getType(): string
     {
         return $this->type;
     }
 
     /**
+     * Sets the type of this parameter
+     * 
      * @param string $type
+     * @return PlantUmlParameter
      */
-    public function setType($type)
+    public function setType(string $type)
     {
         $this->type = $type;
         return $this;
@@ -42,6 +58,10 @@ class PlantUmlParameter extends Expression
 
     public function toString()
     {
-        return $this->getType();
+        if($this->name) {
+            return "{$this->name}: {$this->type}";
+        }
+
+        return $this->type;
     }
 }
