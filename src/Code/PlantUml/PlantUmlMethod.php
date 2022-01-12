@@ -69,9 +69,9 @@ class PlantUmlMethod extends TextBlock
         return $this;
     }
 
-    public function addParameter($type)
+    public function addParameter(string $name, string $type = "")
     {
-        $parameter = new PlantUmlParameter($type);
+        $parameter = new PlantUmlParameter($name, $type);
         $this->parameters[] = $parameter;
         
         return $parameter;
