@@ -8,6 +8,9 @@
 
 namespace ItiCps\Code\PlantUml;
 
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
+
 class PlantUmlField extends Text
 {
     use VisibilityTrait;
