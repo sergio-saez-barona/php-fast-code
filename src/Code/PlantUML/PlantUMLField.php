@@ -1,0 +1,89 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: ssaez
+ * Date: 17/11/17
+ * Time: 17:57
+ */
+
+namespace ItiCps\Code\PlantUML;
+
+class PlantUMLField extends Text
+{
+    use VisibilityTrait;
+
+    private $name = "";
+    private $type = "";
+    private $prefix = "";
+
+     /**
+     * PlantUMLField constructor.
+     * @param string $name
+     */
+    public function __construct($name, $type)
+    {
+        parent::__construct("");
+
+        $this->name = $name;
+        $this->type = $type;
+    }
+
+    public function getName()
+    {
+        return $this->name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getType(): string
+    {
+        return $this->type;
+    }
+
+    /**
+     * @param string $type
+     * @return PlantUMLField
+     */
+    public function setType(string $type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+
+       /**
+     * @return string
+     */
+    public function getPrefix(): string
+    {
+        return $this->prefix;
+    }
+
+     /**
+     * @param string $prefix
+     * @return PlantUMLField
+     */
+    public function setPrefix(string $prefix): PlantUMLField
+    {
+        $this->prefix = $prefix;
+
+        return $this;
+    }
+
+    public function dump()
+    {
+        $this->guessVisibility(); // Guess visibility if not set
+
+        if ($this->getVisibility() != "") {
+            Buffer::put("{$this->getVisibilitySymbol()} ", false);
+        }
+
+        if ($this->prefix != "") {
+            Buffer::put("{$this->prefix} ", false);
+        }
+
+        Buffer::put("{$this->name}: {$this->type}");
+    }
+}

@@ -20,7 +20,7 @@ class PhpFunction extends TextBlock
     private $return = "";
 
     /**
-     * CFunction constructor.
+     * PhpFunction constructor.
      * @param $name
      */
     public function __construct($name, $functionDefinition = true)
