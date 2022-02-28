@@ -15,7 +15,7 @@ use ItiCps\Code\Contracts\CodeFactoryInterface;
 class CodeManager implements CodeInterface
 {
     private $factories = [];
-    private $currentLanguage = "";
+    private string $currentLanguage = "";
 
     private $languages = [
         "core" => [
@@ -53,17 +53,20 @@ class CodeManager implements CodeInterface
     /**
      * @param string $lang
      */
-    public function setCurrentLanguage(string $lang)
+    public function setCurrentLanguage(string $lang): string
     {
-        if ($lang === $this->currentLanguage)
-            return;
+        $prevLang = $this->currentLanguage;
 
-        // Sets the default factory in the app container
-        $factory = $this->findFactory($lang);
-        app()->instance(CodeFactoryInterface::class, $factory);
-        \ItiCps\Code\Facades\CodeFactory::swap($factory);
+        if ($lang != $this->currentLanguage) {
+            // Sets the default factory in the app container
+            $factory = $this->findFactory($lang);
+            app()->instance(CodeFactoryInterface::class, $factory);
+            \ItiCps\Code\Facades\CodeFactory::swap($factory);
 
-        $this->currentLanguage = $lang;
+            $this->currentLanguage = $lang;
+        }
+
+        return $prevLang;
     }
 
     /**

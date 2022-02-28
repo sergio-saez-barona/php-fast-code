@@ -7,7 +7,7 @@ interface CodeInterface
     /**
      * @param string $lang
      */
-    public function setCurrentLanguage(string $lang);
+    public function setCurrentLanguage(string $lang): string;
 
     /**
      * @return string
