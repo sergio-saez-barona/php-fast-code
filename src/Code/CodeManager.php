@@ -61,6 +61,7 @@ class CodeManager implements CodeInterface
         // Sets the default factory in the app container
         $factory = $this->findFactory($lang);
         app()->instance(CodeFactoryInterface::class, $factory);
+        \ItiCps\Code\Facades\CodeFactory::swap($factory);
 
         $this->currentLanguage = $lang;
     }
