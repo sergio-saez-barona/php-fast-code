@@ -12,6 +12,8 @@ use ItiCps\Code\Facades\Buffer;
 
 class PhpMethod extends PhpFunction
 {
+    use VisibilityTrait;
+    
     private $prefix = "";
 
     /**
