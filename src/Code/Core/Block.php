@@ -130,6 +130,13 @@ abstract class Block extends Node implements PlaceHolderInterface
         }
     }
 
+    public function toString(): string
+    {
+        ob_start();
+        $this->dump();
+        return ob_get_clean();
+    }
+
     protected function dumpNode($node)
     {
         if (is_null($node))
