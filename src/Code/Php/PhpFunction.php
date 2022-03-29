@@ -82,13 +82,15 @@ class PhpFunction extends TextBlock
         }
 
         if ($this->hasBody) {
-            Buffer::put(" {");
+            Buffer::emptyline();
+            Buffer::put("{");
             Buffer::tab();
     
             parent::dump();
     
             Buffer::untab();
             Buffer::put("}");
+            Buffer::emptyline();
         } else {
             Buffer::put(";");
         }
