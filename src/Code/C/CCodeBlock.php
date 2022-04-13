@@ -2,11 +2,8 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
-use ItiCps\Code\C\CParameter;
 
 class CCodeBlock extends TextBlock
 {
@@ -20,7 +17,7 @@ class CCodeBlock extends TextBlock
     public function __construct($startComment = "", $endComment = "")
     {
         parent::__construct();
-        
+
         $this->startComment = $startComment;
         $this->endComment = $endComment;
     }
@@ -28,10 +25,9 @@ class CCodeBlock extends TextBlock
 
     public function dump()
     {
-        if($this->startComment) {
-            Buffer::put("/* {$this->startComment} */ {");
-        }
-        else {
+        if ($this->startComment) {
+            Buffer::put("{ /* {$this->startComment} */");
+        } else {
             Buffer::put("{");
         }
         Buffer::tab();
@@ -39,10 +35,9 @@ class CCodeBlock extends TextBlock
         parent::dump();
 
         Buffer::untab();
-        if($this->endComment) {
+        if ($this->endComment) {
             Buffer::put("} /* {$this->endComment} */");
-        }
-        else {
+        } else {
             Buffer::put("}");
         }
 
