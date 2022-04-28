@@ -7,7 +7,7 @@ use ItiCps\Code\Contracts\BufferInterface;
 
 class Buffer implements BufferInterface
 {
-    private $tabSize = 3;
+    private $tabSize = 4;
     private $column = 0;
     private $lastNewline = true;
 
