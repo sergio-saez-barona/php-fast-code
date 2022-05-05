@@ -18,7 +18,6 @@ class PhpFunction extends TextBlock
     protected $hasBody = false;
     private $parameters = [];
     private $return = "";
-    private $prefix = "";
 
     /**
      * PhpFunction constructor.
@@ -50,16 +49,6 @@ class PhpFunction extends TextBlock
         return $this;
     }
 
-     /**
-     * @param string $prefix
-     * @return PhpFunction
-     */
-    public function setPrefix($prefix) : PhpFunction
-    {
-        $this->prefix = $prefix;
-        return $this;
-    }
-
     public function addParameter($name, $type = "", $value = "", $isString = false)
     {
         $parameter = new PhpParameter($name, $type, $value, $isString);
@@ -82,11 +71,6 @@ class PhpFunction extends TextBlock
 
     public function dump()
     {
-        // Prefix, if any
-        if ($this->prefix != "") {
-            Buffer::put("{$this->prefix} ", false);
-        }
-
         // Method name and parameters
         Buffer::put("function {$this->name}(", false);
         $this->putParameters();
