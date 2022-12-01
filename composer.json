@@ -16,7 +16,7 @@
             "ItiCps\\Test\\Code\\": "test/Code"
         }
     },
-    "version": "0.0.2",
+    "version": "0.0.3",
     "minimum-stability": "dev",
     "prefer-stable": true
 }
