@@ -1,7 +1,7 @@
 {
     "name": "iticps/phpfastcode",
     "require": {
-        "iticps/appsupport": "dev-master"
+        "iticps/appsupport": "dev-master#0.0.2"
     },
     "repositories": [
         {
@@ -15,5 +15,8 @@
             "ItiCps\\Code\\C\\": "src/Code/C",
             "ItiCps\\Test\\Code\\": "test/Code"
         }
-    }
+    },
+    "version": "0.0.2",
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
