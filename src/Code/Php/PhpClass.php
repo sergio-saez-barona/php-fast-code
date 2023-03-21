@@ -15,18 +15,21 @@ use ItiCps\Code\Core\TextBlock;
 
 class PhpClass extends TextBlock
 {
-    private $name = "";
-    private $superclass = "";
-    private $namespace = "";
-    private $uses = [];
-    private $abstract = false;
+    private string $name = "";
+    private string $superclass = "";
+    private bool $abstract = false;
+    /**
+     * For Traits
+     * @var string[]
+     */
+    private array $uses = [];
 
     /**
      * PhpClass constructor.
      * @param string $name
      * @param string $superclass
      */
-    public function __construct($name, string $superclass = "")
+    public function __construct(string $name, string $superclass = "")
     {
         parent::__construct();
 
@@ -58,58 +61,44 @@ class PhpClass extends TextBlock
 
     /**
      * @param string $superclass
-     * @return PhpClass
+     * @return static
      */
-    public function setSuperclass($superclass)
+    public function setSuperclass(string $superclass): static
     {
         $this->superclass = $superclass;
         return $this;
     }
 
     /**
-     * @param string $namespace
-     * @return PhpClass
-     */
-    public function setNamespace($namespace)
-    {
-        $this->namespace = $namespace;
-        return $this;
-    }
-
-    /**
      * @return bool
      */
-    public function isAbstract()
+    public function isAbstract(): bool
     {
         return $this->abstract;
     }
 
     /**
      * @param bool $abstract
+     * @return static
      */
-    public function setAbstract($abstract)
+    public function setAbstract(bool $abstract): static
     {
         $this->abstract = $abstract;
         return $this;
     }
 
     /**
-     * @param string $classname
-     * @return PhpClass
+     * @param string $trait
+     * @return static
      */
-    public function addUse($classname)
+    public function addUse(string $trait): static
     {
-        $this->uses[$classname] = $classname;
+        $this->uses[$trait] = $trait;
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        if ($this->namespace != "") {
-            Buffer::put("namespace {$this->namespace};");
-            Buffer::emptyline();
-        }
-
         if ($this->isAbstract()) {
             Buffer::put("abstract ", false);
         }
@@ -123,8 +112,8 @@ class PhpClass extends TextBlock
         Buffer::tab();
 
         if (count($this->uses) > 0) {
-            foreach ($this->uses as $classname) {
-                Buffer::put("use {$classname};");
+            foreach ($this->uses as $trait) {
+                Buffer::put("use {$trait};");
             }
             Buffer::emptyline();
         }
