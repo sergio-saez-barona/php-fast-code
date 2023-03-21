@@ -14,19 +14,17 @@ use ItiCps\Code\Facades\Buffer;
  */
 class PhpTry extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the try body",
         "catch" => "Adds stuff to the catch body",
     ];
 
-    private $catchCondition;
-
     /**
      * PhpTry constructor.
-     * @param $catchCondition
+     * @param string|Expression $catchCondition
      * @throws \Exception
      */
-    public function __construct($catchCondition)
+    public function __construct(string|Expression $catchCondition)
     {
         parent::__construct();
 

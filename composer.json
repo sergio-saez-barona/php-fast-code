@@ -1,7 +1,8 @@
 {
     "name": "iticps/phpfastcode",
     "require": {
-        "iticps/appsupport": "dev-master#0.0.2"
+        "iticps/appsupport": "dev-master#0.0.2",
+        "php": ">=8.0"
     },
     "repositories": [
         {

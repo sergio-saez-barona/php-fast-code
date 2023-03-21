@@ -19,11 +19,14 @@ class PhpStructDecl extends CStructDecl
      * @param string $varname
      * @param string $type
      */
-    public function __construct($varname, $type = "")
+    public function __construct(string $varname, $type = "")
     {
         parent::__construct($varname, $type);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function dump()
     {
         if ($this->type == "") {

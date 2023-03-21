@@ -11,14 +11,19 @@ namespace ItiCps\Code\Php;
 
 trait VisibilityTrait
 {
-    private $visibility = "";
+    private string $visibility = "";
 
-    private function checkVisibility($visibility)
+    private function checkVisibility(string $visibility): bool
     {
         return in_array($visibility, ["public", "protected", "private", "const"]);
     }
 
-    public function setVisibility($visibility)
+    /**
+     * @param string $visibility
+     * @return static
+     * @throws \Exception
+     */
+    public function setVisibility(string $visibility): static
     {
         if (!$this->checkVisibility($visibility)) {
             throw new \Exception("Invalid visibility '$visibility' for member '{$this->getName()}'");
@@ -30,14 +35,19 @@ trait VisibilityTrait
     }
 
     /**
-     * @return mixed
+     * @return string
      */
-    public function getVisibility()
+    public function getVisibility(): string
     {
         return $this->visibility;
     }
 
-    public function guessVisibility() {
+    /**
+     * @return void
+     * @throws \Exception
+     */
+    public function guessVisibility(): void
+    {
         if ($this->visibility == "" && ($visibility = $this->getPlaceName()) != "" &&
             $this->checkVisibility($visibility)) {
             // Gets the visibility from the place name
@@ -45,5 +55,5 @@ trait VisibilityTrait
         }
     }
 
-    abstract public function getName();
+    abstract public function getName(): string;
 }

@@ -15,13 +15,13 @@ use ItiCps\Code\Core\TextBlock;
 
 class PhpTrait extends TextBlock
 {
-    private $name = "";
+    private string $name = "";
+
     /**
      * PhpTrait constructor.
      * @param string $name
-     * @param string $superclass
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         parent::__construct();
 
