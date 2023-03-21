@@ -44,17 +44,27 @@ class PhpFile extends CFile
         $header = $this->getHeader();
 
         $header->prependText("<?php\n");
+    }
+
+    /**
+     * @return void
+     */
+    public function dump(): void
+    {
+        $header = $this->getHeader();
 
         if ($this->namespace != "") {
             $header->addText("namespace {$this->namespace};");
             $header->addNewLine();
+        }
 
-            if (count($this->uses) > 0) {
-                foreach ($this->uses as $use) {
-                    $header->addText("use {$use};");
-                }
-                $header->addNewLine();
+        if (count($this->uses) > 0) {
+            foreach ($this->uses as $use) {
+                $header->addText("use {$use};");
             }
         }
+
+        parent::dump();
     }
+
 }
