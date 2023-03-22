@@ -3,6 +3,7 @@
 namespace ItiCps\Code\Php;
 
 use ItiCps\Code\C\CFile;
+use ItiCps\Code\Facades\Buffer;
 
 class PhpFile extends CFile
 {
@@ -51,16 +52,14 @@ class PhpFile extends CFile
      */
     public function dump(): void
     {
-        $header = $this->getHeader();
-
         if ($this->namespace != "") {
-            $header->addText("namespace {$this->namespace};");
-            $header->addNewLine();
+            Buffer::put("namespace {$this->namespace};");
+            Buffer::emptyline();
         }
 
         if (count($this->uses) > 0) {
             foreach ($this->uses as $use) {
-                $header->addText("use {$use};");
+                Buffer::put("use {$use};");
             }
         }
 
