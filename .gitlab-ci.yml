@@ -1,0 +1,72 @@
+image: docker:23
+
+stages:
+  - build zip
+  - publish zip
+
+.expose-ssh-key: &expose-ssh-key
+  ##
+  ## Install ssh-agent if not already installed, it is required by Docker.
+  ## (change apt-get to yum if you use an RPM-based image)
+  ##
+  - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+
+  ##
+  ## Run ssh-agent (inside the build environment)
+  ##
+  - eval $(ssh-agent -s)
+
+  ##
+  ## Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
+  ## We're using tr to fix line endings which makes ed25519 keys work
+  ## without extra base64 encoding.
+  ## https://gitlab.com/gitlab-examples/ssh-private-key/issues/1#note_48526556
+  ##
+  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+
+  ##
+  ## Create the SSH directory and give it the right permissions
+  ##
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+
+  ##
+  ## Scan ssh keys and store them
+  ##
+  - ssh-keyscan gitlab.iti.upv.es > ~/.ssh/known_hosts
+  - chmod 644 ~/.ssh/known_hosts
+
+build module zip:
+  stage: build zip
+  image: javieraviles/zip
+  script:
+    - MODULE_NAME=$(basename `pwd` | sed 's/-//g')
+    - FILENAME=${MODULE_NAME}-dev-${CI_COMMIT_REF_NAME}.zip
+    - echo ${FILENAME}
+    - mkdir -p zips
+    - rm -vf zips/*.zip
+    - zip -r zips/${FILENAME} $(ls | grep -v vendor)
+  artifacts:
+    paths:
+    - zips/
+  only:
+    refs:
+      - master
+      - develop
+
+publish module zip:
+  stage: publish zip
+  before_script:
+    - *expose-ssh-key
+  script:
+    - pwd; ls -la zips/
+    - cd zips
+    - scp -p -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ./*.zip $COMPOSER_USER@$COMPOSER_IP:$COMPOSER_PATH/iticps
+    - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null $COMPOSER_USER@$COMPOSER_IP "iti-composer-tool scan"
+  artifacts:
+    paths:
+      - zips/
+  only:
+    refs:
+      - master
+      - develop
