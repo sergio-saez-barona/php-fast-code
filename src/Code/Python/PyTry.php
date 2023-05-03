@@ -26,7 +26,7 @@ class PyTry extends TextBlock
      * @param $catchCondition
      * @throws \Exception
      */
-    public function __construct($catchCondition)
+    public function __construct($catchCondition = "")
     {
         parent::__construct();
 
@@ -34,10 +34,15 @@ class PyTry extends TextBlock
         $catch = CodeFactory::createTextBlock();
 
         /** @var TextBlock $catchHeader */
-        $condition = Expression::string($catchCondition);
         $catchHeader = CodeFactory::createTextBlock();
         $catchHeader->addUntab();
-        $catchHeader->addString("except {$condition}:");
+        if ($catchCondition != "") {
+            $condition = Expression::string($catchCondition);
+            $catchHeader->addString("except {$condition}:");
+        }
+        else {
+            $catchHeader->addString("except:");
+        }
         $catchHeader->addTab();
 
         $catch->setHeader($catchHeader);
