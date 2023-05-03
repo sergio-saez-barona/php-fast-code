@@ -40,8 +40,8 @@ build module zip:
   stage: build zip
   image: javieraviles/zip
   script:
-    - MODULE_NAME=$(basename `pwd` | sed 's/-//g')
-    - FILENAME=${MODULE_NAME}-dev-${CI_COMMIT_REF_NAME}.zip
+    - MODULE_NAME=$(basename `pwd`)
+    - FILENAME=${MODULE_NAME}_dev-${CI_COMMIT_REF_NAME}.zip
     - echo ${FILENAME}
     - mkdir -p zips
     - rm -vf zips/*.zip
