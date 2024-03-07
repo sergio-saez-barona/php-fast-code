@@ -107,9 +107,12 @@ class PhpParameter extends Expression
         $str .= "\$" . $this->getName();
 
         if ($this->getValue() != "") {
-            $value = $this->getValue();
-            $str .= ($this->isString() || $this->getType() == "string")
-                ? " = '$value'" : " = $value";
+            if (($this->isString() || $this->getType() == "string")) {
+                $value = trim($this->getValue(), '"');
+                $str .= " = '$value'" ;
+            } else {
+                $str .= " = {$this->getValue()}";
+            }
         }
 
         return $str;
