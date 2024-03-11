@@ -49,8 +49,8 @@ trait CodeHeaderTrait
 
     abstract private function getBrief(): string;
 
-    abstract private function isAllowedDate(): bool;
+    private function isAllowedDate(): bool { return true;}
 
-    abstract private function isAllowedNote(): bool;
+    private function isAllowedNote(): bool { return true;}
 
 }
