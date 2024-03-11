@@ -11,50 +11,53 @@ use ItiCps\Code\Contracts\PlaceHolderInterface;
 use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Utilities\Str;
 
-abstract class Block extends Node implements PlaceHolderInterface
+class Block extends Node implements PlaceHolderInterface
 {
     private $contents = [];
     private $allowedClasses = [];
 
     // TRAITS
+
     use PlaceHolderTrait;
-
-    public function prepend(string $name, ...$arguments): Node
-    {
-        return $this->prependNode($name, $arguments);
-    }
-
-    protected function prependNode(string $name, $arguments): Node
-    {
-        $node = CodeFactory::create($name, ...$arguments);
-
-        return $this->prependContents($node);
-    }
 
     /**
      * @param Node $node
-     * @return Node
+     * @return bool
      */
-    public function prependContents(Node $node): Node
+    public function isAllowed(Node $node, array $allowedClasses): bool
     {
-        $this->checkContent($node);
-
-        array_unshift($this->contents, $node);
-        $node->setParent($this);
-
-        return $node;
-    }
-
-    private function checkContent(Node $node)
-    {
-        if (count($this->allowedClasses) > 0) {
-            $allowed = false;
-            foreach ($this->allowedClasses as $className) {
-                if (is_a($node, $className)) {
-                    $allowed = true;
-                    break;
+        $allowed = true;
+        if (count($allowedClasses) > 0) {
+            if (get_class($node) == Block::class) {
+                // Block is only a container,
+                //   so check if the contents are allowed
+                foreach ($node->getContents() as $child) {
+                    $allowed = $node->isAllowed($child, $allowedClasses);
+                    if (!$allowed) break;
+                }
+            } else {
+                // Check if this node is allowed
+                $allowed = false;
+                foreach ($allowedClasses as $className) {
+                    if (is_a($node, $className)) {
+                        $allowed = true;
+                        break;
+                    }
                 }
             }
+        }
+        return $allowed;
+    }
+
+    protected function allow(...$classes): void
+    {
+        $this->allowedClasses = $classes;
+    }
+
+    private function checkContent(Node $node): void
+    {
+        if (count($this->allowedClasses) > 0) {
+            $allowed = $this->isAllowed($node, $this->allowedClasses);
 
             if (!$allowed) {
                 $current = $node->getNodeClassName();
@@ -98,6 +101,32 @@ abstract class Block extends Node implements PlaceHolderInterface
         $this->checkContent($node);
 
         array_push($this->contents, $node);
+        $node->setParent($this);
+
+        return $node;
+    }
+
+    public function prepend(string $name, ...$arguments): Node
+    {
+        return $this->prependNode($name, $arguments);
+    }
+
+    protected function prependNode(string $name, $arguments): Node
+    {
+        $node = CodeFactory::create($name, ...$arguments);
+
+        return $this->prependContents($node);
+    }
+
+    /**
+     * @param Node $node
+     * @return Node
+     */
+    public function prependContents(Node $node): Node
+    {
+        $this->checkContent($node);
+
+        array_unshift($this->contents, $node);
         $node->setParent($this);
 
         return $node;
@@ -199,11 +228,6 @@ abstract class Block extends Node implements PlaceHolderInterface
             default:
                 parent::__call($methodName, $arguments);
         }
-    }
-
-    protected function allow(...$classes)
-    {
-        $this->allowedClasses = $classes;
     }
 
 }
