@@ -14,6 +14,7 @@ use ItiCps\Support\Facades\Facade;
  * @method static addConstruct(string $name, string $className)
  * @method static getConstructs(): array
  * @method static create(string $nodeName, ...$arguments): Node;
+ * @method static createBlock(): Block
  * @method static createTextBlock(): TextBlock
  */
 class CodeFactory extends Facade
