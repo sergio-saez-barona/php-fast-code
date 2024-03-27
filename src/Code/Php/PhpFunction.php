@@ -87,6 +87,8 @@ class PhpFunction extends TextBlock
         // Return name, if any
         if ($this->return != "") {
             Buffer::put(": {$this->return}", false);
+        } else {
+            Buffer::put(": void", false);
         }
 
         if ($this->hasBody) {
