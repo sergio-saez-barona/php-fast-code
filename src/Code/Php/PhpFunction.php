@@ -87,7 +87,8 @@ class PhpFunction extends TextBlock
         // Return name, if any
         if ($this->return != "") {
             Buffer::put(": {$this->return}", false);
-        } else {
+        } else if ($this->name != "__construct") {
+            // Constructors does not return void
             Buffer::put(": void", false);
         }
 
