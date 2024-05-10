@@ -6,6 +6,7 @@ namespace ItiCps\Code\C;
 
 use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\Facades\Buffer;
+use ItiCps\Utilities\Str;
 
 class CFileBody extends CFile
 {
@@ -30,7 +31,7 @@ class CFileBody extends CFile
 
         $header = $this->getHeader();
 
-        $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
+        $str = strtoupper(str_replace(["-", ".", " "], "_", Str::separateCapsCase($this->getFilename())));
         $header->addText("#define {$str}");
         $header->addEmptyLine();
     }
