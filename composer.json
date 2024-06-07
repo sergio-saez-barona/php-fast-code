@@ -1,22 +1,22 @@
 {
-    "name": "iticps/phpfastcode",
-    "require": {
-        "iticps/appsupport": "dev-develop"
-    },
-    "repositories": [
-        {
-            "type": "git",
-            "url":  "git@gitlab.iti.upv.es:cps/repositories/app-support.git"
-        }
-    ],
-    "autoload": {
-        "psr-4": {
-            "ItiCps\\Code\\": "src/Code",
-            "ItiCps\\Code\\C\\": "src/Code/C",
-            "ItiCps\\Test\\Code\\": "test/Code"
-        }
-    },
-    "version": "0.0.3",
-    "minimum-stability": "dev",
-    "prefer-stable": true
+  "name": "iticps/phpfastcode",
+  "require": {
+    "iticps/appsupport": "dev-master"
+  },
+  "repositories": [
+    {
+      "type": "git",
+      "url": "git@gitlab.iti.upv.es:art2kitekt/a2k-mvp/DDF/SRC.LIBS/app-support.git"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "ItiCps\\Code\\": "src/Code",
+      "ItiCps\\Code\\C\\": "src/Code/C",
+      "ItiCps\\Test\\Code\\": "test/Code"
+    }
+  },
+  "version": "0.0.3",
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }
