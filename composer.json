@@ -7,7 +7,7 @@
     "repositories": [
         {
             "type": "git",
-            "url":  "git@gitlab.iti.upv.es:cps/repositories/app-support.git"
+            "url": "git@gitlab.iti.upv.es:art2kitekt/a2k-mvp/DDF/SRC.LIBS/app-support.git"
         }
     ],
     "autoload": {
