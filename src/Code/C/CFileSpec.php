@@ -3,6 +3,7 @@
 namespace ItiCps\Code\C;
 
 use ItiCps\Code\Facades\Buffer;
+use ItiCps\Utilities\Str;
 
 class CFileSpec extends CFile
 {
@@ -29,7 +30,7 @@ class CFileSpec extends CFile
 
         $header = $this->getHeader();
 
-        $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
+        $str = strtoupper(str_replace(["-", ".", " "], "_", Str::separateCapsCase($this->getFilename())));
         $header->addText("#ifndef {$str}");
         $header->addText("#define {$str}");
         $header->addEmptyLine();
@@ -42,7 +43,7 @@ class CFileSpec extends CFile
         $footer = $this->getFooter();
 
         // Added in reverse order. It will be clear to create a TextBlock and prepend it
-        $str = strtoupper(str_replace(["-", "."], "_", $this->getFilename()));
+        $str = strtoupper(str_replace(["-", ".", " "], "_", Str::separateCapsCase($this->getFilename())));
         $footer->prependText("#endif /* {$str} */");
         $footer->prependEmptyLine();
     }

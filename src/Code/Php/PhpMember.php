@@ -20,7 +20,7 @@ class PhpMember extends CVarDecl
         parent::__construct('$' . $name, $visibility, $value);
     }
 
-    public function getName()
+    public function getName(): string
     {
         return parent::getVarname();
     }

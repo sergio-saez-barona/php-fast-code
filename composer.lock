@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cbfe868e8abc1153dacfe15798fd6955",
+    "content-hash": "e9012fdc4cf58cb87188cabae7e26fc6",
     "packages": [
         {
             "name": "graham-campbell/result-type",
@@ -557,11 +557,11 @@
     ],
     "packages-dev": [],
     "aliases": [],
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "stability-flags": {
         "iticps/appsupport": 20
     },
-    "prefer-stable": false,
+    "prefer-stable": true,
     "prefer-lowest": false,
     "platform": [],
     "platform-dev": [],

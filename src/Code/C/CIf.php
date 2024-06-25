@@ -32,15 +32,17 @@ class CIf extends TextBlock
 
         $this->condition = $condition;
 
+        $this->setPlace($this, "then");
+
+        /** @var TextBlock $elseIf */
+        $elseIf = CodeFactory::createTextBlock();
+        $this->setPlace($elseIf, "else-if");
+
         /** @var TextBlock $elseHeader */
         $elseHeader = CodeFactory::createTextBlock();
         $elseHeader->addUntab();
         $elseHeader->addString("} else {");
         $elseHeader->addTab();
-
-        /** @var TextBlock $else */
-        $elseIf = CodeFactory::createTextBlock();
-        $this->setPlace($elseIf, "else-if");
 
         /** @var TextBlock $else */
         $else = CodeFactory::createTextBlock();

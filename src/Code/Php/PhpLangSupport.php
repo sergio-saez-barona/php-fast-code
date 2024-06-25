@@ -12,7 +12,7 @@ use ItiCps\Code\Facades\Code;
 
 class PhpLangSupport
 {
-    private $constructs = [
+    private array $constructs = [
         "file" => \ItiCps\Code\Php\PhpFile::class,
 
         "function" => \ItiCps\Code\Php\PhpFunction::class,

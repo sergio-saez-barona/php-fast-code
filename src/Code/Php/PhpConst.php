@@ -21,7 +21,7 @@ class PhpConst extends CVarDecl
         parent::__construct(Str::upper($name), trim($visibility. " const"), $value);
     }
 
-    public function getName()
+    public function getName(): string
     {
         return parent::getVarname();
     }

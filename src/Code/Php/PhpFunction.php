@@ -14,16 +14,17 @@ use ItiCps\Code\Facades\CodeFactory;
 
 class PhpFunction extends TextBlock
 {
-    private $name;
-    protected $hasBody = false;
-    private $parameters = [];
-    private $return = "";
+    private string $name;
+    protected bool $hasBody = false;
+    private array $parameters = [];
+    private string $return = "";
 
     /**
      * PhpFunction constructor.
-     * @param $name
+     * @param string $name
+     * @param bool $functionDefinition
      */
-    public function __construct($name, $functionDefinition = true)
+    public function __construct(string $name, bool $functionDefinition = true)
     {
         parent::__construct();
 
@@ -32,28 +33,35 @@ class PhpFunction extends TextBlock
     }
 
     /**
-     * @return mixed
+     * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
     /**
      * @param string $return
-     * @return PhpFunction
+     * @return static
      */
-    public function setReturn($return) : PhpFunction
+    public function setReturn(string $return): static
     {
         $this->return = $return;
         return $this;
     }
 
-    public function addParameter($name, $type = "", $value = "", $isString = false)
+    /**
+     * @param string $name
+     * @param string $type
+     * @param string $value
+     * @param bool $isString
+     * @return PhpParameter
+     */
+    public function addParameter(string $name, string $type = "", string $value = "", bool $isString = false): PhpParameter
     {
         $parameter = new PhpParameter($name, $type, $value, $isString);
         $this->parameters[] = $parameter;
-        
+
         return $parameter;
     }
 
@@ -79,15 +87,18 @@ class PhpFunction extends TextBlock
         // Return name, if any
         if ($this->return != "") {
             Buffer::put(": {$this->return}", false);
+        } else if ($this->name != "__construct") {
+            // Constructors does not return void
+            Buffer::put(": void", false);
         }
 
         if ($this->hasBody) {
             Buffer::emptyline();
             Buffer::put("{");
             Buffer::tab();
-    
+
             parent::dump();
-    
+
             Buffer::untab();
             Buffer::put("}");
             Buffer::emptyline();

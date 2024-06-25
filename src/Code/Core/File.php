@@ -35,29 +35,23 @@ class File extends Block
         return $this->filename;
     }
 
-    public function dump()
-    {
-        $this->dumpNode($this->header);
-
-        parent::dump();
-
-        $this->dumpNode($this->footer);
-    }
-
     protected function preDump()
     {
-        Log::info("Opening file: '{$this->filename}'");
+        Log::info("Creating file: '{$this->filename}'");
         Log::incTab();
 
         ob_start();
+
+        $this->dumpNode($this->header);
     }
 
     protected function postDump()
     {
+        $this->dumpNode($this->footer);
+
         file_put_contents($this->filename, ob_get_clean());
 
         Log::decTab();
-        Log::info("Closing file: '{$this->filename}'");
     }
 
 }

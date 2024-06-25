@@ -4,10 +4,9 @@
 namespace ItiCps\Code\C;
 
 
+use ItiCps\Code\Core\CodeHeaderTrait;
 use ItiCps\Code\Core\File;
 use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Support\Facades\Config;
 
 
 abstract class CFile extends File
@@ -17,11 +16,15 @@ abstract class CFile extends File
     private $allowDate;
     private $allowNote;
 
+    use CodeHeaderTrait;
+
     /**
      * CFile constructor.
      * @param string $name
      * @param string $extension
-     * * @param string $brief
+     * @param string $brief
+     * @param bool $allowDate
+     * @param bool $allowNote
      */
     public function __construct(string $name, string $extension, string $brief = "", bool $allowDate = true, bool $allowNote = true)
     {
@@ -35,48 +38,32 @@ abstract class CFile extends File
         $this->addFooter();
     }
 
-    protected function addHeader()
+    /**
+     * @return string
+     */
+    private function getBrief(): string
     {
-        $header = $this->getHeader();
-
-        /** @var CCommentBlock $comment */
-        $comment = $header->addCommentBlock("", true);
-
-        $comment->addLine("@file {$this->getFilename()}");
-        $comment->addLine("");
-        foreach (Config::get("code.authors", []) as $author) {
-            $comment->addLine("@author {$author}");
-        }
-
-        $license = Config::get("code.license", "");
-        if ($license) {
-            $comment->addLine("@license {$license}");
-        }
-
-        $timeZone = Config::get("code.time_zone", "");
-        if ($this->allowDate && $timeZone) {
-            $comment->addLine("");
-            $dateTime = new \DateTime("now", new \DateTimeZone($timeZone));
-            $date = $dateTime->format("Y-m-d H:i");
-            $comment->addLine("@date {$date}");
-        }
-
-        $note = Config::get("code.note", "");
-        if ($this->allowNote && $note) {
-            $comment->addLine("");
-            $comment->addLine("@note {$note}");
-        }
-
-        if ($this->brief) {
-            $comment->addLine("");
-            $comment->addLine("@brief");
-            $comment->addLine(Buffer::getTab() . $this->brief);
-        }
-
-        $header->addNewLine();
+        return $this->brief;
     }
 
-    protected function addSections()
+    /**
+     * @return bool
+     */
+    private function isAllowedDate(): bool
+    {
+        return $this->allowDate;
+    }
+
+    /**
+     * @return bool
+     */
+    private function isAllowedNote(): bool
+    {
+        return $this->allowNote;
+    }
+
+
+    protected function addSections(): void
     {
         foreach (static::$sections as $id => $label) {
             /** @var TextBlock $section */

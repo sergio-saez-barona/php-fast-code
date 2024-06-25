@@ -12,19 +12,19 @@ use ItiCps\Code\Core\Expression;
 
 class PhpParameter extends Expression
 {
-    private $name;
-    private $type = null;
-    private $value = null;
-    private $isString = false;
+    private string $name;
+    private string $type = "";
+    private string $value = "";
+    private bool $isString = false;
 
     /**
      * PhpParameter constructor.
-     * @param $name
-     * @param $type
-     * @param $value
+     * @param string $name
+     * @param string $type
+     * @param string $value
      * @param bool $isString
      */
-    public function __construct($name, $type = "", $value = "", $isString = false)
+    public function __construct(string $name, string $type = "", string $value = "", bool $isString = false)
     {
         $this->name = $name;
         $this->type = $type;
@@ -35,15 +35,16 @@ class PhpParameter extends Expression
     /**
      * @return string
      */
-    public function getType()
+    public function getType(): string
     {
         return $this->type;
     }
 
     /**
      * @param string $type
+     * @return static
      */
-    public function setType($type)
+    public function setType(string $type): static
     {
         $this->type = $type;
         return $this;
@@ -52,24 +53,25 @@ class PhpParameter extends Expression
     /**
      * @return string
      */
-    public function getValue()
+    public function getValue(): string
     {
         return $this->value;
     }
 
     /**
      * @param string $value
+     * @return PhpParameter
      */
-    public function setValue($value)
+    public function setValue(string $value): static
     {
         $this->value = $value;
         return $this;
     }
 
     /**
-     * @return mixed
+     * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
@@ -77,32 +79,40 @@ class PhpParameter extends Expression
     /**
      * @return bool
      */
-    public function isString()
+    public function isString(): bool
     {
         return $this->isString;
     }
 
     /**
      * @param bool $isString
+     * @return PhpParameter
      */
-    public function setIsString($isString)
+    public function setIsString(bool $isString): static
     {
         $this->isString = $isString;
+        return $this;
     }
 
-    public function toString()
+    /**
+     * @return string
+     */
+    public function toString(): string
     {
         $str = "";
         if ($this->getType() != "") {
             $str .= "{$this->getType()} ";
         }
 
-        $str .= "\$".$this->getName();
+        $str .= "\$" . $this->getName();
 
         if ($this->getValue() != "") {
-            $value = $this->getValue();
-            $str .= ($this->isString() || $this->getType() == "string")
-                ? " = '$value'" : " = $value";
+            if (($this->isString() || $this->getType() == "string")) {
+                $value = trim($this->getValue(), '"');
+                $str .= " = '$value'" ;
+            } else {
+                $str .= " = {$this->getValue()}";
+            }
         }
 
         return $str;

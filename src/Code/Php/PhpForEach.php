@@ -12,19 +12,19 @@ use ItiCps\Code\Facades\Buffer;
  */
 class PhpForEach extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the loop body"
     ];
 
-    private $arrayName;
-    private $elementName;
+    private Expression|string $arrayName;
+    private Expression|string $elementName;
 
     /**
      * PhpForEach constructor.
-     * @param $arrayName
-     * @param $elementName
+     * @param string|Expression $arrayName
+     * @param string|Expression $elementName
      */
-    public function __construct($arrayName, $elementName)
+    public function __construct(string|Expression $arrayName, string|Expression $elementName)
     {
         parent::__construct();
 

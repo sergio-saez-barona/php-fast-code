@@ -14,13 +14,13 @@ class PhpMethod extends PhpFunction
 {
     use VisibilityTrait;
     
-    private $prefix = "";
+    private string $prefix = "";
 
     /**
      * @param string $prefix
-     * @return PhpMethod
+     * @return static
      */
-    public function setPrefix($prefix): PhpMethod
+    public function setPrefix(string $prefix): static
     {
         $this->prefix = $prefix;
 
