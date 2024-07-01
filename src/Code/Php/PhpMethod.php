@@ -27,9 +27,13 @@ class PhpMethod extends PhpFunction
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        if ($this->prefix != "") {
+        if (!empty($this->getVisibility())) {
+            Buffer::put("{$this->getVisibility()} ", false);
+        }
+
+        if (!empty($this->prefix)) {
             Buffer::put("{$this->prefix} ", false);
         }
 
