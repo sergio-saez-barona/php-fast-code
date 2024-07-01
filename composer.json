@@ -2,7 +2,7 @@
   "name": "iticps/phpfastcode",
   "require": {
       "iticps/appsupport": "dev-master",
-      "php": ">=8.0"
+      "php": ">=8.1"
   },
   "repositories": [
     {
