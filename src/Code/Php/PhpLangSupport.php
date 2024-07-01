@@ -24,6 +24,8 @@ class PhpLangSupport
 
         "class" => \ItiCps\Code\Php\PhpClass::class,
         "trait" => \ItiCps\Code\Php\PhpTrait::class,
+        "enum" => \ItiCps\Code\Php\PhpEnum::class,
+
         "const" => \ItiCps\Code\Php\PhpConst::class,
         "member" => \ItiCps\Code\Php\PhpMember::class,
         "method" => \ItiCps\Code\Php\PhpMethod::class,

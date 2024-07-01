@@ -9,9 +9,8 @@
 namespace ItiCps\Code\Php;
 
 
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Core\NewLine;
 use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
 
 class PhpClass extends TextBlock
 {
