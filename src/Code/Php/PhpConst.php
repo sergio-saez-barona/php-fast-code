@@ -8,32 +8,35 @@
 
 namespace ItiCps\Code\Php;
 
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
 
-use ItiCps\Code\C\CVarDecl;
-use ItiCps\Utilities\Str;
-
-class PhpConst extends CVarDecl
+class PhpConst extends Text
 {
     use VisibilityTrait;
 
-    public function __construct($name, $visibility = "", $value = null)
+    private string $name = "";
+    private string $value = "";
+
+    public function __construct(string $name, string $value, bool $uppercase = false, bool $string = false)
     {
-        parent::__construct(Str::upper($name), trim($visibility. " const"), $value);
+        parent::__construct();
+
+        $this->name = ($uppercase) ? strtoupper($name) : $name;
+        $this->value = ($string) ? "'{$value}'" : $value;
     }
 
     public function getName(): string
     {
-        return parent::getVarname();
+        return $this->name;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        $this->guessVisibility(); // Guess visibility if not set
+        $prefix = (!empty($this->getVisibility())) ?  "{$this->getVisibility()} " : "";
 
-        if ($this->getType() == "") {
-            $this->setType($this->getVisibility());
-        }
-        parent::dump();
+        Buffer::put("{$prefix}const {$this->getName()} = {$this->value};");
     }
+
 
 }

@@ -13,10 +13,8 @@ use ItiCps\Code\Facades\Buffer;
 
 class CSentence extends Text
 {
-    /** @var string $sentence */
-    private $sentence;
-    /** @var string $comment */
-    private $comment = "";
+    private string $sentence;
+    private string $comment = "";
 
     /**
      * CSentence constructor.
@@ -35,7 +33,7 @@ class CSentence extends Text
      * @param string $sentence
      * @return CSentence
      */
-    public function setSentence(string $sentence)
+    public function setSentence(string $sentence): static
     {
         $this->sentence = $sentence;
 
@@ -48,16 +46,16 @@ class CSentence extends Text
      * @param string $comment
      * @return CSentence
      */
-    public function setComment(string $comment)
+    public function setComment(string $comment): static
     {
         $this->comment = $comment;
 
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        $commentStr = ($this->comment != "") ? " // {$this->comment}" : "";
+        $commentStr = (!empty($this->comment)) ? " // {$this->comment}" : "";
         Buffer::put("{$this->sentence};{$commentStr}");
     }
 

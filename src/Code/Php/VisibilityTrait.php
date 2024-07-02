@@ -15,7 +15,7 @@ trait VisibilityTrait
 
     private function checkVisibility(string $visibility): bool
     {
-        return in_array($visibility, ["public", "protected", "private", "const"]);
+        return in_array($visibility, ["public", "protected", "private"]);
     }
 
     /**

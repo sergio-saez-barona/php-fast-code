@@ -20,9 +20,9 @@ class CVarDecl extends CSentence
      * CVarDecl constructor.
      * @param string $varname
      * @param string $type
-     * @param string $value
+     * @param string|null $value
      */
-    public function __construct($varname, $type = "", $value = null)
+    public function __construct(string $varname, string $type = "", string $value = null)
     {
         parent::__construct("");
 
@@ -51,7 +51,7 @@ class CVarDecl extends CSentence
      * @param string $type
      * @return CVarDecl
      */
-    public function setType(string $type)
+    public function setType(string $type): static
     {
         $this->type = $type;
 
@@ -62,14 +62,14 @@ class CVarDecl extends CSentence
      * @param string $value
      * @return CVarDecl
      */
-    public function setValue(string $value)
+    public function setValue(string $value): static
     {
         $this->value = $value;
 
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if ($this->type == "") {
             throw new \Exception("Variable '{$this->varname}' declaration has no type");
