@@ -12,8 +12,8 @@ use ItiCps\Code\Contracts\PlaceHolderInterface;
 
 trait PlaceHolderTrait
 {
-    private $places = [];
-    private $placesDoc = [];
+    private array $places = [];
+    private array $placesDoc = [];
 
     /**
      * @param string $name

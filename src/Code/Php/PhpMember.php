@@ -25,7 +25,7 @@ class PhpMember extends CVarDecl
         return parent::getVarname();
     }
 
-    public function dump()
+    public function dump(): void
     {
         $this->guessVisibility(); // Guess visibility if not set
 

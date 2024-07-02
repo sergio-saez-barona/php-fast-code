@@ -6,18 +6,10 @@ use ItiCps\Utilities\Str;
 
 abstract class Node
 {
-    protected $nodeName = "";
-    protected $placeName = "";
+    protected string $nodeName = "";
+    protected string $placeName = "";
 
-    /** @var Block $parent */
-    protected $parent = null;
-
-    /**
-     * Node constructor.
-     */
-    public function __construct()
-    {
-    }
+    protected ?Block $parent = null;
 
     /**
      * @return string
@@ -30,7 +22,7 @@ abstract class Node
     /**
      * @param string $nodeName
      */
-    public function setNodeName(string $nodeName)
+    public function setNodeName(string $nodeName): void
     {
         $this->nodeName = $nodeName;
     }
@@ -38,9 +30,11 @@ abstract class Node
     /**
      * Returns the name of the node class.
      *
+     * @param string $className
      * @return string
      */
-    public function getNodeClassName(string $className = "") {
+    public function getNodeClassName(string $className = ""): string
+    {
         if (!$className) {
             $className = get_class($this);
         }
@@ -50,7 +44,7 @@ abstract class Node
     /**
      * @return string
      */
-    public function getPlaceName()
+    public function getPlaceName(): string
     {
         return $this->placeName;
     }
@@ -58,49 +52,27 @@ abstract class Node
     /**
      * @param string $placeName
      */
-    public function setPlaceName($placeName)
+    public function setPlaceName(string $placeName): void
     {
         $this->placeName = $placeName;
     }
 
-    abstract public function dump();
-
     /**
-     * @param $methodName
-     * @param $arguments
-     * @return Node|mixed|null
-     *
-     * @throws \Exception
+     * @return Block|null
      */
-    public function __call($methodName, $arguments)
-    {
-        preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $methodName, $match);
-
-        @list(, $method, $first) = $match;
-        $name = Str::capsCase2Slug($first);
-        switch ($method) {
-            case "at":
-                return $this->at($name);
-                break;
-            default:
-                throw new \LogicException("Unexpected method '$name' on '" . __CLASS__ . "'");
-        }
-    }
-
-    /**
-     * @return Node
-     */
-    public function getParent()
+    public function getParent(): ?Block
     {
         return $this->parent;
     }
 
     /**
-     * @param Node $parent
+     * @param Block $parent
      */
-    public function setParent(Node $parent)
+    public function setParent(Block $parent): void
     {
         $this->parent = $parent;
     }
+
+    abstract public function dump(): void;
 
 }

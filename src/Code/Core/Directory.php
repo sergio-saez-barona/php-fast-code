@@ -6,7 +6,6 @@ use ItiCps\Support\Facades\Log;
 
 class Directory extends Block
 {
-    private $cwd;
     private $name;
 
     /**
@@ -31,14 +30,14 @@ class Directory extends Block
     /**
      * @throws \Exception
      */
-    public function dump()
+    public function dump(): void
     {
-        $this->cwd = getcwd();
+        $cwd = getcwd();
 
         if (!is_dir($this->name)) {
             $rc = mkdir($this->name, 0777, true);
             if (!$rc && !is_dir($this->name)) {
-                throw new \Exception("Directory '{$this->name}' cannot be created in '{$this->cwd}'");
+                throw new \Exception("Directory '{$this->name}' cannot be created in '{$cwd}'");
             }
             Log::info("New directory '{$this->name}'");
         } else {
@@ -53,7 +52,7 @@ class Directory extends Block
 
         Log::decTab();
 
-        chdir($this->cwd);
+        chdir($cwd);
     }
 
     public function setParent(Node $parent)

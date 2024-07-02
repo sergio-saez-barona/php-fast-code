@@ -13,8 +13,8 @@ use ItiCps\Utilities\Str;
 
 class Block extends Node implements PlaceHolderInterface
 {
-    private $contents = [];
-    private $allowedClasses = [];
+    private array $contents = [];
+    private array $allowedClasses = [];
 
     // TRAITS
 
@@ -22,6 +22,7 @@ class Block extends Node implements PlaceHolderInterface
 
     /**
      * @param Node $node
+     * @param array $allowedClasses
      * @return bool
      */
     public function isAllowed(Node $node, array $allowedClasses): bool
@@ -71,7 +72,7 @@ class Block extends Node implements PlaceHolderInterface
      * Returns the names of the node classes that are allowed.
      * An empty array means any node is allowed.
      */
-    public function getAllowInfo()
+    public function getAllowInfo(): array
     {
         $info = [];
         foreach ($this->allowedClasses as $className) {
@@ -100,7 +101,7 @@ class Block extends Node implements PlaceHolderInterface
     {
         $this->checkContent($node);
 
-        array_push($this->contents, $node);
+        $this->contents[] = $node;
         $node->setParent($this);
 
         return $node;
@@ -138,7 +139,7 @@ class Block extends Node implements PlaceHolderInterface
      * @return $this
      * @throws \Exception
      */
-    public function as(string $name, string $doc = "")
+    public function as(string $name, string $doc = ""): static
     {
         if (!is_null($this->parent)) {
             $this->parent->setPlace($this, $name);
@@ -152,7 +153,7 @@ class Block extends Node implements PlaceHolderInterface
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         foreach ($this->contents as $item) {
             $this->dumpNode($item);
@@ -166,7 +167,7 @@ class Block extends Node implements PlaceHolderInterface
         return ob_get_clean();
     }
 
-    protected function dumpNode($node)
+    protected function dumpNode($node): void
     {
         if (is_null($node))
             return;
@@ -191,11 +192,11 @@ class Block extends Node implements PlaceHolderInterface
         return $this->contents;
     }
 
-    protected function preDump()
+    protected function preDump() : void
     {
     }
 
-    protected function postDump()
+    protected function postDump() : void
     {
     }
 
@@ -221,13 +222,10 @@ class Block extends Node implements PlaceHolderInterface
             case "add":
             case "append":
                 return $this->appendNode($name, $arguments);
-                break;
             case "prepend":
                 return $this->prependNode($name, $arguments);
-                break;
-            default:
-                parent::__call($methodName, $arguments);
         }
     }
+
 
 }
