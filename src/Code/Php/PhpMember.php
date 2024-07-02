@@ -52,19 +52,19 @@ class PhpMember extends Text
         }
 
         // Member name
-        Buffer::put("\${$this->name}");
+        Buffer::put("\${$this->name}", false);
 
         // Default value, if any
         if (!empty($this->value)) {
             $value = Expression::string($this->value);
             if ($this->type == "string") {
-                Buffer::put(" = '{$value}'");
+                Buffer::put(" = '{$value}'", false);
             } else {
-                Buffer::put(" = {$value}");
+                Buffer::put(" = {$value}", false);
             }
         }
 
-        Buffer::emptyline();
+        Buffer::put(";");
     }
 
 }
