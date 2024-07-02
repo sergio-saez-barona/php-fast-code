@@ -14,19 +14,18 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CppTry extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the try body",
         "catch" => "Adds stuff to the catch body",
     ];
 
-    private $catchCondition;
+    private Expression|string $catchCondition;
 
     /**
      * CppTry constructor.
-     * @param $catchCondition
-     * @throws \Exception
+     * @param Expression|string $catchCondition
      */
-    public function __construct($catchCondition)
+    public function __construct(Expression|string $catchCondition)
     {
         parent::__construct();
 
@@ -45,10 +44,7 @@ class CppTry extends TextBlock
         $this->setPlace($catch, "catch");
     }
 
-    /**
-     * @throws \Exception
-     */
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("try {");
         Buffer::tab();

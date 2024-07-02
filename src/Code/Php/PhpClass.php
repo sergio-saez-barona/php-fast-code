@@ -14,8 +14,8 @@ use ItiCps\Code\Facades\Buffer;
 
 class PhpClass extends TextBlock
 {
-    private string $name = "";
-    private string $superclass = "";
+    private string $name;
+    private string $superclass;
     private bool $abstract = false;
     /**
      * For Traits

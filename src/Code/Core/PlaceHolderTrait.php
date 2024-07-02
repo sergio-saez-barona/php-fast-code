@@ -9,6 +9,7 @@
 namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Contracts\PlaceHolderInterface;
+use ItiCps\Support\Facades\Log;
 
 trait PlaceHolderTrait
 {
@@ -18,29 +19,28 @@ trait PlaceHolderTrait
     /**
      * @param string $name
      * @return mixed
-     * @throws \Exception
      */
-    public function at(string $name): Node
+    public function at(string $name): Block
     {
         return $this->getPlace($name);
     }
 
     /**
      * @param string $name
-     * @return mixed
-     * @throws \Exception
+     * @return Block
      */
-    public function getPlace(string $name)
+    public function getPlace(string $name): Block
     {
         if (isset($this->places[$name])) {
             return $this->places[$name];
-        } elseif (strpos($name, ".") !== false) {
+        } elseif (str_contains($name, ".")) {
             $path = explode(".", $name, 2);
 
             // Hierarchical place name
             return $this->getPlace($path[0])->getPlace($path[1]);
         } else {
-            throw new \Exception("Invalid node with name '$name'");
+            Log::critical("Invalid node with name '$name'");
+            exit();
         }
     }
 
@@ -48,21 +48,16 @@ trait PlaceHolderTrait
      * @param Node $node
      * @param string $name
      * @param bool $modifyPlaceName
-     * @throws \Exception
      */
-    public function setPlace(Node $node, string $name, bool $modifyPlaceName = true)
+    public function setPlace(Node $node, string $name, bool $modifyPlaceName = true): void
     {
-        if ($node instanceof Node) {
-            if (!is_null($name) && !isset($this->places[$name])) {
-                $this->places[$name] = $node;
-                if ($modifyPlaceName) {
-                    $node->setPlaceName($name);
-                }
-            } else {
-                throw new \Exception("Trying to use an invalid name or the name '$name' is already in use");
+        if (!isset($this->places[$name])) {
+            $this->places[$name] = $node;
+            if ($modifyPlaceName) {
+                $node->setPlaceName($name);
             }
         } else {
-            throw new \Exception("Invalid node with name '$name'");
+            Log::critical("Trying to use an invalid name or the name '$name' is already in use");
         }
     }
 
@@ -70,7 +65,7 @@ trait PlaceHolderTrait
      * @param string $name
      * @return string
      */
-    public function getPlaceDoc(string $name) : string
+    public function getPlaceDoc(string $name): string
     {
         if (isset($this->placesDoc[$name])) {
             return $this->placesDoc[$name];
@@ -81,8 +76,9 @@ trait PlaceHolderTrait
 
     /**
      * @param string $name
+     * @param string $text
      */
-    public function setPlaceDoc(string $name, string $text)
+    public function setPlaceDoc(string $name, string $text): void
     {
         $this->placesDoc[$name] = $text;
     }

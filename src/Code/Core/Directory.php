@@ -6,30 +6,24 @@ use ItiCps\Support\Facades\Log;
 
 class Directory extends Block
 {
-    private $name;
+    private string $name;
 
     /**
      * Directory constructor.
-     * @param $name
+     * @param string $name
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         $this->allow(File::class, Directory::class);
 
         $this->name = $name;
     }
 
-    /**
-     * @return null
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @throws \Exception
-     */
     public function dump(): void
     {
         $cwd = getcwd();
@@ -37,7 +31,7 @@ class Directory extends Block
         if (!is_dir($this->name)) {
             $rc = mkdir($this->name, 0777, true);
             if (!$rc && !is_dir($this->name)) {
-                throw new \Exception("Directory '{$this->name}' cannot be created in '{$cwd}'");
+                Log::critical("Directory '{$this->name}' cannot be created in '{$cwd}'");
             }
             Log::info("New directory '{$this->name}'");
         } else {
@@ -55,7 +49,7 @@ class Directory extends Block
         chdir($cwd);
     }
 
-    public function setParent(Node $parent)
+    public function setParent(Node $parent): void
     {
         parent::setParent($parent);
 

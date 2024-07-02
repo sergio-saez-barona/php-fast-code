@@ -11,7 +11,7 @@ use ItiCps\Code\Facades\Code;
 
 class PyLangSupport
 {
-    private $constructs = [
+    private array $constructs = [
         "comment-line" => \ItiCps\Code\Python\PyCommentLine::class,
         "comment-line-sep" => \ItiCps\Code\Python\PyCommentLineSeparator::class,
         "comment-block" => \ItiCps\Code\Python\PyCommentBlock::class,

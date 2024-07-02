@@ -13,38 +13,37 @@ use ItiCps\Code\Core\Node;
 
 class CLValue extends CSentence
 {
-    private $varname = "";
-    private $expression = "";
+    private $name;
+    private Expression|string $expression;
 
     /**
      * CLValue constructor.
      * @param string $name
-     * @param mixed $expression
+     * @param Expression|string $expression
      */
-    public function __construct($name, $expression = "")
+    public function __construct(string $name, Expression|string $expression = "")
     {
         parent::__construct("");
 
-        $this->varname = $name;
+        $this->name = $name;
         $this->expression = $expression;
     }
 
     /**
-     * @param mixed $expression
-     *
-     * @return $this
+     * @param Expression|string $expression
+     * @return CLValue
      */
-    public function setExpression($expression)
+    public function setExpression(Expression|string $expression): static
     {
         $this->expression = $expression;
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+        $expression = Expression::string($this->expression);
         
-        $this->setSentence("{$this->varname} = {$expression}");
+        $this->setSentence("{$this->name} = {$expression}");
 
         parent::dump();
     }

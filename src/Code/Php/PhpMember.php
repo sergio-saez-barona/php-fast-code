@@ -9,30 +9,56 @@
 namespace ItiCps\Code\Php;
 
 
-use ItiCps\Code\C\CVarDecl;
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Core\Text;
 
-class PhpMember extends CVarDecl
+class PhpMember extends Text
 {
     use VisibilityTrait;
 
-    public function __construct($name, $visibility = "", $value = null)
+    private string $name;
+    private string $type;
+    private string|Expression $value;
+
+    public function __construct(string $name, string $type = "", string|Expression $value = "")
     {
-        parent::__construct('$' . $name, $visibility, $value);
+        $this->name = $name;
+        $this->type = $type;
+        $this->value = $value;
     }
 
     public function getName(): string
     {
-        return parent::getVarname();
+        return $this->name;
     }
 
     public function dump(): void
     {
-        $this->guessVisibility(); // Guess visibility if not set
-
-        if ($this->getType() == "") {
-            $this->setType($this->getVisibility());
+        // Visibility, if any
+        if (!empty($this->getVisibility())) {
+            Buffer::put("{$this->getVisibility()} ", false);
         }
-        parent::dump();
+
+        // Type, if any
+        if (!empty($this->type)) {
+            Buffer::put("{$this->type} ", false);
+        }
+
+        // Member name
+        Buffer::put("\${$this->name}");
+
+        // Default value, if any
+        if (!empty($this->value)) {
+            $value = Expression::string($this->value);
+            if ($this->type == "string") {
+                Buffer::put(" = '{$value}'");
+            } else {
+                Buffer::put(" = {$value}");
+            }
+        }
+
+        Buffer::emptyline();
     }
 
 }

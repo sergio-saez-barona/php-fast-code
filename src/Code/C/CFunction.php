@@ -7,10 +7,11 @@ use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\C\CParameter;
+use ItiCps\Support\Facades\Log;
 
 class CFunction extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to function body (only in function definition)"
     ];
 
@@ -21,10 +22,10 @@ class CFunction extends TextBlock
 
     /**
      * CFunction constructor.
-     * @param $name
+     * @param string $name
      * @param bool $functionDefinition
      */
-    public function __construct($name, $functionDefinition = false)
+    public function __construct(string $name, bool $functionDefinition = false)
     {
         parent::__construct();
 
@@ -46,7 +47,7 @@ class CFunction extends TextBlock
     /**
      * @param string $name
      * @param string $type
-     * @return mixed
+     * @return CParameter
      */
     public function addParameter(string $name, string $type = ""): CParameter
     {
@@ -56,7 +57,7 @@ class CFunction extends TextBlock
         return $parameter;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0 && $this->hasBody));
         $this->putParameters($this->hasBody);
@@ -76,7 +77,7 @@ class CFunction extends TextBlock
     /**
      * @param bool $multiline
      */
-    protected function putParameters($multiline = true)
+    protected function putParameters(bool $multiline = true): void
     {
         if (count($this->parameters) == 0) {
             Buffer::put("void", false);
@@ -101,12 +102,11 @@ class CFunction extends TextBlock
     /**
      * @param Node $node
      * @return Node
-     * @throws \Exception
      */
     public function appendContents(Node $node): Node
     {
         if (!$this->hasBody) {
-            throw new \LogicException("Function declarations do not accept any nested element");
+            Log::critical("Function declarations do not accept any nested element");
         }
 
         return parent::appendContents($node);

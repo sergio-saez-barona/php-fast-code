@@ -14,19 +14,18 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CIf extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the if-then body",
         "else" => "Adds stuff to the if-else body (optional)",
     ];
 
-    private $condition;
+    private Expression|string $condition;
 
     /**
      * CIf constructor.
-     * @param $condition
-     * @throws \Exception
+     * @param Expression|string $condition
      */
-    public function __construct($condition)
+    public function __construct(Expression|string $condition)
     {
         parent::__construct();
 
@@ -52,10 +51,7 @@ class CIf extends TextBlock
         $this->setPlace($else, "else");
     }
 
-    /**
-     * @throws \Exception
-     */
-    public function dump()
+    public function dump(): void
     {
         $condition = Expression::string($this->condition);
 

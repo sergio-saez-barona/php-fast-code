@@ -8,19 +8,18 @@
 
 namespace ItiCps\Code\Core;
 
-
 use ItiCps\Code\Facades\Buffer;
 
 class TextString extends Text
 {
-    private $text;
+    private string $text;
 
     public function __construct($text)
     {
         $this->text = $text;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put($this->text);
     }

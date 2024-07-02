@@ -14,7 +14,7 @@ use ItiCps\Code\Facades\Buffer;
 
 class PyCommentBlock extends Text
 {
-    private $lines = [];
+    private array $lines = [];
 
     /**
      * PyCommentBlock constructor.
@@ -31,9 +31,8 @@ class PyCommentBlock extends Text
     /**
      * Adds a new text line to the comment block
      * @param string $line
-     * @return $this
      */
-    public function addLine(string $line = "")
+    public function addLine(string $line = ""): void
     {
         $line = rtrim($line);
         if (strpos($line, "\n")) {
@@ -41,21 +40,18 @@ class PyCommentBlock extends Text
         } else {
             $this->lines[] = $line;
         }
-
-        return $this;
     }
 
     /**
      * Adds a new text line to the comment block
      * @param string $str
-     * @return Node
      */
-    public function addString(string $str): Node
+    public function addString(string $str): void
     {
-        return $this->addLine($str);
+        $this->addLine($str);
     }
 
-    public function dump()
+    public function dump(): void
     {
         foreach ($this->lines as $line) {
             $line = rtrim($line);

@@ -14,23 +14,21 @@ use ItiCps\Utilities\Str;
 
 class TSImport extends Text
 {
-    private $name;
-    private $path;
+    private string $name;
+    private string $path;
 
     /**
      * TSImport constructor.
-     * @param $name
-     * @param $path
+     * @param string $name
+     * @param string $path
      */
     public function __construct(string $name, string $path)
     {
-        parent::__construct();
-
         $this->name = $name;
         $this->path = $path;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("import {{$this->name}} from '{$this->path}';");
     }

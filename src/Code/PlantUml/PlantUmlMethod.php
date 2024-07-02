@@ -89,7 +89,7 @@ class PlantUmlMethod extends TextBlock
         Buffer::write(implode(", ", $list), false);
     }
 
-    public function dump()
+    public function dump(): void
     {
         $this->guessVisibility(); // Guess visibility if not set
        

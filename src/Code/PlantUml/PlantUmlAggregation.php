@@ -13,15 +13,15 @@ use ItiCps\Code\Core\Node;
 
 class PlantUmlAggregation extends PlantUmlSentence
 {
-    private $name = "";
-    private $expression = "";
+    private string $name;
+    private Expression|string $expression;
 
     /**
      * PlantUmlAggregation constructor.
      * @param string $name
      * @param mixed $expression
      */
-    public function __construct($name, $expression = "")
+    public function __construct(string $name, Expression|string $expression = "")
     {
         parent::__construct("");
 
@@ -30,19 +30,19 @@ class PlantUmlAggregation extends PlantUmlSentence
     }
 
     /**
-     * @param mixed $expression
+     * @param Expression|string $expression
      *
      * @return $this
      */
-    public function setExpression($expression)
+    public function setExpression(Expression|string $expression): static
     {
         $this->expression = $expression;
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+        $expression = Expression::string($this->expression);
         
         $this->setSentence("{$this->name} o-- {$expression}");
 

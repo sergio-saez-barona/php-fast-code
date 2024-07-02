@@ -32,7 +32,7 @@ class PhpForEach extends TextBlock
         $this->elementName = $elementName;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $arrayName = Expression::string($this->arrayName);
         $elementName = Expression::string($this->elementName);

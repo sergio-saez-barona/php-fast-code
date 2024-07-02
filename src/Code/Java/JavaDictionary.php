@@ -13,20 +13,19 @@ use ItiCps\Code\Facades\Buffer;
 
 class JavaDictionary extends Text
 {
-    protected $name = "";
-    protected $type = "";
-    protected $prefix = "";
-    protected $values = [];
+    protected string $name;
+    protected string $type;
+    protected string $prefix;
+    protected array $values = [];
 
     /**
      * JavaDictionary constructor.
      * @param string $name
      * @param string $type
+     * @param string $prefix
      */
-    public function __construct($name, $type = "", $prefix = "")
+    public function __construct(string $name, string $type = "", string $prefix = "")
     {
-        parent::__construct();
-
         $this->name = $name;
         $this->type = $type;
         $this->prefix = $prefix;
@@ -60,7 +59,7 @@ class JavaDictionary extends Text
      * @param string $type
      * @return JavaDictionary
      */
-    public function setType(string $type): JavaDictionary
+    public function setType(string $type): static
     {
         $this->type = $type;
 
@@ -71,7 +70,7 @@ class JavaDictionary extends Text
      * @param string $prefix
      * @return JavaDictionary
      */
-    public function setPrefix(string $prefix): JavaDictionary
+    public function setPrefix(string $prefix): static
     {
         $this->prefix = $prefix;
 
@@ -82,14 +81,12 @@ class JavaDictionary extends Text
      * @param string $value
      * @return JavaDictionary
      */
-    public function addValue($value): JavaDictionary
+    public function addValue($value)
     {
         $this->values[] = $value;
-
-        return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if ($this->type == "") {
             throw new \Exception("Dictionary '{$this->name}' declaration has no type");
@@ -102,7 +99,6 @@ class JavaDictionary extends Text
         Buffer::put("{$this->type} {$this->name} = new {$this->type}() {{");
         Buffer::tab();
 
-        $len = count($this->values);
         foreach ($this->values as $value) {
             $implodedValue = $value;
             if(is_array($value)) {
@@ -110,7 +106,6 @@ class JavaDictionary extends Text
             }
             
             Buffer::put("put({$implodedValue});");
-            $len--;
         }
 
         Buffer::untab();

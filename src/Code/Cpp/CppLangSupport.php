@@ -12,7 +12,7 @@ use ItiCps\Code\Facades\Code;
 
 class CppLangSupport
 {
-    private $constructs = [
+    private array $constructs = [
         "for-each" => \ItiCps\Code\Cpp\CppForEach::class,
 
         "class" => \ItiCps\Code\Cpp\CppClass::class,

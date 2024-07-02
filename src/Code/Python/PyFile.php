@@ -12,16 +12,17 @@ use ItiCps\Support\Facades\Config;
 
 class PyFile extends File
 {
-    public static $sections = [];
-    private $brief;
-    private $allowDate;
-    private $allowNote;
+    public static array $sections = [];
+    private string $brief;
+    private bool $allowDate;
+    private bool $allowNote;
 
     /**
      * PyFile constructor.
      * @param string $name
-     * @param string $extension
-     * * @param string $brief
+     * @param string $brief
+     * @param bool $allowDate
+     * @param bool $allowNote
      */
     public function __construct(string $name, string $brief = "", bool $allowDate = true, bool $allowNote = true)
     {
@@ -35,7 +36,7 @@ class PyFile extends File
         $this->addFooter();
     }
 
-    protected function addHeader()
+    protected function addHeader(): void
     {
         $header = $this->getHeader();
 
@@ -76,7 +77,7 @@ class PyFile extends File
         $header->addNewLine();
     }
 
-    protected function addSections()
+    protected function addSections(): void
     {
         foreach (static::$sections as $id => $label) {
             /** @var TextBlock $section */
@@ -92,7 +93,7 @@ class PyFile extends File
         }
     }
 
-    protected function addFooter()
+    protected function addFooter(): void
     {
         $this->getFooter()->addNewLine();
     }

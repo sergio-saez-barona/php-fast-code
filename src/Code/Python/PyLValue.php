@@ -13,38 +13,38 @@ use ItiCps\Code\Core\Node;
 
 class PyLValue extends PySentence
 {
-    private $varname = "";
-    private $expression = "";
+    private string $name = "";
+    private mixed $expression = "";
 
     /**
      * CLValue constructor.
      * @param string $name
      * @param mixed $expression
      */
-    public function __construct($name, $expression = "")
+    public function __construct(string $name, $expression = "")
     {
         parent::__construct("");
 
-        $this->varname = $name;
+        $this->name = $name;
         $this->expression = $expression;
     }
 
     /**
-     * @param mixed $expression
+     * @param Expression|string $expression
      *
      * @return $this
      */
-    public function setExpression($expression)
+    public function setExpression(Expression|string $expression): static
     {
         $this->expression = $expression;
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
-        
-        $this->setSentence("{$this->varname} = {$expression}");
+        $expression = Expression::string($this->expression);
+
+        $this->setSentence("{$this->name} = {$expression}");
 
         parent::dump();
     }

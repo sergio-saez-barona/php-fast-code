@@ -13,15 +13,9 @@ use ItiCps\Code\Facades\Buffer;
 
 class TSCommentLine extends Text
 {
-    private $line;
-    /**
-     * @var bool
-     */
-    private $bottomEmptyLine;
-    /**
-     * @var bool
-     */
-    private $blockComments;
+    private string $line;
+    private bool $bottomEmptyLine;
+    private bool $blockComments;
 
     /**
      * TSCommentLine constructor.
@@ -36,7 +30,7 @@ class TSCommentLine extends Text
         $this->bottomEmptyLine = $bottomEmptyLine;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $prefix = ($this->blockComments) ? "/*" : "//";
         $prefix .= (substr($this->line, 0, 1) == "*") ? "" : " ";

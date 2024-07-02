@@ -65,7 +65,7 @@ class PhpFunction extends TextBlock
         return $parameter;
     }
 
-    protected function putParameters()
+    protected function putParameters(): void
     {
         if (count($this->parameters) == 0)
             return;
@@ -77,7 +77,7 @@ class PhpFunction extends TextBlock
         Buffer::write(implode(", ", $list), false);
     }
 
-    public function dump()
+    public function dump(): void
     {
         // Method name and parameters
         Buffer::put("function {$this->name}(", false);

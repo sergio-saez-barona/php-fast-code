@@ -7,39 +7,30 @@ use ItiCps\Code\Contracts\BufferInterface;
 
 class Buffer implements BufferInterface
 {
-    private $tabSize = 4;
-    private $column = 0;
-    private $lastNewline = true;
+    private int $tabSize = 4;
+    private int $column = 0;
+    private bool $lastNewline = true;
 
-    /**
-     * @return int
-     */
     public function getTabSize(): int
     {
         return $this->tabSize;
     }
 
-    /**
-     * @param int $tabSize
-     */
-    public function setTabSize($tabSize)
+    public function setTabSize(int $tabSize): void
     {
         $this->tabSize = $tabSize;
     }
 
-    /**
-     * @return string
-     */
     public function getTab(): string {
         return str_repeat(" ", $this->tabSize);
     }
 
-    public function tab(int $inc = 1)
+    public function tab(int $inc = 1): void
     {
         $this->column += $inc;
     }
 
-    public function untab(int $dec = 1)
+    public function untab(int $dec = 1): void
     {
         $this->column -= $dec;
 
@@ -48,7 +39,7 @@ class Buffer implements BufferInterface
         }
     }
 
-    protected function indent($str, $column)
+    protected function indent($str, $column): string
     {
         $tab = str_repeat(" ", $this->tabSize * $column);
         $str = $tab . str_replace("\n", "\n$tab", $str);
@@ -62,7 +53,7 @@ class Buffer implements BufferInterface
      * @param string $input
      * @param bool $newline
      */
-    public function put(string $input, bool $newline = true)
+    public function put(string $input, bool $newline = true): void
     {
         if ($this->lastNewline) {
             $input = $this->indent($input, $this->column);
@@ -75,7 +66,7 @@ class Buffer implements BufferInterface
      * @param string $input
      * @param bool $newline
      */
-    public function write(string $input, bool $newline = true)
+    public function write(string $input, bool $newline = true): void
     {
         echo $input . (($newline) ? "\n" : "");
         $this->lastNewline = $newline;
@@ -84,7 +75,7 @@ class Buffer implements BufferInterface
     /**
      * Writes an empty line
      */
-    public function emptyline()
+    public function emptyline(): void
     {
         echo "\n";
         $this->lastNewline = true;

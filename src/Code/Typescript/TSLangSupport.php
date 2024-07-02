@@ -11,7 +11,7 @@ use ItiCps\Code\Facades\Code;
 
 class TSLangSupport
 {
-    private $constructs = [
+    private array $constructs = [
         "comment-line" => \ItiCps\Code\Typescript\TSCommentLine::class,
         "comment-line-sep" => \ItiCps\Code\Typescript\TSCommentLineSeparator::class,
         "comment-block" => \ItiCps\Code\Typescript\TSCommentBlock::class,

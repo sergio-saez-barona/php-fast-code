@@ -8,8 +8,7 @@ class File extends Block
 {
     use HeaderFooterTrait;
 
-    /** @var string */
-    private $filename;
+    private string $filename;
 
     /**
      * File constructor.
@@ -35,7 +34,7 @@ class File extends Block
         return $this->filename;
     }
 
-    protected function preDump()
+    protected function preDump(): void
     {
         Log::info("Creating file: '{$this->filename}'");
         Log::incTab();
@@ -45,7 +44,7 @@ class File extends Block
         $this->dumpNode($this->header);
     }
 
-    protected function postDump()
+    protected function postDump(): void
     {
         $this->dumpNode($this->footer);
 

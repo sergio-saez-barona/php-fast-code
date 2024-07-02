@@ -9,31 +9,34 @@
 namespace ItiCps\Code\Php;
 
 use ItiCps\Code\C\CStructDecl;
-use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
+use ItiCps\Support\Facades\Log;
 
 class PhpStructDecl extends CStructDecl
 {
+    use VisibilityTrait;
+
     /**
      * PhpStructDecl constructor.
-     * @param string $varname
+     * @param string $name
      * @param string $type
      */
-    public function __construct(string $varname, $type = "")
+    public function __construct(string $name, $type = "")
     {
-        parent::__construct($varname, $type);
+        parent::__construct($name, $type);
     }
 
-    /**
-     * @throws \Exception
-     */
-    public function dump()
+    public function dump(): void
     {
         if ($this->type == "") {
-            throw new \Exception("Struct '{$this->varname}' declaration has no type");
+            Log::critical("Struct '{$this->name}' declaration has no type");
         }
 
-        Buffer::put("{$this->type} {$this->varname} = [");
+        if (!empty($this->getVisibility())) {
+            Buffer::put("{$this->getVisibility()} ", false);
+        }
+
+        Buffer::put("{$this->type} {$this->name} = [");
         Buffer::tab();
 
         $len = count($this->values);

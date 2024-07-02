@@ -13,9 +13,9 @@ use ItiCps\Code\Core\Expression;
 class PhpParameter extends Expression
 {
     private string $name;
-    private string $type = "";
-    private string $value = "";
-    private bool $isString = false;
+    private string $type;
+    private string $value;
+    private bool $isString;
 
     /**
      * PhpParameter constructor.
@@ -30,6 +30,14 @@ class PhpParameter extends Expression
         $this->type = $type;
         $this->value = $value;
         $this->isString = $isString;
+    }
+
+    /**
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name;
     }
 
     /**
@@ -69,14 +77,6 @@ class PhpParameter extends Expression
     }
 
     /**
-     * @return string
-     */
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    /**
      * @return bool
      */
     public function isString(): bool
@@ -100,13 +100,13 @@ class PhpParameter extends Expression
     public function toString(): string
     {
         $str = "";
-        if ($this->getType() != "") {
+        if (!empty($this->getType())) {
             $str .= "{$this->getType()} ";
         }
 
         $str .= "\$" . $this->getName();
 
-        if ($this->getValue() != "") {
+        if ($this->getValue()) {
             if (($this->isString() || $this->getType() == "string")) {
                 $value = trim($this->getValue(), '"');
                 $str .= " = '$value'" ;

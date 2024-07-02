@@ -14,14 +14,14 @@ use ItiCps\Code\Facades\Buffer;
 class JavaEnum extends TextBlock
 {
 
-    private $name = "";
-    private $values = [];
+    private string $name = "";
+    private array $values = [];
 
     /**
      * JavaEnum constructor.
      * @param string $name
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         parent::__construct();
 
@@ -31,17 +31,14 @@ class JavaEnum extends TextBlock
 
     /**
      * @param string $value
-     * @return JavaEnum
      */
-    public function addValue($value)
+    public function addValue(string $value): void
     {
         $this->values[$value] = $value;
-
-        return $this;
     }
 
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("enum {$this->name} {");
         Buffer::tab();

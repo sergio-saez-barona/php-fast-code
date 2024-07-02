@@ -26,7 +26,7 @@ class PlantUmlEnum extends TextBlock
         $this->hasBody = $functionDefinition;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("enum {$this->name}", !$this->hasBody);
         if ($this->hasBody) {

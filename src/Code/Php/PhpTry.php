@@ -22,7 +22,6 @@ class PhpTry extends TextBlock
     /**
      * PhpTry constructor.
      * @param string|Expression $catchCondition
-     * @throws \Exception
      */
     public function __construct(string|Expression $catchCondition)
     {
@@ -43,10 +42,7 @@ class PhpTry extends TextBlock
         $this->setPlace($catch, "catch");
     }
 
-    /**
-     * @throws \Exception
-     */
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("try {");
         Buffer::tab();

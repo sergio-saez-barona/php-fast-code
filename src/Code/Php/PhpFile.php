@@ -30,15 +30,13 @@ class PhpFile extends CFile
 
     /**
      * @param string $classname
-     * @return static
      */
-    public function addUse(string $classname): static
+    public function addUse(string $classname): void
     {
         $this->uses[$classname] = $classname;
-        return $this;
     }
 
-    protected function addHeader()
+    protected function addHeader(): void
     {
         parent::addHeader();
 

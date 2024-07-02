@@ -38,7 +38,7 @@ class PlantUmlSentence extends Text
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put($this->sentence);
     }

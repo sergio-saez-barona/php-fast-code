@@ -8,21 +8,21 @@ use ItiCps\Code\Facades\Buffer;
 
 class TSForEach extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the loop body"
     ];
 
-    private $arrayName;
-    private $elementName;
-    private $elementType;
+    private Expression|string $arrayName;
+    private Expression|string $elementName;
+    private Expression|string $elementType;
 
     /**
      * TSForEach constructor.
-     * @param $arrayName
-     * @param $elementName
-     * @param $elementType
+     * @param Expression|string $arrayName
+     * @param Expression|string $elementName
+     * @param Expression|string $elementType
      */
-    public function __construct($arrayName, $elementName, $elementType)
+    public function __construct(Expression|string $arrayName, Expression|string $elementName, Expression|string $elementType)
     {
         parent::__construct();
 
@@ -31,7 +31,7 @@ class TSForEach extends TextBlock
         $this->elementType = $elementType;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $arrayName = Expression::string($this->arrayName);
         $elementName = Expression::string($this->elementName);

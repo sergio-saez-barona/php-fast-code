@@ -11,17 +11,17 @@ use ItiCps\Code\Facades\CodeFactory;
 
 class TSSwitch extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "default" => "Default case (optional)"
     ];
 
-    private $expression;
+    private Expression|string $expression;
 
     /**
      * TSSwitch constructor.
-     * @param $expression
+     * @param Expression|string $expression
      */
-    public function __construct($expression)
+    public function __construct(Expression|string $expression)
     {
         parent::__construct();
 
@@ -44,17 +44,17 @@ class TSSwitch extends TextBlock
     }
 
     /**
-     * @param null $expression
+     * @param Expression|string  $expression
      * @return TSSwitch
      */
-    public function setExpression($expression): TSSwitch
+    public function setExpression(Expression|string $expression): static
     {
         $this->expression = $expression;
 
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $expression = Expression::string($this->expression);
 

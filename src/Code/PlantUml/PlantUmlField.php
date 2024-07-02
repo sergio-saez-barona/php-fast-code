@@ -75,7 +75,7 @@ class PlantUmlField extends Text
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $this->guessVisibility(); // Guess visibility if not set
 

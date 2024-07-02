@@ -12,7 +12,7 @@ use ItiCps\Code\Facades\Code;
 
 class JavaLangSupport
 {
-    private $constructs = [
+    private array $constructs = [
         "file" => \ItiCps\Code\Java\JavaFile::class,
 
         "for-each" => \ItiCps\Code\Java\JavaForEach::class,

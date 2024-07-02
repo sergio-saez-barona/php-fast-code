@@ -11,7 +11,7 @@ use ItiCps\Code\Facades\Code;
 
 class CLangSupport
 {
-    private $constructs = [
+    private array $constructs = [
         "comment-line" => \ItiCps\Code\C\CCommentLine::class,
         "comment-line-sep" => \ItiCps\Code\C\CCommentLineSeparator::class,
         "comment-block" => \ItiCps\Code\C\CCommentBlock::class,

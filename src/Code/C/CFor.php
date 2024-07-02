@@ -12,21 +12,21 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CFor extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the loop body"
     ];
 
-    private $init;
-    private $condition;
-    private $step;
+    private Expression|string $init;
+    private Expression|string $condition;
+    private Expression|string $step;
 
     /**
      * CFor constructor.
-     * @param $init
-     * @param $condition
-     * @param $step
+     * @param Expression|string $init
+     * @param Expression|string $condition
+     * @param Expression|string $step
      */
-    public function __construct($init, $condition, $step)
+    public function __construct(Expression|string $init, Expression|string $condition, Expression|string $step)
     {
         parent::__construct();
 
@@ -35,7 +35,7 @@ class CFor extends TextBlock
         $this->step = $step;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $init = Expression::string($this->init);
         $condition = Expression::string($this->condition);

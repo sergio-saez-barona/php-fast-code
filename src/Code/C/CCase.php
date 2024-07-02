@@ -7,13 +7,8 @@ use ItiCps\Code\Facades\Buffer;
 
 class CCase extends TextBlock
 {
-
-    /** @var array $labels */
-    private $labels = [];
-    /**
-     * @var bool
-     */
-    private $breakRequired;
+    private array $labels = [];
+    private bool $breakRequired;
 
     /**
      * CCase constructor.
@@ -54,7 +49,7 @@ class CCase extends TextBlock
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::untab();
         foreach ($this->labels as $label) {

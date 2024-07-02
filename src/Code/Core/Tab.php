@@ -12,7 +12,7 @@ use ItiCps\Code\Facades\Buffer;
 
 class Tab extends Text
 {
-    public function dump()
+    public function dump(): void
     {
         Buffer::tab();
     }

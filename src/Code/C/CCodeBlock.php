@@ -12,9 +12,10 @@ class CCodeBlock extends TextBlock
 
     /**
      * CCodeBlock constructor.
-     * @param $endComment
+     * @param string $startComment
+     * @param string $endComment
      */
-    public function __construct($startComment = "", $endComment = "")
+    public function __construct(string $startComment = "", string $endComment = "")
     {
         parent::__construct();
 
@@ -23,7 +24,7 @@ class CCodeBlock extends TextBlock
     }
 
 
-    public function dump()
+    public function dump(): void
     {
         if ($this->startComment) {
             Buffer::put("{ /* {$this->startComment} */");

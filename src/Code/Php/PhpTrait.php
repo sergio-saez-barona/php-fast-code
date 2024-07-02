@@ -15,7 +15,7 @@ use ItiCps\Code\Core\TextBlock;
 
 class PhpTrait extends TextBlock
 {
-    private string $name = "";
+    private string $name;
 
     /**
      * PhpTrait constructor.
@@ -33,7 +33,7 @@ class PhpTrait extends TextBlock
         $methods->addTextBlock()->as("private");
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("trait {$this->name}", false);
         Buffer::emptyline(); // newline after class declaration

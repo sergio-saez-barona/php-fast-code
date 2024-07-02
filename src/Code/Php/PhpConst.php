@@ -20,8 +20,6 @@ class PhpConst extends Text
 
     public function __construct(string $name, string $value, bool $uppercase = false, bool $string = false)
     {
-        parent::__construct();
-
         $this->name = ($uppercase) ? strtoupper($name) : $name;
         $this->value = ($string) ? "'{$value}'" : $value;
     }

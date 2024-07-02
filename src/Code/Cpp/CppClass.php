@@ -15,16 +15,16 @@ use ItiCps\Code\Facades\CodeFactory;
 class CppClass extends TextBlock
 {
 
-    private $name = "";
-    private $superclasses = [];
-    private $abstract = false;
+    private string $name = "";
+    private array $superclasses = [];
+    private bool $abstract = false;
 
     /**
      * CppClass constructor.
      * @param string $name
-     * @param string $superclass
+     * @param array $superclasses
      */
-    public function __construct($name, $superclasses = [])
+    public function __construct(string $name, array $superclasses = [])
     {
         parent::__construct();
 
@@ -91,19 +91,16 @@ class CppClass extends TextBlock
 
     /**
      * @param string $superclass
-     * @return CppClass
      */
-    public function addSuperclass($superclass): CppClass
+    public function addSuperclass($superclass): void
     {
         $this->superclasses[] = $superclass;
-
-        return $this;
     }
 
     /**
      * @return bool
      */
-    public function isAbstract()
+    public function isAbstract(): bool
     {
         return $this->abstract;
     }
@@ -112,14 +109,14 @@ class CppClass extends TextBlock
      * @param bool $abstract
      * @return CppClass
      */
-    public function setAbstract($abstract): CppClass
+    public function setAbstract(bool $abstract): static
     {
         $this->abstract = $abstract;
 
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("class {$this->name}", false);
         $first = true;

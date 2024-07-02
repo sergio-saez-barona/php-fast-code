@@ -13,15 +13,13 @@ use ItiCps\Code\Core\Expression;
 
 class TSParameter extends Expression
 {
-    /** @var string $name */
-    private $name;
-    /** @var string $type */
-    private $type;
+    private string $name;
+    private string $type;
 
     /**
      * TSParameter constructor.
-     * @param $name
-     * @param $type
+     * @param string $name
+     * @param string $type
      */
     public function __construct(string $name, string $type)
     {
@@ -45,7 +43,7 @@ class TSParameter extends Expression
         return $this->type;
     }
 
-    public function toString()
+    public function toString(): string
     {
         return "{$this->name}: {$this->type}";
     }

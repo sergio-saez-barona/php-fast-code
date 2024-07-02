@@ -14,14 +14,14 @@ use ItiCps\Code\Facades\Buffer;
 class CppEnumClass extends TextBlock
 {
 
-    private $name = "";
-    private $values = [];
+    private string $name;
+    private array $values = [];
 
     /**
      * CppEnumClass constructor.
      * @param string $name
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         parent::__construct();
 
@@ -31,17 +31,13 @@ class CppEnumClass extends TextBlock
 
     /**
      * @param string $value
-     * @return CppEnumClass
      */
-    public function addValue($value)
+    public function addValue($value): void
     {
         $this->values[$value] = $value;
-
-        return $this;
     }
 
-
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("enum class {$this->name} {");
         Buffer::tab();

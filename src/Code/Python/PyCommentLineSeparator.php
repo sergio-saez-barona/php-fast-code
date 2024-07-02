@@ -13,7 +13,7 @@ class PyCommentLineSeparator extends PyCommentLine
 {
     /**
      * PyCommentLineSeparator constructor.
-     * @param $line
+     * @param string $line
      * @param int $width
      */
     public function __construct(string $line, int $width = 0)

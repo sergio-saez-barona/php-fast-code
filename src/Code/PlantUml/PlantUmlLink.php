@@ -40,7 +40,7 @@ class PlantUmlLink extends PlantUmlSentence
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
         

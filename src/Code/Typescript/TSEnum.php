@@ -13,17 +13,15 @@ use ItiCps\Code\Facades\Buffer;
 
 class TSEnum extends Text
 {
-    private $literals = [];
-    private $name = "";
+    private array $literals = [];
+    private string $name = "";
 
     /**
      * TSEnum constructor.
      * @param string $name
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
-        parent::__construct();
-
         $this->name = $name;
     }
 
@@ -35,12 +33,12 @@ class TSEnum extends Text
         return $this->name;
     }
 
-    public function addLiteral($name, $label)
+    public function addLiteral(string $name, string $label): void
     {
         $this->literals[$name] = $label;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("export enum {$this->getName()} {");
 

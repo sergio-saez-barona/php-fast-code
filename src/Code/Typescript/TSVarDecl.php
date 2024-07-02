@@ -9,25 +9,26 @@
 namespace ItiCps\Code\Typescript;
 
 use ItiCps\Code\Core\Expression;
+use ItiCps\Support\Facades\Log;
 
 class TSVarDecl extends TSSentence
 {
-    private $varname = "";
-    private $type = "";
-    private $value = "";
-    private $comment = "";
+    private string $name = "";
+    private string $type = "";
+    private Expression|string  $value = "";
 
     /**
      * TSVarDecl constructor.
-     * @param string $varname
+     * @param string $name
      * @param string $type
-     * @param mixed $value
+     * @param Expression|string  $value
+     * @param string $comment
      */
-    public function __construct(string $varname, string $type = "", $value = null, string $comment = "")
+    public function __construct(string $name, string $type = "", Expression|string $value = null, string $comment = "")
     {
         parent::__construct("", $comment);
 
-        $this->varname = $varname;
+        $this->name = $name;
         $this->type = $type;
         $this->value = $value;
     }
@@ -35,9 +36,9 @@ class TSVarDecl extends TSSentence
     /**
      * @return string
      */
-    public function getVarname(): string
+    public function getName(): string
     {
-        return $this->varname;
+        return $this->name;
     }
 
     /**
@@ -52,7 +53,7 @@ class TSVarDecl extends TSSentence
      * @param string $type
      * @return TSVarDecl
      */
-    public function setType(string $type)
+    public function setType(string $type): static
     {
         $this->type = $type;
 
@@ -63,24 +64,24 @@ class TSVarDecl extends TSSentence
      * @param mixed $value
      * @return TSVarDecl
      */
-    public function setValue(string $value)
+    public function setValue(string $value): static
     {
         $this->value = $value;
 
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if ($this->type == "") {
-            throw new \Exception("Variable '{$this->varname}' declaration has no type");
+            Log::critical("Variable '{$this->name}' declaration has no type");
         }
 
         if (!is_null($this->value)) {
             $value = Expression::string($this->value);
-            $this->setSentence("{$this->varname}: {$this->type} = {$value}");
+            $this->setSentence("{$this->name}: {$this->type} = {$value}");
         } else {
-            $this->setSentence("{$this->varname}: {$this->type}");
+            $this->setSentence("{$this->name}: {$this->type}");
         }
 
         parent::dump();

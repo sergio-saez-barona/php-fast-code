@@ -13,17 +13,15 @@ use ItiCps\Code\Facades\Buffer;
 
 class PyDictionary extends Text
 {
-    protected $name = "";
-    protected $values = [];
+    protected string $name = "";
+    protected array $values = [];
 
     /**
      * PyDictionary constructor.
      * @param string $name
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
-        parent::__construct();
-
         $this->name = $name;
     }
 
@@ -37,16 +35,13 @@ class PyDictionary extends Text
 
      /**
      * @param string $value
-     * @return PyDictionary
      */
-    public function addValue($value): PyDictionary
+    public function addValue($value): static
     {
         $this->values[] = $value;
-
-        return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("{$this->name} = {");
         Buffer::tab();

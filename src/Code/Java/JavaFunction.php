@@ -10,23 +10,23 @@ use ItiCps\Code\C\CParameter;
 
 class JavaFunction extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to function body (only in function definition)"
     ];
 
-    protected $name;
-    protected $hasBody = false;
-    protected $parameters = [];
-    protected $return = "void";
-    protected $suffix = "";
-    protected $annotations = [];
+    protected string $name;
+    protected bool $hasBody = false;
+    protected array $parameters = [];
+    protected string $return = "void";
+    protected string $suffix = "";
+    protected array $annotations = [];
 
     /**
      * JavaFunction constructor.
-     * @param $name
+     * @param string $name
      * @param bool $functionDefinition
      */
-    public function __construct($name, $functionDefinition = true)
+    public function __construct(string $name, bool $functionDefinition = true)
     {
         parent::__construct();
 
@@ -38,7 +38,7 @@ class JavaFunction extends TextBlock
      * @param string $return
      * @return JavaFunction
      */
-    public function setReturn($return): JavaFunction
+    public function setReturn(string $return): static
     {
         $this->return = $return;
 
@@ -49,7 +49,7 @@ class JavaFunction extends TextBlock
      * @param string $suffix
      * @return JavaFunction
      */
-    public function setSuffix($suffix): JavaFunction
+    public function setSuffix(string $suffix): static
     {
         $this->suffix = $suffix;
 
@@ -59,7 +59,7 @@ class JavaFunction extends TextBlock
     /**
      * @param string $name
      * @param string $type
-     * @return mixed
+     * @return CParameter
      */
     public function addParameter(string $name, string $type = ""): CParameter
     {
@@ -73,13 +73,13 @@ class JavaFunction extends TextBlock
      * @param string $annotation
      * @return JavaFunction
      */
-    public function addAnnotation($annotation): JavaFunction
+    public function addAnnotation(string $annotation): static
     {
         $this->annotations[$annotation] = $annotation;
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if (count($this->annotations) > 0) {
             foreach ($this->annotations as $annotation) {
@@ -113,7 +113,7 @@ class JavaFunction extends TextBlock
     /**
      * @param bool $multiline
      */
-    protected function putParameters($multiline = true)
+    protected function putParameters(bool $multiline = true): void
     {
         if ($multiline) {
             Buffer::tab();

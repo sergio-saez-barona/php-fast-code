@@ -16,17 +16,17 @@ use ItiCps\Code\Core\TextBlock;
 class JavaClass extends TextBlock
 {
 
-    private $name = "";
-    private $superclass = "";
-    private $interfaces = [];
-    private $abstract = false;
+    private string $name;
+    private string $superclass;
+    private array $interfaces = [];
+    private bool $abstract = false;
 
     /**
      * JavaClass constructor.
      * @param string $name
      * @param string $superclass
      */
-    public function __construct($name, string $superclass = "")
+    public function __construct(string $name, string $superclass = "")
     {
         parent::__construct();
 
@@ -60,7 +60,7 @@ class JavaClass extends TextBlock
      * @param string $superclass
      * @return JavaClass
      */
-    public function setSuperclass($superclass)
+    public function setSuperclass($superclass): static
     {
         $this->superclass = $superclass;
         return $this;
@@ -69,7 +69,7 @@ class JavaClass extends TextBlock
     /**
      * @return bool
      */
-    public function isAbstract()
+    public function isAbstract(): bool
     {
         return $this->abstract;
     }
@@ -78,7 +78,7 @@ class JavaClass extends TextBlock
      * @param bool $abstract
      * @return JavaClass
      */
-    public function setAbstract($abstract)
+    public function setAbstract($abstract): static
     {
         $this->abstract = $abstract;
         return $this;
@@ -87,15 +87,13 @@ class JavaClass extends TextBlock
 
     /**
      * @param string $interfacename
-     * @return JavaClass
      */
-    public function addInterface($interfacename)
+    public function addInterface(string $interfacename): void
     {
         $this->interfaces[$interfacename] = $interfacename;
-        return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("public ", false);
         if ($this->isAbstract()) {

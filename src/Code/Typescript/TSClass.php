@@ -13,15 +13,14 @@ use ItiCps\Code\Facades\Buffer;
 
 class TSClass extends TextBlock
 {
-    private $name = "";
-    private $abstract = false;
-    private $parentClass = "";
+    private string $name = "";
+    private bool $abstract = false;
+    private string $parentClass = "";
     /**
      * CppClass constructor.
      * @param string $name
-     * @param string $superclass
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         parent::__construct();
 
@@ -33,40 +32,33 @@ class TSClass extends TextBlock
         $methodsBlock = $this->addTextBlock()->as("methods");
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return bool
-     */
     public function isAbstract(): bool
     {
         return $this->abstract;
     }
 
-    /**
-     * @param bool $abstract
-     */
-    public function setAbstract($abstract)
+    public function setAbstract(bool $abstract): static
     {
         $this->abstract = $abstract;
+        return $this;
     }
 
     /**
      * @param string $parentClass
      */
-    public function setParentClass($parentClass)
+    public function setParentClass(string $parentClass): static
     {
         $this->parentClass = $parentClass;
+        return $this;
     }
 
 
-    public function dump()
+    public function dump(): void
     {
         $extends= "";
         if ($this->parentClass) {

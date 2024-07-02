@@ -6,10 +6,7 @@ use ItiCps\Code\C\CFile;
 
 class JavaFile extends CFile
 {
-    /**
-     * @var string
-     */
-    private $namespace;
+    private string $namespace;
 
     public function __construct(string $filename, string $namespace = "", string $brief = "", bool $allowDate = true, bool $allowNote = true)
     {
@@ -18,13 +15,13 @@ class JavaFile extends CFile
         parent::__construct($filename, "java", $brief, $allowDate, $allowNote);
     }
 
-    protected function addHeader()
+    protected function addHeader(): void
     {
         parent::addHeader();
 
         $header = $this->getHeader();
 
-        if ($this->namespace != "") {
+        if (!empty($this->namespace)) {
             $header->addText("package {$this->namespace};");
             $header->addNewLine();
         }

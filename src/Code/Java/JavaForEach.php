@@ -12,21 +12,21 @@ use ItiCps\Code\Facades\Buffer;
  */
 class JavaForEach extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the loop body"
     ];
 
-    private $arrayName;
-    private $elementType;
-    private $elementName;
+    private Expression|string  $arrayName;
+    private Expression|string  $elementType;
+    private Expression|string  $elementName;
 
     /**
      * JavaForEach constructor.
-     * @param $arrayName
-     * @param $arrayType
-     * @param $elementName
+     * @param Expression|string $arrayName
+     * @param Expression|string $elementName
+     * @param Expression|string $elementType
      */
-    public function __construct($arrayName, $elementName, $elementType)
+    public function __construct(Expression|string $arrayName, Expression|string $elementName, Expression|string $elementType)
     {
         parent::__construct();
 
@@ -35,7 +35,7 @@ class JavaForEach extends TextBlock
         $this->elementName = $elementName;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $arrayName = Expression::string($this->arrayName);
         $elementName = Expression::string($this->elementName);

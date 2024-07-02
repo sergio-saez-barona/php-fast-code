@@ -9,6 +9,7 @@ namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Contracts\PlaceHolderInterface;
 use ItiCps\Code\Facades\CodeFactory;
+use ItiCps\Support\Facades\Log;
 use ItiCps\Utilities\Str;
 
 class Block extends Node implements PlaceHolderInterface
@@ -28,7 +29,7 @@ class Block extends Node implements PlaceHolderInterface
     public function isAllowed(Node $node, array $allowedClasses): bool
     {
         $allowed = true;
-        if (count($allowedClasses) > 0) {
+        if (!empty($allowedClasses)) {
             if (get_class($node) == Block::class) {
                 // Block is only a container,
                 //   so check if the contents are allowed
@@ -57,13 +58,13 @@ class Block extends Node implements PlaceHolderInterface
 
     private function checkContent(Node $node): void
     {
-        if (count($this->allowedClasses) > 0) {
+        if (!empty($this->allowedClasses)) {
             $allowed = $this->isAllowed($node, $this->allowedClasses);
 
             if (!$allowed) {
                 $current = $node->getNodeClassName();
                 $container = $this->getNodeClassName();
-                throw new \LogicException("Nodes of type '{$current}' are not allowed in '{$container}' nodes");
+                Log::critical("Nodes of type '{$current}' are not allowed in '{$container}' nodes");
             }
         }
     }
@@ -160,13 +161,6 @@ class Block extends Node implements PlaceHolderInterface
         }
     }
 
-    public function toString(): string
-    {
-        ob_start();
-        $this->dump();
-        return ob_get_clean();
-    }
-
     protected function dumpNode($node): void
     {
         if (is_null($node))
@@ -202,30 +196,33 @@ class Block extends Node implements PlaceHolderInterface
 
     public function hasContents(): bool
     {
-        return (count($this->contents) > 0);
+        return (!empty($this->contents));
     }
 
     /**
      * @param $methodName
      * @param $arguments
-     * @return Node|mixed|null
-     *
-     * @throws \Exception
+     * @return Node
      */
-    public function __call($methodName, $arguments)
+    public function __call($methodName, $arguments): Node
     {
         preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $methodName, $match);
 
         @list(, $method, $first) = $match;
         $name = Str::capsCase2Slug($first);
+
         switch ($method) {
             case "add":
             case "append":
                 return $this->appendNode($name, $arguments);
             case "prepend":
                 return $this->prependNode($name, $arguments);
+            default:
+                Log::error("Unexpected operation '$methodName' in '". get_class($this) ."'");
+                debug_print_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
+                Log::critical("Implementation error!");
+                exit();
         }
     }
-
 
 }

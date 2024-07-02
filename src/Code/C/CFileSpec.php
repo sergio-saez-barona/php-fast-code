@@ -2,12 +2,11 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Code\Facades\Buffer;
 use ItiCps\Utilities\Str;
 
 class CFileSpec extends CFile
 {
-    public static $sections = [
+    public static array $sections = [
         "includes" => "Includes",
         "defines" => "Defines",
         "macros" => "Macros",
@@ -24,7 +23,7 @@ class CFileSpec extends CFile
         parent::__construct($name, $extension, $brief, $allowDate, $allowNote);
     }
 
-    protected function addHeader()
+    protected function addHeader(): void
     {
         parent::addHeader();
 
@@ -36,7 +35,7 @@ class CFileSpec extends CFile
         $header->addEmptyLine();
     }
 
-    protected function addFooter()
+    protected function addFooter(): void
     {
         parent::addFooter();
 

@@ -18,11 +18,10 @@ class PyParameter extends Expression
 
     /**
      * PyParameter constructor.
-     * @param $name
-     * @param $value
-     * @param bool $isString
+     * @param string $name
+     * @param string $value
      */
-    public function __construct($name, $value = "")
+    public function __construct(string $name, string $value = "")
     {
         $this->name = $name;
         $this->value = $value;
@@ -31,29 +30,27 @@ class PyParameter extends Expression
     /**
      * @return string
      */
-    public function getValue()
+    public function getValue(): string
     {
         return $this->value;
     }
 
     /**
      * @param string $value
+     * @return PyParameter
      */
-    public function setValue($value)
+    public function setValue(string $value): static
     {
         $this->value = $value;
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
-    public function toString()
+    public function toString(): string
     {
         $str = $this->getName();
 

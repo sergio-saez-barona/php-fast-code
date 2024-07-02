@@ -10,11 +10,10 @@ namespace ItiCps\Code\Core;
 
 abstract class Text extends Node
 {
-    /**
-     * Text constructor.
-     */
-    public function __construct()
+    public function toString(): string
     {
-        parent::__construct();
+        ob_start();
+        $this->dump();
+        return ob_get_clean();
     }
 }

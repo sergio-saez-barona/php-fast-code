@@ -15,14 +15,13 @@ use ItiCps\Code\Core\TextBlock;
 
 class JavaInterface extends TextBlock
 {
-    private $name = "";
-    private $namespace = "";
+    private string $name;
+    private string $namespace = "";
     /**
      * JavaInterface constructor.
      * @param string $name
-     * @param string $superclass
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         parent::__construct();
 
@@ -38,13 +37,13 @@ class JavaInterface extends TextBlock
      * @param string $namespace
      * @return JavaInterface
      */
-    public function setNamespace($namespace)
+    public function setNamespace(string $namespace): static
     {
         $this->namespace = $namespace;
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if ($this->namespace != "") {
             Buffer::put("namespace {$this->namespace};");

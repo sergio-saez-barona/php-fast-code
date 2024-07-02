@@ -14,10 +14,10 @@ use ItiCps\Code\Contracts\CodeFactoryInterface;
 
 class CodeManager implements CodeInterface
 {
-    private $factories = [];
+    private array $factories = [];
     private string $currentLanguage = "";
 
-    private $languages = [
+    private array $languages = [
         "core" => [
             "file" => \ItiCps\Code\Core\File::class,
             "directory" => \ItiCps\Code\Core\Directory::class,
@@ -53,6 +53,7 @@ class CodeManager implements CodeInterface
 
     /**
      * @param string $lang
+     * @return string
      */
     public function setCurrentLanguage(string $lang): string
     {
@@ -71,7 +72,7 @@ class CodeManager implements CodeInterface
     }
 
     /**
-     * @param $lang
+     * @param string $lang
      * @return CodeFactory
      */
     private function findFactory(string $lang): CodeFactory
@@ -87,10 +88,10 @@ class CodeManager implements CodeInterface
     }
 
     /**
-     * @param $lang
+     * @param string $lang
      * @return mixed
      */
-    private function getLanguageConstructs($lang)
+    private function getLanguageConstructs(string $lang): array
     {
         if (!array_key_exists($lang, $this->languages)) {
             throw new \LogicException("Support for language '$lang' does not exist!");
@@ -113,7 +114,7 @@ class CodeManager implements CodeInterface
      * @param array $constructs
      * @param string $extends
      */
-    public function addLanguage(string $lang, array $constructs, string $extends = "core")
+    public function addLanguage(string $lang, array $constructs, string $extends = "core"): void
     {
         if (array_key_exists($lang, $this->languages)) {
             throw new \LogicException("Support for language '$lang' already registered!");

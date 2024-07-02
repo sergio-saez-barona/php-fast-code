@@ -14,13 +14,13 @@ use ItiCps\Code\Facades\Buffer;
 
 class CCommentBlock extends Text
 {
-    private $docFormat = false;
-    private $lines = [];
+    private bool $docFormat;
+    private array $lines = [];
 
     /**
      * CCommentBlock constructor.
      *
-     * @param string|null $line
+     * @param string $line
      * @param bool $docFormat
      */
     public function __construct(string $line = "", bool $docFormat = false)
@@ -37,7 +37,7 @@ class CCommentBlock extends Text
      * @param string $line
      * @return $this
      */
-    public function addLine(string $line = "")
+    public function addLine(string $line = ""): static
     {
         $line = rtrim($line);
         if (strpos($line, "\n")) {
@@ -59,7 +59,7 @@ class CCommentBlock extends Text
         return $this->addLine($str);
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("/*" . (($this->docFormat) ? "*" : ""));
         foreach ($this->lines as $line) {

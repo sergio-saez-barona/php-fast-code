@@ -26,7 +26,7 @@ class PlantUmlClass extends TextBlock
         $this->hasBody = $functionDefinition;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("class {$this->name}", !$this->hasBody);
         if ($this->hasBody) {

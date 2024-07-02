@@ -14,7 +14,7 @@ use ItiCps\Code\Facades\Buffer;
 class CSentence extends Text
 {
     private string $sentence;
-    private string $comment = "";
+    private string $comment;
 
     /**
      * CSentence constructor.
@@ -23,8 +23,6 @@ class CSentence extends Text
      */
     public function __construct(string $sentence, string $comment = "")
     {
-        parent::__construct();
-
         $this->sentence = $sentence;
         $this->comment = $comment;
     }

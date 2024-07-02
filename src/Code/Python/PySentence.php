@@ -13,10 +13,8 @@ use ItiCps\Code\Facades\Buffer;
 
 class PySentence extends Text
 {
-    /** @var string $sentence */
-    private $sentence;
-    /** @var string $comment */
-    private $comment = "";
+    private string $sentence;
+    private string $comment;
 
     /**
      * PySentence constructor.
@@ -25,8 +23,6 @@ class PySentence extends Text
      */
     public function __construct(string $sentence, string $comment = "")
     {
-        parent::__construct();
-
         $this->sentence = $sentence;
         $this->comment = $comment;
     }
@@ -35,7 +31,7 @@ class PySentence extends Text
      * @param string $sentence
      * @return PySentence
      */
-    public function setSentence(string $sentence)
+    public function setSentence(string $sentence): static
     {
         $this->sentence = $sentence;
 
@@ -48,14 +44,14 @@ class PySentence extends Text
      * @param string $comment
      * @return PySentence
      */
-    public function setComment(string $comment)
+    public function setComment(string $comment): static
     {
         $this->comment = $comment;
 
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $commentStr = ($this->comment != "") ? " # {$this->comment}" : "";
         Buffer::put("{$this->sentence}{$commentStr}");

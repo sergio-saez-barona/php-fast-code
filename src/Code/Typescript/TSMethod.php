@@ -10,14 +10,14 @@ use ItiCps\Code\C\CParameter;
 
 class TSMethod extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to function body (only in function definition)"
     ];
 
-    protected $name;
-    protected $parameters = [];
-    protected $return = "void";
-    protected $prefix = "";
+    protected string $name;
+    protected array $parameters = [];
+    protected string $return = "void";
+    protected string $prefix = "";
 
     /**
      * TSMethod constructor.
@@ -34,7 +34,7 @@ class TSMethod extends TextBlock
      * @param string $return
      * @return TSMethod
      */
-    public function setReturn(string $return): TSMethod
+    public function setReturn(string $return): static
     {
         $this->return = $return;
 
@@ -45,7 +45,7 @@ class TSMethod extends TextBlock
      * @param string $prefix
      * @return TSMethod
      */
-    public function setPrefix(string $prefix): TSMethod
+    public function setPrefix(string $prefix): static
     {
         $this->prefix = $prefix;
 
@@ -56,7 +56,7 @@ class TSMethod extends TextBlock
     /**
      * @param string $name
      * @param string $type
-     * @return mixed
+     * @return TSParameter
      */
     public function addParameter(string $name, string $type): TSParameter
     {
@@ -66,7 +66,7 @@ class TSMethod extends TextBlock
         return $parameter;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if($this->prefix) {
             $prefixStr = "{$this->prefix} ";
@@ -95,7 +95,7 @@ class TSMethod extends TextBlock
     /**
      * @param bool $multiline
      */
-    protected function putParameters(bool $multiline = true)
+    protected function putParameters(bool $multiline = true): void
     {
         if (count($this->parameters) == 0) {
             return;

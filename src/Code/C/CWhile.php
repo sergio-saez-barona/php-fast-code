@@ -12,20 +12,20 @@ class CWhile extends TextBlock
         "<default>" => "Adds stuff to the loop body"
     ];
 
-    private $condition;
+    private Expression|string $condition;
 
     /**
      * CWhile constructor.
-     * @param $condition
+     * @param Expression|string $condition
      */
-    public function __construct($condition)
+    public function __construct(Expression|string $condition)
     {
         parent::__construct();
 
         $this->condition = $condition;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $condition = Expression::string($this->condition);
 

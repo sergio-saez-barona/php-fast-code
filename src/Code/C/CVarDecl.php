@@ -9,6 +9,7 @@
 namespace ItiCps\Code\C;
 
 use ItiCps\Code\Core\Expression;
+use ItiCps\Support\Facades\Log;
 
 class CVarDecl extends CSentence
 {
@@ -72,7 +73,7 @@ class CVarDecl extends CSentence
     public function dump(): void
     {
         if ($this->type == "") {
-            throw new \Exception("Variable '{$this->varname}' declaration has no type");
+            Log::critical("Variable '{$this->varname}' declaration has no type");
         }
 
         if (!is_null($this->value)) {

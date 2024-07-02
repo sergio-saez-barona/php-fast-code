@@ -13,8 +13,8 @@ class TextBlock extends Block
 {
     use HeaderFooterTrait;
 
-    private $conditionalHeader = false;
-    private $conditionalFooter = false;
+    private bool $conditionalHeader = false;
+    private bool $conditionalFooter = false;
 
     /**
      * TextBlock constructor.
@@ -44,7 +44,7 @@ class TextBlock extends Block
         $this->conditionalFooter = $conditionalFooter;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if (!$this->conditionalHeader || $this->hasContents()) {
             $this->dumpNode($this->header);

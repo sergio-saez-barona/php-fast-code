@@ -17,14 +17,14 @@ class TSDataType extends TextBlock
     private $constructor;
 
     /**
-     * @param TSDataTypeConstructor $constructor
+     * @param TSMethod $constructor
      */
-    public function setConstructor(TSDataTypeConstructor $constructor)
+    public function setConstructor(TSMethod $constructor): void
     {
         $this->constructor = $constructor;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("export class {$this->getName()} {");
 

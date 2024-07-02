@@ -15,16 +15,16 @@ use ItiCps\Code\Core\TextBlock;
 
 class PyClass extends TextBlock
 {
-    private $name = "";
-    private $superclass = "";
-    private $imports = [];
+    private string $name;
+    private string $superclass;
+    private array $imports = [];
 
     /**
      * PyClass constructor.
      * @param string $name
      * @param string $superclass
      */
-    public function __construct($name, string $superclass = "")
+    public function __construct(string $name, string $superclass = "")
     {
         parent::__construct();
 
@@ -52,7 +52,7 @@ class PyClass extends TextBlock
      * @param string $superclass
      * @return PyClass
      */
-    public function setSuperclass($superclass)
+    public function setSuperclass(string $superclass): static
     {
         $this->superclass = $superclass;
         return $this;
@@ -60,15 +60,13 @@ class PyClass extends TextBlock
 
      /**
      * @param string $classname
-     * @return PyClass
      */
-    public function addImport($classname)
+    public function addImport(string $classname): void
     {
         $this->imports[$classname] = $classname;
-        return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("class {$this->name}", false);
         if ($this->superclass != "") {

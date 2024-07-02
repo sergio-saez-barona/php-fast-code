@@ -13,7 +13,7 @@ use ItiCps\Code\Facades\Buffer;
 
 class PyCommentLine extends Text
 {
-    private $line;
+    private string $line;
     /**
      * @var bool
      */
@@ -30,7 +30,7 @@ class PyCommentLine extends Text
         $this->bottomEmptyLine = $bottomEmptyLine;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::put("# {$this->line}");
         if ($this->bottomEmptyLine) {

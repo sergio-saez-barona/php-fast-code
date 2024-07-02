@@ -11,10 +11,10 @@ use ItiCps\Code\Core\TextBlock;
 
 abstract class CFile extends File
 {
-    public static $sections = [];
-    private $brief;
-    private $allowDate;
-    private $allowNote;
+    public static array $sections = [];
+    private string $brief;
+    private bool $allowDate;
+    private bool $allowNote;
 
     use CodeHeaderTrait;
 
@@ -62,14 +62,13 @@ abstract class CFile extends File
         return $this->allowNote;
     }
 
-
     protected function addSections(): void
     {
         foreach (static::$sections as $id => $label) {
             /** @var TextBlock $section */
             $section = $this->addTextBlock()->as($id, $label);
 
-            if ($label != "") {
+            if (!empty($label)) {
                 $section->getHeader()->addCommentLineSep($label, 80);
                 $section->setConditionalHeader(true);
             }
@@ -79,7 +78,7 @@ abstract class CFile extends File
         }
     }
 
-    protected function addFooter()
+    protected function addFooter(): void
     {
         $this->getFooter()->addNewLine();
     }

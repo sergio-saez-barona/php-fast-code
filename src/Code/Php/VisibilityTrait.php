@@ -9,6 +9,8 @@
 namespace ItiCps\Code\Php;
 
 
+use ItiCps\Support\Facades\Log;
+
 trait VisibilityTrait
 {
     private string $visibility = "";
@@ -21,12 +23,11 @@ trait VisibilityTrait
     /**
      * @param string $visibility
      * @return static
-     * @throws \Exception
      */
     public function setVisibility(string $visibility): static
     {
         if (!$this->checkVisibility($visibility)) {
-            throw new \Exception("Invalid visibility '$visibility' for member '{$this->getName()}'");
+            Log::critical("Invalid visibility '$visibility' for member '{$this->getName()}'");
         }
 
         $this->visibility = $visibility;

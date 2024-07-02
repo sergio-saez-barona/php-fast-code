@@ -9,18 +9,18 @@ use ItiCps\Code\C\CFunction;
 
 class CppMethod extends CFunction
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to method body (only in method definition)"
     ];
 
-    private $suffix;
+    private string $suffix;
 
     /**
      * CFunction constructor.
-     * @param $name
+     * @param string $name
      * @param bool $functionDefinition
      */
-    public function __construct($name, $functionDefinition = false)
+    public function __construct(string $name, bool $functionDefinition = false)
     {
         parent::__construct($name, $functionDefinition);
     }
@@ -29,7 +29,7 @@ class CppMethod extends CFunction
      * @param string $suffix
      * @return CFunction
      */
-    public function setSuffix($suffix): CFunction
+    public function setSuffix(string $suffix): CFunction
     {
         $this->suffix = $suffix;
 
@@ -39,9 +39,9 @@ class CppMethod extends CFunction
      /**
      * @param bool $multiline
      */
-    protected function putParameters($multiline = true)
+    protected function putParameters(bool $multiline = true): void
     {
-        if (count($this->parameters) == 0) {
+        if (empty($this->parameters)) {
             return;
         }
 
@@ -60,7 +60,7 @@ class CppMethod extends CFunction
         }
     }
 
-    public function dump()
+    public function dump(): void
     {
         if($this->return) {
             $signature = "{$this->return} {$this->name} (";

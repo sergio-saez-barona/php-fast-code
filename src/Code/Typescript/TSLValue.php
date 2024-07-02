@@ -13,8 +13,8 @@ use ItiCps\Code\Core\Node;
 
 class TSLValue extends TSSentence
 {
-    private $varname = "";
-    private $expression = "";
+    private string $name;
+    private mixed $expression;
 
     /**
      * TSLValue constructor.
@@ -25,7 +25,7 @@ class TSLValue extends TSSentence
     {
         parent::__construct("");
 
-        $this->varname = $name;
+        $this->name = $name;
         $this->expression = $expression;
     }
 
@@ -34,17 +34,17 @@ class TSLValue extends TSSentence
      *
      * @return $this
      */
-    public function setExpression($expression)
+    public function setExpression($expression): static
     {
         $this->expression = $expression;
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
-        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+        $expression = Expression::string($this->expression);
         
-        $this->setSentence("{$this->varname} = {$expression}");
+        $this->setSentence("{$this->name} = {$expression}");
     
         parent::dump();
     }

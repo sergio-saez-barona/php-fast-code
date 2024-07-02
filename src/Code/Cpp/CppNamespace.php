@@ -8,24 +8,24 @@ use ItiCps\Code\Facades\Buffer;
 
 class CppNamespace extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the namespace body"
     ];
 
-    private $name;
+    private string $name;
 
     /**
      * CppNamespace constructor.
-     * @param $name
+     * @param string $name
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         parent::__construct();
 
         $this->name = $name;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $name = Expression::string($this->name);
 

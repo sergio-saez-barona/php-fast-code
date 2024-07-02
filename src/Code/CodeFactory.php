@@ -4,19 +4,20 @@ namespace ItiCps\Code;
 
 use ItiCps\Code\Contracts\CodeFactoryInterface;
 use ItiCps\Code\Core\Node;
+use ItiCps\Support\Facades\Log;
 use ItiCps\Utilities\Str;
 
 class CodeFactory implements CodeFactoryInterface
 {
-    private $lang;
-    private $repository = [];
+    private string $lang;
+    private array $repository;
 
     /**
      * CodeFactory constructor.
-     * @param $lang
+     * @param string $lang
      * @param array $repository
      */
-    public function __construct($lang, array $repository)
+    public function __construct(string $lang, array $repository)
     {
         $this->lang = $lang;
         $this->repository = $repository;
@@ -30,12 +31,13 @@ class CodeFactory implements CodeFactoryInterface
         return $this->lang;
     }
 
-    public function addConstruct(string $name, string $className)
+    public function addConstruct(string $name, string $className): void
     {
         $this->repository[$name] = $className;
     }
 
-    public function getConstructs(): array {
+    public function getConstructs(): array
+    {
         return $this->repository;
     }
 
@@ -56,9 +58,7 @@ class CodeFactory implements CodeFactoryInterface
     /**
      * @param $methodName
      * @param $arguments
-     * @return Node|mixed|null
-     *
-     * @throws \Exception
+     * @return Node|null
      */
     public function __call($methodName, $arguments)
     {
@@ -71,7 +71,8 @@ class CodeFactory implements CodeFactoryInterface
                 return $this->create($name, ...$arguments);
                 break;
             default:
-                throw new \LogicException("Unexpected method '$name' on '" . __CLASS__ . "'");
+                Log::critical("Unexpected method '$name' on '" . get_class($this) . "'");
+                exit();
         }
     }
 }

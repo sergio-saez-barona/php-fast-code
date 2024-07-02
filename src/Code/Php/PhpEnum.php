@@ -34,7 +34,7 @@ class PhpEnum extends TextBlock
     /**
      * PhpClass constructor.
      * @param string $name
-     * @param string $superclass
+     * @param string $scalarType
      */
     public function __construct(string $name, string $scalarType = "")
     {

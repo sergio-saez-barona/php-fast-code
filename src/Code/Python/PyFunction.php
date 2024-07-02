@@ -14,30 +14,32 @@ use ItiCps\Code\Facades\CodeFactory;
 
 class PyFunction extends TextBlock
 {
-    private $name;
-    private $parameters = [];
-    protected $decorators = [];
+    private string $name;
+    private array $parameters = [];
+    protected array $decorators = [];
 
     /**
      * PyFunction constructor.
-     * @param $name
+     * @param string $name
      */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         parent::__construct();
 
         $this->name = $name;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
-    public function addParameter($name, $value = "")
+    /**
+     * @param string $name
+     * @param string $value
+     * @return PyParameter
+     */
+    public function addParameter(string $name, string $value = ""): PyParameter
     {
         $parameter = new PyParameter($name, $value);
         $this->parameters[] = $parameter;
@@ -45,7 +47,7 @@ class PyFunction extends TextBlock
         return $parameter;
     }
 
-    protected function putParameters()
+    protected function putParameters(): void
     {
         $hasSelfParameter = true;
         if (count($this->decorators) > 0) {
@@ -72,16 +74,14 @@ class PyFunction extends TextBlock
 
      /**
      * @param string $decorator
-     * @return PyFunction
      */
-    public function addDecorator($decorator): PyFunction
+    public function addDecorator(string $decorator): void
     {
         $this->decorators[$decorator] = $decorator;
-        return $this;
     }
 
 
-    public function dump()
+    public function dump(): void
     {
         if (count($this->decorators) > 0) {
             foreach ($this->decorators as $decorator) {

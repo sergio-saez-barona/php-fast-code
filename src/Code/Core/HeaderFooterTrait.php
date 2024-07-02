@@ -10,11 +10,8 @@ namespace ItiCps\Code\Core;
 
 trait HeaderFooterTrait
 {
-    /** @var TextBlock $header */
-    private $header = null;
-
-    /** @var TextBlock $footer */
-    private $footer = null;
+    private ?TextBlock $header = null;
+    private ?TextBlock $footer = null;
 
     /**
      * @return TextBlock
@@ -41,10 +38,10 @@ trait HeaderFooterTrait
     /**
      * Sets a TextBlock to be used as the header
      *
-     * @param string $type
+     * @param TextBlock $header
      * @return HeaderFooterTrait
      */
-    public function setHeader(TextBlock $header)
+    public function setHeader(TextBlock $header): static
     {
         $this->header = $header;
         return $this;
@@ -53,10 +50,10 @@ trait HeaderFooterTrait
     /**
      * Sets a TextBlock to be used as the footer
      *
-     * @param string $type
+     * @param TextBlock $footer
      * @return HeaderFooterTrait
      */
-    public function setFooter(TextBlock $footer)
+    public function setFooter(TextBlock $footer): static
     {
         $this->footer = $footer;
         return $this;

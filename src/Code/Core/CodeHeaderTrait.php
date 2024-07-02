@@ -7,7 +7,7 @@ use ItiCps\Support\Facades\Config;
 
 trait CodeHeaderTrait
 {
-    protected function addHeader()
+    protected function addHeader(): void
     {
         $header = $this->getHeader();
 

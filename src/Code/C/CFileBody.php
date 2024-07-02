@@ -1,16 +1,12 @@
 <?php
 
-
 namespace ItiCps\Code\C;
 
-
-use ItiCps\Code\Facades\CodeFactory;
-use ItiCps\Code\Facades\Buffer;
 use ItiCps\Utilities\Str;
 
 class CFileBody extends CFile
 {
-    public static $sections = [
+    public static array $sections = [
         "includes" => "Includes",
         "global-vars" => "Global Variables",
         "local-vars" => "Local Variables",
@@ -25,7 +21,7 @@ class CFileBody extends CFile
         parent::__construct($name, $extension, $brief, $allowDate, $allowNote);
     }
 
-    protected function addHeader()
+    protected function addHeader(): void
     {
         parent::addHeader();
 

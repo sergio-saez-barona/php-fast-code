@@ -10,37 +10,30 @@ namespace ItiCps\Code\C;
 
 use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
+use ItiCps\Support\Facades\Log;
 
 class CStructDecl extends Text
 {
-    protected $varname = "";
-    protected $type = "";
-    protected $values = [];
+    protected string $name = "";
+    protected string $type = "";
+    protected array $values = [];
 
     /**
      * CStructDecl constructor.
-     * @param string $varname
+     * @param string $name
      * @param string $type
      */
-    public function __construct($varname, $type = "")
+    public function __construct(string $name, string $type = "")
     {
-        parent::__construct();
-
-        $this->varname = $varname;
+        $this->name = $name;
         $this->type = $type;
     }
 
-    /**
-     * @return string
-     */
-    public function getVarname(): string
+    public function getName(): string
     {
-        return $this->varname;
+        return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;
@@ -50,7 +43,7 @@ class CStructDecl extends Text
      * @param string $type
      * @return CStructDecl
      */
-    public function setType(string $type): CStructDecl
+    public function setType(string $type): static
     {
         $this->type = $type;
 
@@ -59,22 +52,19 @@ class CStructDecl extends Text
 
      /**
      * @param string $value
-     * @return CStructDecl
      */
-    public function addValue($value): CStructDecl
+    public function addValue($value): void
     {
         $this->values[] = $value;
-
-        return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         if ($this->type == "") {
-            throw new \Exception("Struct '{$this->varname}' declaration has no type");
+            Log::critical("Struct '{$this->name}' declaration has no type");
         }
 
-        Buffer::put("{$this->type} {$this->varname} = {");
+        Buffer::put("{$this->type} {$this->name} = {");
         Buffer::tab();
 
         $len = count($this->values);

@@ -2,8 +2,6 @@
 
 namespace ItiCps\Code\Core;
 
-use ItiCps\Utilities\Str;
-
 abstract class Node
 {
     protected string $nodeName = "";

@@ -12,21 +12,21 @@ use ItiCps\Code\Facades\Buffer;
  */
 class CppForEach extends TextBlock
 {
-    public static $sections = [
+    public static array $sections = [
         "<default>" => "Adds stuff to the loop body"
     ];
 
-    private $arrayName;
-    private $arrayType;
-    private $elementName;
+    private Expression|string $arrayName;
+    private Expression|string $arrayType;
+    private Expression|string $elementName;
 
     /**
      * CppForEach constructor.
-     * @param $arrayName
-     * @param $arrayType
-     * @param $elementName
+     * @param Expression|string $arrayName
+     * @param Expression|string $arrayType
+     * @param Expression|string $elementName
      */
-    public function __construct($arrayName, $arrayType, $elementName)
+    public function __construct(Expression|string  $arrayName, Expression|string  $arrayType, Expression|string  $elementName)
     {
         parent::__construct();
 
@@ -35,7 +35,7 @@ class CppForEach extends TextBlock
         $this->elementName = $elementName;
     }
 
-    public function dump()
+    public function dump(): void
     {
         $arrayName = Expression::string($this->arrayName);
         $arrayType = Expression::string($this->arrayType);

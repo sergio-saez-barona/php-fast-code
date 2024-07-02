@@ -8,12 +8,8 @@ use ItiCps\Code\Facades\Buffer;
 class TSCase extends TextBlock
 {
 
-    /** @var array $labels */
-    private $labels = [];
-    /**
-     * @var bool
-     */
-    private $breakRequired;
+    private array $labels = [];
+    private bool $breakRequired;
 
     /**
      * TSCase constructor.
@@ -34,7 +30,7 @@ class TSCase extends TextBlock
      * @param string $label
      * @return TSCase
      */
-    public function addLabel(string $label): TSCase
+    public function addLabel(string $label): static
     {
         $this->labels[] = $label;
 
@@ -47,14 +43,14 @@ class TSCase extends TextBlock
      * @param bool $breakRequired
      * @return TSCase
      */
-    public function setBreakRequired(bool $breakRequired = true): TSCase
+    public function setBreakRequired(bool $breakRequired = true): static
     {
         $this->breakRequired = $breakRequired;
 
         return $this;
     }
 
-    public function dump()
+    public function dump(): void
     {
         Buffer::untab();
         foreach ($this->labels as $label) {
