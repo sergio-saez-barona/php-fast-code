@@ -33,6 +33,12 @@ class PhpMember extends Text
         return $this->name;
     }
 
+    public function setValue(string|Expression $value): static
+    {
+        $this->value = $value;
+        return $this;
+    }
+
     public function dump(): void
     {
         // Visibility, if any
