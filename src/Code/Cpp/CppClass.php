@@ -15,8 +15,8 @@ use ItiCps\Code\Facades\CodeFactory;
 class CppClass extends TextBlock
 {
 
-    private string $name = "";
-    private array $superclasses = [];
+    private string $name;
+    private array $superclasses;
     private bool $abstract = false;
 
     /**

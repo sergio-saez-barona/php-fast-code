@@ -13,7 +13,7 @@ class CppMethod extends CFunction
         "<default>" => "Adds stuff to method body (only in method definition)"
     ];
 
-    private string $suffix;
+    private string $suffix = "";
 
     /**
      * CFunction constructor.
@@ -36,7 +36,7 @@ class CppMethod extends CFunction
         return $this;
     }
 
-     /**
+    /**
      * @param bool $multiline
      */
     protected function putParameters(bool $multiline = true): void
@@ -62,20 +62,18 @@ class CppMethod extends CFunction
 
     public function dump(): void
     {
-        if($this->return) {
+        if ($this->return) {
             $signature = "{$this->return} {$this->name} (";
-        }
-        else {
+        } else {
             $signature = "{$this->name} (";
         }
 
         Buffer::put($signature, (count($this->parameters) > 0 && $this->hasBody));
-        
+
         $this->putParameters($this->hasBody);
-        if($this->suffix) {
+        if ($this->suffix) {
             Buffer::put(") {$this->suffix}", false);
-        }
-        else {
+        } else {
             Buffer::put(")", false);
         }
 
