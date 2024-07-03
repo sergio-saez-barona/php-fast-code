@@ -19,9 +19,9 @@ class PhpMember extends Text
 
     private string $name;
     private string $type;
-    private string|Expression $value;
+    private Expression|string $value;
 
-    public function __construct(string $name, string $type = "", string|Expression $value = "")
+    public function __construct(string $name, string $type = "", Expression|string $value = "")
     {
         $this->name = $name;
         $this->type = $type;
@@ -33,7 +33,7 @@ class PhpMember extends Text
         return $this->name;
     }
 
-    public function setValue(string|Expression $value): static
+    public function setValue(Expression|string $value): static
     {
         $this->value = $value;
         return $this;

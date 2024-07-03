@@ -21,10 +21,10 @@ class PhpForEach extends TextBlock
 
     /**
      * PhpForEach constructor.
-     * @param string|Expression $arrayName
-     * @param string|Expression $elementName
+     * @param Expression|string $arrayName
+     * @param Expression|string $elementName
      */
-    public function __construct(string|Expression $arrayName, string|Expression $elementName)
+    public function __construct(Expression|string $arrayName, Expression|string $elementName)
     {
         parent::__construct();
 

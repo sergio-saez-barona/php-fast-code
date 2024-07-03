@@ -21,9 +21,9 @@ class PhpTry extends TextBlock
 
     /**
      * PhpTry constructor.
-     * @param string|Expression $catchCondition
+     * @param Expression|string $catchCondition
      */
-    public function __construct(string|Expression $catchCondition)
+    public function __construct(Expression|string $catchCondition)
     {
         parent::__construct();
 

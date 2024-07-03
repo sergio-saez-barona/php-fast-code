@@ -52,7 +52,6 @@ class TSMethod extends TextBlock
         return $this;
     }
 
-
     /**
      * @param string $name
      * @param string $type
