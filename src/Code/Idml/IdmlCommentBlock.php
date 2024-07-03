@@ -1,0 +1,60 @@
+<?php
+
+
+namespace ItiCps\Code\Idml;
+
+
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
+
+class IdmlCommentBlock extends Text
+{
+    protected array $lines = [];
+
+    /**
+     * IdmlCommentBlock constructor.
+     *
+     * @param string $line
+     */
+    public function __construct(string $line = "")
+    {
+        if ($line) {
+            $this->addLine($line);
+        }
+    }
+
+    /**
+     * Adds a new text line to the comment block
+     * @param string $line
+     */
+    public function addLine(string $line = ""): void
+    {
+        $line = rtrim($line);
+        if (strpos($line, "\n")) {
+            $this->lines = $this->lines + explode("\n", $line);
+        } else {
+            $this->lines[] = $line;
+        }
+    }
+
+    /**
+     * Adds a new text line to the comment block
+     * @param string $str
+     */
+    public function addString(string $str): void
+    {
+        $this->addLine($str);
+    }
+
+    public function dump(): void
+    {
+        Buffer::put("#");
+        foreach ($this->lines as $line) {
+            $line = rtrim($line);
+            Buffer::put("# {$line}");
+        }
+        Buffer::put("#");
+    }
+
+}

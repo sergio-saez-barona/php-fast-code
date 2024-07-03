@@ -1,0 +1,39 @@
+<?php
+
+namespace ItiCps\Code\Idml;
+
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Support\Facades\Log;
+
+class IdmlInclude extends Text
+{
+    private string $filename;
+    private array $languages = [];
+
+    /**
+     * IdmlImport constructor.
+     * @param string $filename
+     */
+    public function __construct(string $filename)
+    {
+        $this->filename = $filename;
+    }
+
+    public function addLang(string $lang): void
+    {
+        if (isset($this->languages[$lang])) {
+            Log::critical("Lang '$lang' already allowed for '{$this->filename}'");
+        }
+        $this->languages[$lang] = $lang;
+    }
+
+    public function dump(): void
+    {
+        Buffer::put("include \"{$this->filename}\"", false);
+        if (!empty($this->languages)) {
+            Buffer::put(' when "' . implode('", "', $this->languages) . '"', false);
+        }
+        Buffer::emptyline();
+    }
+}

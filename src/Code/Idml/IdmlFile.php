@@ -1,0 +1,61 @@
+<?php
+
+namespace ItiCps\Code\Idml;
+
+use ItiCps\Code\Core\CodeHeaderTrait;
+use ItiCps\Code\Core\File;
+use ItiCps\Code\Core\NewLine;
+use ItiCps\Code\Core\TextBlock;
+
+class IdmlFile extends File
+{
+    use CodeHeaderTrait;
+
+    private string $brief;
+
+    public static array $sections = [
+        "imports" => [IdmlImport::class, NewLine::class],
+        "extensions" => [IdmlExtension::class],
+        "module" => [IdmlModule::class]
+    ];
+
+    /**
+     * IdmlFile constructor.
+     * @param string $name
+     * @param string $extension
+     * @param string $brief
+     */
+    public function __construct(string $name, string $extension = "idml", string $brief = "")
+    {
+        parent::__construct($name, $extension);
+
+        $this->brief = $brief;
+
+        $this->addHeader();
+        $this->addSections();
+        $this->addFooter();
+    }
+
+    protected function addSections(): void
+    {
+        foreach (static::$sections as $id => $allowedClasses) {
+            /** @var TextBlock $section */
+            $section = $this->addTextBlock()->as($id);
+
+            $section->allow(...$allowedClasses);
+
+            $section->setConditionalFooter(true);
+        }
+    }
+
+    protected function addFooter(): void
+    {
+        // $this->getFooter()->addNewLine();
+    }
+
+    private function getBrief(): string
+    {
+        return $this->brief;
+    }
+
+}
