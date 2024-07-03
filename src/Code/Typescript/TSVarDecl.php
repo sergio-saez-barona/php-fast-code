@@ -13,9 +13,9 @@ use ItiCps\Support\Facades\Log;
 
 class TSVarDecl extends TSSentence
 {
-    private string $name = "";
-    private string $type = "";
-    private Expression|string  $value = "";
+    private string $name;
+    private string $type;
+    private Expression|string  $value;
 
     /**
      * TSVarDecl constructor.
@@ -77,8 +77,8 @@ class TSVarDecl extends TSSentence
             Log::critical("Variable '{$this->name}' declaration has no type");
         }
 
-        if (!is_null($this->value)) {
-            $value = Expression::string($this->value);
+        $value = Expression::string($this->value);
+        if (!empty($value)) {
             $this->setSentence("{$this->name}: {$this->type} = {$value}");
         } else {
             $this->setSentence("{$this->name}: {$this->type}");
