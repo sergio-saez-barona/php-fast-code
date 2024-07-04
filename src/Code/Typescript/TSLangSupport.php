@@ -31,6 +31,8 @@ class TSLangSupport
         "l-value" => \ItiCps\Code\Typescript\TSLValue::class,
         "sentence" => \ItiCps\Code\Typescript\TSSentence::class,
 
+        "member" => \ItiCps\Code\Typescript\TSMember::class,
+
         "method" => \ItiCps\Code\Typescript\TSMethod::class,
         "parameter" => \ItiCps\Code\Typescript\TSParameter::class,
 

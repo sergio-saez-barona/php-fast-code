@@ -21,10 +21,10 @@ class TSVarDecl extends TSSentence
      * TSVarDecl constructor.
      * @param string $name
      * @param string $type
-     * @param Expression|string  $value
+     * @param Expression|string $value
      * @param string $comment
      */
-    public function __construct(string $name, string $type = "", Expression|string $value = null, string $comment = "")
+    public function __construct(string $name, string $type = "", Expression|string $value = "", string $comment = "")
     {
         parent::__construct("", $comment);
 

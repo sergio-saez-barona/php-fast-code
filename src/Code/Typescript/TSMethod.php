@@ -88,7 +88,8 @@ class TSMethod extends TextBlock
         parent::dump();
 
         Buffer::untab();
-        Buffer::put("} /* end {$this->name} */");
+        Buffer::put("}");
+        Buffer::emptyline();
     }
 
     /**
