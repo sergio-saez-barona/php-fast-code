@@ -9,10 +9,12 @@
 namespace ItiCps\Code\Typescript;
 
 use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Facades\Buffer;
 use ItiCps\Support\Facades\Log;
 
 class TSVarDecl extends TSSentence
 {
+    private string $prefix = "let";
     private string $name;
     private string $type;
     private Expression|string  $value;
@@ -49,6 +51,12 @@ class TSVarDecl extends TSSentence
         return $this->type;
     }
 
+    public function setPrefix(string $prefix): TSVarDecl
+    {
+        $this->prefix = $prefix;
+        return $this;
+    }
+
     /**
      * @param string $type
      * @return TSVarDecl
@@ -77,6 +85,9 @@ class TSVarDecl extends TSSentence
             Log::critical("Variable '{$this->name}' declaration has no type");
         }
 
+        if (!empty($this->prefix)) {
+            Buffer::put("{$this->prefix} ", false);
+        }
         $value = Expression::string($this->value);
         if (!empty($value)) {
             $this->setSentence("{$this->name}: {$this->type} = {$value}");

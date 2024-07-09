@@ -35,6 +35,7 @@ class TSLangSupport
 
         "method" => \ItiCps\Code\Typescript\TSMethod::class,
         "parameter" => \ItiCps\Code\Typescript\TSParameter::class,
+        "chain" => \ItiCps\Code\Typescript\TSChain::class,
 
         "import" => \ItiCps\Code\Typescript\TSImport::class,
 

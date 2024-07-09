@@ -30,7 +30,7 @@ class TSImport extends Text
 
     public function dump(): void
     {
-        Buffer::put("import {{$this->name}} from '{$this->path}';");
+        Buffer::put("import { {$this->name} } from '{$this->path}';");
     }
 
 
