@@ -14,6 +14,7 @@ use ItiCps\Code\Facades\Buffer;
 class TSClass extends TextBlock
 {
     private string $name = "";
+    private bool $exported = true;
     private bool $abstract = false;
     private string $parentClass = "";
     /**
@@ -37,14 +38,15 @@ class TSClass extends TextBlock
         return $this->name;
     }
 
-    public function isAbstract(): bool
-    {
-        return $this->abstract;
-    }
-
     public function setAbstract(bool $abstract): static
     {
         $this->abstract = $abstract;
+        return $this;
+    }
+
+    public function setExported(bool $exported): TSClass
+    {
+        $this->exported = $exported;
         return $this;
     }
 
@@ -60,15 +62,22 @@ class TSClass extends TextBlock
 
     public function dump(): void
     {
-        $extends= "";
-        if ($this->parentClass) {
-            $extends = " extends {$this->parentClass}";
+        $export = "";
+        if ($this->exported) {
+            $export = "export ";
         }
+
         $abstract = "";
         if ($this->abstract) {
             $abstract = "abstract ";
         }
-        Buffer::put("export {$abstract}class {$this->getName()}$extends {");
+
+        $extends= "";
+        if ($this->parentClass) {
+            $extends = " extends {$this->parentClass}";
+        }
+
+        Buffer::put("{$export}{$abstract}class {$this->getName()}$extends {");
         Buffer::tab();
 
         parent::dump();

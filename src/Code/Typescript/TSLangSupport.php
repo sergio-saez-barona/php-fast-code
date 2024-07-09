@@ -17,6 +17,7 @@ class TSLangSupport
         "comment-block" => \ItiCps\Code\Typescript\TSCommentBlock::class,
 
         "class" => \ItiCps\Code\Typescript\TSClass::class,
+        "type" => \ItiCps\Code\Typescript\TSType::class,
         "data-type" => \ItiCps\Code\Typescript\TSDataType::class,
         "enum" => \ItiCps\Code\Typescript\TSEnum::class,
 
