@@ -13,6 +13,7 @@ class TSMember extends Text
     private string $name;
     private string $type;
     private Expression|string  $value;
+    private string $comment;
 
     /**
      * TSVarDecl constructor.
@@ -26,6 +27,7 @@ class TSMember extends Text
         $this->name = $name;
         $this->type = $type;
         $this->value = $value;
+        $this->comment = $comment;
     }
 
     /**
@@ -77,7 +79,8 @@ class TSMember extends Text
            Buffer::put(" = {$value}", false);
         }
 
-        Buffer::put(";");
+        $commentStr = (!empty($this->comment)) ? " // {$this->comment}" : "";
+        Buffer::put(";{$commentStr}");
     }
 
 }
