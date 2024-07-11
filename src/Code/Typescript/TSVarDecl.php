@@ -43,14 +43,6 @@ class TSVarDecl extends TSSentence
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
-    public function getType(): string
-    {
-        return $this->type;
-    }
-
     public function setPrefix(string $prefix): TSVarDecl
     {
         $this->prefix = $prefix;
