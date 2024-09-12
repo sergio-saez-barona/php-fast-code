@@ -27,9 +27,10 @@ trait PlaceHolderTrait
 
     /**
      * @param string $name
-     * @return Block
+     * @param bool $ignoreError
+     * @return Block|null
      */
-    public function getPlace(string $name): Block
+    public function getPlace(string $name, bool $ignoreError = false): ?Block
     {
         if (isset($this->places[$name])) {
             return $this->places[$name];
@@ -37,11 +38,14 @@ trait PlaceHolderTrait
             $path = explode(".", $name, 2);
 
             // Hierarchical place name
-            return $this->getPlace($path[0])->getPlace($path[1]);
+            return $this->getPlace($path[0], $ignoreError)?->getPlace($path[1], $ignoreError);
+        } elseif ($ignoreError) {
+            return null;
         } else {
             Log::critical("Invalid node with name '$name'");
-            exit();
         }
+
+        return null;
     }
 
     /**
