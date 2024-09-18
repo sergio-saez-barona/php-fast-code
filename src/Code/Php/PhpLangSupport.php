@@ -30,8 +30,8 @@ class PhpLangSupport
         "member" => \ItiCps\Code\Php\PhpMember::class,
         "method" => \ItiCps\Code\Php\PhpMethod::class,
 
-        "c-file" => false, // Discard c-file construct from C Language
-        "h-file" => false, // Discard h-file construct from C Language
+        "cfile" => false, // Discard c-file construct from C Language
+        "hfile" => false, // Discard h-file construct from C Language
     ];
 
     public function __construct()

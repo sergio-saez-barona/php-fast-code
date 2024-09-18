@@ -29,7 +29,7 @@ class TSLangSupport
         "for-each" => \ItiCps\Code\Typescript\TSForEach::class,
 
         "var-decl" => \ItiCps\Code\Typescript\TSVarDecl::class,
-        "l-value" => \ItiCps\Code\Typescript\TSLValue::class,
+        "lvalue" => \ItiCps\Code\Typescript\TSLValue::class,
         "sentence" => \ItiCps\Code\Typescript\TSSentence::class,
 
         "member" => \ItiCps\Code\Typescript\TSMember::class,

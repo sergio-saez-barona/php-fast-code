@@ -23,7 +23,7 @@ class PyLangSupport
 
         "class" => \ItiCps\Code\Python\PyClass::class,
         "dictionary" => \ItiCps\Code\Python\PyDictionary::class,
-        "l-value" => \ItiCps\Code\Python\PyLValue::class,
+        "lvalue" => \ItiCps\Code\Python\PyLValue::class,
         "sentence" => \ItiCps\Code\Python\PySentence::class,
 
         "function" => \ItiCps\Code\Python\PyFunction::class,

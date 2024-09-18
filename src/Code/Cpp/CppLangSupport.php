@@ -22,7 +22,7 @@ class CppLangSupport
 
         "try" => \ItiCps\Code\Cpp\CppTry::class,
 
-        "h-file" => \ItiCps\Code\C\CFileSpec::class,
+        "hfile" => \ItiCps\Code\C\CFileSpec::class,
     ];
 
     public function __construct()

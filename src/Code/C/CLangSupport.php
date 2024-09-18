@@ -26,15 +26,15 @@ class CLangSupport
 
         "var-decl" => \ItiCps\Code\C\CVarDecl::class,
         "struct-decl" => \ItiCps\Code\C\CStructDecl::class,
-        "l-value" => \ItiCps\Code\C\CLValue::class,
+        "lvalue" => \ItiCps\Code\C\CLValue::class,
         "sentence" => \ItiCps\Code\C\CSentence::class,
 
         "code-block" => \ItiCps\Code\C\CCodeBlock::class,
         "function" => \ItiCps\Code\C\CFunction::class,
         "parameter" => \ItiCps\Code\C\CParameter::class,
 
-        "c-file" => \ItiCps\Code\C\CFileBody::class,
-        "h-file" => \ItiCps\Code\C\CFileSpec::class,
+        "cfile" => \ItiCps\Code\C\CFileBody::class,
+        "hfile" => \ItiCps\Code\C\CFileSpec::class,
     ];
 
     public function __construct()
