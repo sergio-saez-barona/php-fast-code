@@ -33,9 +33,13 @@ class Block extends Node implements PlaceHolderInterface
             if (get_class($node) == Block::class) {
                 // Block is only a container,
                 //   so check if the contents are allowed
+                /** @var Node $child */
                 foreach ($node->getContents() as $child) {
                     $allowed = $node->isAllowed($child, $allowedClasses);
-                    if (!$allowed) break;
+                    if (!$allowed) {
+                        Log::error("Child node of type '{$child->getNodeClassName()}' is not allowed!");
+                        break;
+                    }
                 }
             } else {
                 // Check if this node is allowed
