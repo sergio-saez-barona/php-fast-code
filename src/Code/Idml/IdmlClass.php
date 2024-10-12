@@ -16,7 +16,7 @@ class IdmlClass extends IdmlModelElement
         parent::__construct($name);
         $this->parentClass = $parentElement;
 
-        $this->allow(IdmlCommentLine::class, NewLine::class,
+        $this->allow(IdmlCommentLine::class, IdmlCommentBlock::class, NewLine::class,
             IdmlAttributeMember::class, IdmlReferenceMember::class,
             IdmlOperationMember::class, IdmlMemberInitialization::class);
     }
