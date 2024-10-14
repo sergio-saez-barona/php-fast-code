@@ -18,6 +18,7 @@ class IdmlLangSupport
 
         "file" => IdmlFile::class,
         "package" => IdmlPackage::class,
+        "subpackage" => IdmlSubpackage::class,
 
         "class" => IdmlClass::class,
         "enum" => IdmlEnum::class,
