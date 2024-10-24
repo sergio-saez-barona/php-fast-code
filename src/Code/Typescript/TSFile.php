@@ -9,8 +9,8 @@ use ItiCps\Code\Facades\Buffer;
 class TSFile extends File
 {
     public static array $sections = [
-        "imports" => "Imports",
-        "types" => "Types",
+        "imports" => "",
+        "types" => "",
         "code" => "", // Without header
     ];
 
