@@ -14,6 +14,7 @@ class TSFor extends TextBlock
 
     private Expression|string $arrayName;
     private Expression|string $elementName;
+    private bool $useIn = false;
 
     /**
      * TSFor constructor.
@@ -28,12 +29,22 @@ class TSFor extends TextBlock
         $this->elementName = $elementName;
     }
 
+    public function setUseIn(bool $useIn): TSFor
+    {
+        $this->useIn = $useIn;
+        return $this;
+    }
+
     public function dump(): void
     {
         $arrayName = Expression::string($this->arrayName);
         $elementName = Expression::string($this->elementName);
 
-        Buffer::put("for ({$elementName} of {$arrayName}) {");
+        if ($this->useIn) {
+            Buffer::put("for (const {$elementName} in {$arrayName}) {");
+        } else {
+            Buffer::put("for ({$elementName} of {$arrayName}) {");
+        }
         Buffer::tab();
 
         parent::dump();
