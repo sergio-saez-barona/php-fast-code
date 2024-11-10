@@ -17,6 +17,8 @@ class PhpClass extends TextBlock
     private string $name;
     private string $superclass;
     private bool $abstract = false;
+    private bool $final = false;
+
     /**
      * For Traits
      * @var string[]
@@ -86,6 +88,17 @@ class PhpClass extends TextBlock
         return $this;
     }
 
+    public function isFinal(): bool
+    {
+        return $this->final;
+    }
+
+    public function setFinal(bool $final): static
+    {
+        $this->final = $final;
+        return $this;
+    }
+
     /**
      * @param string $trait
      * @return static
@@ -100,6 +113,8 @@ class PhpClass extends TextBlock
     {
         if ($this->isAbstract()) {
             Buffer::put("abstract ", false);
+        } elseif ($this->isFinal()) {
+            Buffer::put("final ", false);
         }
 
         Buffer::put("class {$this->name}", false);
