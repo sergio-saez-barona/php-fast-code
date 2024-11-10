@@ -65,6 +65,11 @@ trait PlaceHolderTrait
         }
     }
 
+    public function unsetPlace(string $name): void
+    {
+        unset($this->places[$name]);
+    }
+
     /**
      * @param string $name
      * @return string

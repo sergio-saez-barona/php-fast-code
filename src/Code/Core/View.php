@@ -26,12 +26,27 @@ class View implements PlaceHolderInterface
     /**
      * @param Node $node
      * @param string $name
+     * @param bool $overwrite
      * @return View
-     * @throws \Exception
      */
-    public function link(Node $node, string $name): View
+    public function link(Node $node, string $name, bool $overwrite = true): View
     {
+        if ($overwrite) {
+            $this->unsetPlace($name);
+        }
+
         $this->setPlace($node, $name, false);
+
+        return $this;
+    }
+
+    /**
+     * @param string $name
+     * @return $this
+     */
+    public function unlink(string $name): View
+    {
+        $this->unsetPlace($name);
 
         return $this;
     }
