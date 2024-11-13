@@ -55,9 +55,10 @@ class PhpMember extends Text
         Buffer::put("\${$this->name}", false);
 
         // Default value, if any
-        if (!empty($this->value)) {
-            $value = Expression::string($this->value);
+        $value = Expression::string($this->value);
+        if ($this->value !== "") {
             if ($this->type == "string") {
+                $value = trim($value, "\"'");
                 Buffer::put(" = '{$value}'", false);
             } else {
                 Buffer::put(" = {$value}", false);
