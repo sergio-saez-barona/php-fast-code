@@ -53,11 +53,11 @@ class PhpFunction extends TextBlock
     /**
      * @param string $name
      * @param string $type
-     * @param string $value
+     * @param string|null $value
      * @param bool $isString
      * @return PhpParameter
      */
-    public function addParameter(string $name, string $type = "", string $value = "", bool $isString = false): PhpParameter
+    public function addParameter(string $name, string $type = "", ?string $value = null, bool $isString = false): PhpParameter
     {
         $parameter = new PhpParameter($name, $type, $value, $isString);
         $this->parameters[] = $parameter;
