@@ -15,7 +15,7 @@ class CVarDecl extends CSentence
 {
     private string $name;
     private string $type;
-    private string $value;
+    private ?string $value;
 
     /**
      * CVarDecl constructor.
@@ -23,7 +23,7 @@ class CVarDecl extends CSentence
      * @param string $type
      * @param string|null $value
      */
-    public function __construct(string $name, string $type = "", string $value = null)
+    public function __construct(string $name, string $type = "", ?string $value = null)
     {
         parent::__construct("");
 
