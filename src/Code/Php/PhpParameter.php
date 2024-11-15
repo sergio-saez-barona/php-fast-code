@@ -14,38 +14,22 @@ class PhpParameter extends Expression
 {
     private string $name;
     private string $type;
-    private string $value;
+    private ?string $value;
     private bool $isString;
 
     /**
      * PhpParameter constructor.
      * @param string $name
      * @param string $type
-     * @param string $value
+     * @param string|null $value
      * @param bool $isString
      */
-    public function __construct(string $name, string $type = "", string $value = "", bool $isString = false)
+    public function __construct(string $name, string $type = "", ?string $value = null, bool $isString = false)
     {
         $this->name = $name;
         $this->type = $type;
         $this->value = $value;
         $this->isString = $isString;
-    }
-
-    /**
-     * @return string
-     */
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    /**
-     * @return string
-     */
-    public function getType(): string
-    {
-        return $this->type;
     }
 
     /**
@@ -59,38 +43,15 @@ class PhpParameter extends Expression
     }
 
     /**
-     * @return string
-     */
-    public function getValue(): string
-    {
-        return $this->value;
-    }
-
-    /**
      * @param string $value
-     * @return PhpParameter
-     */
-    public function setValue(string $value): static
-    {
-        $this->value = $value;
-        return $this;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isString(): bool
-    {
-        return $this->isString;
-    }
-
-    /**
      * @param bool $isString
      * @return PhpParameter
      */
-    public function setIsString(bool $isString): static
+    public function setValue(string $value, bool $isString = false): static
     {
+        $this->value = $value;
         $this->isString = $isString;
+
         return $this;
     }
 
@@ -100,18 +61,18 @@ class PhpParameter extends Expression
     public function toString(): string
     {
         $str = "";
-        if (!empty($this->getType())) {
-            $str .= "{$this->getType()} ";
+        if (!empty($this->type)) {
+            $str .= "{$this->type} ";
         }
 
-        $str .= "\$" . $this->getName();
+        $str .= "\$" . $this->name;
 
-        if ($this->getValue()) {
-            if (($this->isString() || $this->getType() == "string")) {
-                $value = trim($this->getValue(), '"');
+        if (!is_null($this->value)) {
+            if (($this->isString || $this->type == "string")) {
+                $value = trim($this->value, '"');
                 $str .= " = '$value'" ;
             } else {
-                $str .= " = {$this->getValue()}";
+                $str .= " = {$this->value}";
             }
         }
 

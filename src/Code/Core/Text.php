@@ -7,7 +7,6 @@
 
 namespace ItiCps\Code\Core;
 
-
 abstract class Text extends Node
 {
     public function toString(): string

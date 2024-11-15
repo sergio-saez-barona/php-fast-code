@@ -15,8 +15,8 @@ class PhpConst extends Text
 {
     use VisibilityTrait;
 
-    private string $name = "";
-    private string $value = "";
+    private string $name;
+    private string $value;
 
     public function __construct(string $name, string $value, bool $uppercase = false, bool $string = false)
     {
@@ -33,7 +33,7 @@ class PhpConst extends Text
     {
         $prefix = (!empty($this->getVisibility())) ?  "{$this->getVisibility()} " : "";
 
-        Buffer::put("{$prefix}const {$this->getName()} = {$this->value};");
+        Buffer::put("{$prefix}const {$this->name} = {$this->value};");
     }
 
 

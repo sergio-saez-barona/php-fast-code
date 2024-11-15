@@ -3,15 +3,18 @@
 namespace ItiCps\Code\Facades;
 
 use ItiCps\Code\Contracts\CodeFactoryInterface;
+use ItiCps\Code\Core\Block;
+use ItiCps\Code\Core\Node;
+use ItiCps\Code\Core\TextBlock;
 use ItiCps\Support\Facades\Facade;
 
 /**
  * Class Factory
  *
- * @method static getLang(): string;
- * @method static create(string $nodeName, ...$arguments): Node;
- * @method static createBlock(): Block
- * @method static createTextBlock(): TextBlock
+ * @method static string getLang()
+ * @method static Node create(string $nodeName, ...$arguments)
+ * @method static Block createBlock()
+ * @method static TextBlock createTextBlock()
  */
 class CodeFactory extends Facade
 {

@@ -9,13 +9,13 @@ use ItiCps\Support\Facades\Facade;
  * Class Buffer
  * @package ItiCps\Code\Facades
  *
- * @method static getTabSize(): int;
- * @method static setTabSize(int $tabSize);
- * @method static tab(int $inc = 1);
- * @method static untab(int $dec = 1);
- * @method static put(string $input, bool $newline = true);
- * @method static write(string $input, bool $newline = true);
- * @method static emptyline();
+ * @method static int getTabSize();
+ * @method static void setTabSize(int $tabSize);
+ * @method static void tab(int $inc = 1);
+ * @method static void untab(int $dec = 1);
+ * @method static void put(string $input, bool $newline = true);
+ * @method static void write(string $input, bool $newline = true);
+ * @method static void emptyline();
  */
 class Buffer extends Facade
 {

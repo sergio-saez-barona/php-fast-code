@@ -10,8 +10,8 @@ namespace ItiCps\Code\Php;
 
 
 use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
 
 class PhpMember extends Text
 {
@@ -19,13 +19,15 @@ class PhpMember extends Text
 
     private string $name;
     private string $type;
-    private Expression|string $value;
+    private Expression|string|null $value;
+    private bool $isString;
 
-    public function __construct(string $name, string $type = "", Expression|string $value = "")
+    public function __construct(string $name, string $type = "", Expression|string|null $value = null, bool $isString = false)
     {
         $this->name = $name;
         $this->type = $type;
         $this->value = $value;
+        $this->isString = $isString;
     }
 
     public function getName(): string
@@ -33,9 +35,17 @@ class PhpMember extends Text
         return $this->name;
     }
 
-    public function setValue(Expression|string $value): static
+    public function setType(string $type): static
+    {
+        $this->type = $type;
+        return $this;
+    }
+
+    public function setValue(Expression|string $value, bool $isString = false): static
     {
         $this->value = $value;
+        $this->isString = $isString;
+
         return $this;
     }
 
@@ -55,10 +65,10 @@ class PhpMember extends Text
         Buffer::put("\${$this->name}", false);
 
         // Default value, if any
-        $value = Expression::string($this->value);
-        if ($this->value !== "") {
-            if ($this->type == "string") {
-                $value = trim($value, "\"'");
+        if (!is_null($this->value)) {
+            $value = Expression::string($this->value);
+            if (($this->isString || $this->type == "string")) {
+                $value = trim($this->value, '"');
                 Buffer::put(" = '{$value}'", false);
             } else {
                 Buffer::put(" = {$value}", false);

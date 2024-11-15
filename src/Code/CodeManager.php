@@ -11,6 +11,7 @@ namespace ItiCps\Code;
 use ItiCps\Code\Contracts\BufferInterface;
 use ItiCps\Code\Contracts\CodeInterface;
 use ItiCps\Code\Contracts\CodeFactoryInterface;
+use ItiCps\Code\Facades\CodeFactory;
 
 class CodeManager implements CodeInterface
 {
@@ -63,7 +64,7 @@ class CodeManager implements CodeInterface
             // Sets the default factory in the app container
             $factory = $this->findFactory($lang);
             app()->instance(CodeFactoryInterface::class, $factory);
-            \ItiCps\Code\Facades\CodeFactory::swap($factory);
+            CodeFactory::swap($factory);
 
             $this->currentLanguage = $lang;
         }
@@ -73,15 +74,15 @@ class CodeManager implements CodeInterface
 
     /**
      * @param string $lang
-     * @return CodeFactory
+     * @return NodeFactory
      */
-    private function findFactory(string $lang): CodeFactory
+    private function findFactory(string $lang): NodeFactory
     {
         if (!array_key_exists($lang, $this->factories)) {
             // CodeFactory has to be created
             $repository = $this->getLanguageConstructs($lang);
 
-            $this->factories[$lang] = new CodeFactory($lang, $repository);
+            $this->factories[$lang] = new NodeFactory($lang, $repository);
         }
 
         return $this->factories[$lang];

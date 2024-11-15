@@ -7,7 +7,7 @@ use ItiCps\Code\Core\Node;
 use ItiCps\Support\Facades\Log;
 use ItiCps\Utilities\Str;
 
-class CodeFactory implements CodeFactoryInterface
+class NodeFactory implements CodeFactoryInterface
 {
     private string $lang;
     private array $repository;
@@ -31,16 +31,6 @@ class CodeFactory implements CodeFactoryInterface
         return $this->lang;
     }
 
-    public function addConstruct(string $name, string $className): void
-    {
-        $this->repository[$name] = $className;
-    }
-
-    public function getConstructs(): array
-    {
-        return $this->repository;
-    }
-
     public function create(string $nodeName, ...$arguments): Node
     {
         if (!array_key_exists($nodeName, $this->repository)) {
@@ -58,9 +48,9 @@ class CodeFactory implements CodeFactoryInterface
     /**
      * @param $methodName
      * @param $arguments
-     * @return Node|null
+     * @return Node
      */
-    public function __call($methodName, $arguments)
+    public function __call($methodName, $arguments): Node
     {
         preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $methodName, $match);
 
@@ -69,7 +59,6 @@ class CodeFactory implements CodeFactoryInterface
         switch ($method) {
             case "create":
                 return $this->create($name, ...$arguments);
-                break;
             default:
                 Log::critical("Unexpected method '$name' on '" . get_class($this) . "'");
                 exit();

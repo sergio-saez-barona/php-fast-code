@@ -10,10 +10,10 @@ use ItiCps\Support\Facades\Facade;
  *
  * @package ItiCps\Code\Facades
  *
- * @method static setCurrentLanguage(string $lang)
- * @method static getCurrentLanguage(): string
- * @method static getLanguages(): array
- * @method static addLanguage(string $lang, array $constructs, string $extends = "core")
+ * @method static void setCurrentLanguage(string $lang)
+ * @method static string getCurrentLanguage()
+ * @method static array getLanguages()
+ * @method static void addLanguage(string $lang, array $constructs, string $extends = "core")
  *
  */
 class Code extends Facade

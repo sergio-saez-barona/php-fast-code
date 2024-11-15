@@ -13,21 +13,21 @@ use ItiCps\Support\Facades\Log;
 
 class CVarDecl extends CSentence
 {
-    private $varname = "";
-    private $type = "";
-    private $value = "";
+    private string $name;
+    private string $type;
+    private string $value;
 
     /**
      * CVarDecl constructor.
-     * @param string $varname
+     * @param string $name
      * @param string $type
      * @param string|null $value
      */
-    public function __construct(string $varname, string $type = "", string $value = null)
+    public function __construct(string $name, string $type = "", string $value = null)
     {
         parent::__construct("");
 
-        $this->varname = $varname;
+        $this->name = $name;
         $this->type = $type;
         $this->value = $value;
     }
@@ -35,9 +35,9 @@ class CVarDecl extends CSentence
     /**
      * @return string
      */
-    public function getVarname(): string
+    public function getName(): string
     {
-        return $this->varname;
+        return $this->name;
     }
 
     /**
@@ -73,14 +73,14 @@ class CVarDecl extends CSentence
     public function dump(): void
     {
         if ($this->type == "") {
-            Log::critical("Variable '{$this->varname}' declaration has no type");
+            Log::critical("Variable '{$this->name}' declaration has no type");
         }
 
         if (!is_null($this->value)) {
             $value = Expression::string($this->value);
-            $this->setSentence("{$this->type} {$this->varname} = {$value}");
+            $this->setSentence("{$this->type} {$this->name} = {$value}");
         } else {
-            $this->setSentence("{$this->type} {$this->varname}");
+            $this->setSentence("{$this->type} {$this->name}");
         }
 
         parent::dump();
