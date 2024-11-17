@@ -18,10 +18,10 @@ class PhpConst extends Text
     private string $name;
     private string $value;
 
-    public function __construct(string $name, string $value, bool $uppercase = false, bool $string = false)
+    public function __construct(string $name, string $value, bool $uppercase = false, bool $isString = false)
     {
         $this->name = ($uppercase) ? strtoupper($name) : $name;
-        $this->value = ($string) ? "'{$value}'" : $value;
+        $this->value = ($isString) ? "'{$value}'" : $value;
     }
 
     public function getName(): string
