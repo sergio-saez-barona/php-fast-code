@@ -68,7 +68,7 @@ class PhpParameter extends Expression
         $str .= "\$" . $this->name;
 
         if (!is_null($this->value)) {
-            if (($this->isString || $this->type == "string")) {
+            if (($this->isString)) {
                 $value = trim($this->value, '"');
                 $str .= " = '$value'" ;
             } else {

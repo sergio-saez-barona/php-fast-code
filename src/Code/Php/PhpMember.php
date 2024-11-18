@@ -67,7 +67,7 @@ class PhpMember extends Text
         // Default value, if any
         if (!is_null($this->value)) {
             $value = Expression::string($this->value);
-            if (($this->isString || $this->type == "string")) {
+            if ($this->isString) {
                 $value = trim($this->value, '"');
                 Buffer::put(" = '{$value}'", false);
             } else {
