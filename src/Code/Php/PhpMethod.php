@@ -13,8 +13,11 @@ use ItiCps\Code\Facades\Buffer;
 class PhpMethod extends PhpFunction
 {
     use VisibilityTrait;
-    
+
     private string $prefix = "";
+    private bool $static = false;
+    private bool $final = false;
+    private bool $abstract = false;
 
     /**
      * @param string $prefix
@@ -27,13 +30,41 @@ class PhpMethod extends PhpFunction
         return $this;
     }
 
+    public function setStatic(bool $static): static
+    {
+        $this->static = $static;
+        return $this;
+    }
+
+
+    public function setFinal(bool $final): static
+    {
+        $this->final = $final;
+        return $this;
+    }
+
+    public function setAbstract(bool $abstract): static
+    {
+        $this->abstract = $abstract;
+        $this->hasBody = !$abstract;
+        return $this;
+    }
+
     public function dump(): void
     {
+        if ($this->final) {
+            Buffer::put("final ", false);
+        } elseif ($this->abstract) {
+            Buffer::put("abstract ", false);
+        }
+
         if (!empty($this->getVisibility())) {
             Buffer::put("{$this->getVisibility()} ", false);
         }
 
-        if (!empty($this->prefix)) {
+        if ($this->static) {
+            Buffer::put("static ", false);
+        } elseif (!empty($this->prefix)) {
             Buffer::put("{$this->prefix} ", false);
         }
 
