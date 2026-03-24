@@ -1,0 +1,64 @@
+<?php
+
+namespace ItiCps\Code\Ada;
+
+use ItiCps\Code\Core\Expression;
+use ItiCps\Code\Core\TextBlock;
+use ItiCps\Code\Facades\Buffer;
+use ItiCps\Code\Facades\CodeFactory;
+
+class AdaIf extends TextBlock
+{
+    public static array $sections = [
+        "<default>" => "Adds stuff to the if-then body",
+        "else" => "Adds stuff to the if-else body (optional)",
+    ];
+
+    private Expression|string $condition;
+
+    public function __construct(Expression|string $condition)
+    {
+        parent::__construct();
+
+        $this->condition = $condition;
+
+        $this->setPlace($this, "then");
+
+        /** @var TextBlock $elsifBlock */
+        $elsifBlock = CodeFactory::createTextBlock();
+        $this->setPlace($elsifBlock, "elsif");
+
+        /** @var TextBlock $elseHeader */
+        $elseHeader = CodeFactory::createTextBlock();
+        $elseHeader->addUntab();
+        $elseHeader->addString("else");
+        $elseHeader->addTab();
+
+        /** @var TextBlock $else */
+        $else = CodeFactory::createTextBlock();
+        $else->setHeader($elseHeader);
+        $else->setConditionalHeader(true);
+
+        $this->setPlace($else, "else");
+    }
+
+    public function dump(): void
+    {
+        $condition = Expression::string($this->condition);
+
+        Buffer::put("if {$condition} then");
+        Buffer::tab();
+
+        // then
+        parent::dump();
+
+        // elsif, if any
+        $this->getPlace("elsif")->dump();
+
+        // else, if any
+        $this->getPlace("else")->dump();
+
+        Buffer::untab();
+        Buffer::put("end if;");
+    }
+}

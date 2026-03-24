@@ -1,0 +1,44 @@
+<?php
+
+namespace ItiCps\Code\Ada;
+
+use ItiCps\Code\Core\Text;
+use ItiCps\Code\Facades\Buffer;
+
+/**
+ * Simple type derivation (non-tagged):
+ *   type Name is new Parent;
+ *   type Name is new Parent range 0 .. 100;
+ */
+class AdaTypeDerived extends Text
+{
+    private string $name;
+    private string $parent;
+    private string $constraint;
+
+    /**
+     * @param string $name New type name
+     * @param string $parent Parent type
+     * @param string $constraint Optional constraint (e.g. "range 0 .. 100")
+     */
+    public function __construct(string $name, string $parent, string $constraint = "")
+    {
+        parent::__construct();
+
+        $this->name = $name;
+        $this->parent = $parent;
+        $this->constraint = $constraint;
+    }
+
+    public function setConstraint(string $constraint): self
+    {
+        $this->constraint = $constraint;
+        return $this;
+    }
+
+    public function dump(): void
+    {
+        $constraintStr = ($this->constraint != "") ? " {$this->constraint}" : "";
+        Buffer::put("type {$this->name} is new {$this->parent}{$constraintStr};");
+    }
+}
