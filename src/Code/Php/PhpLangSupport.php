@@ -23,6 +23,7 @@ class PhpLangSupport
         "struct-decl" => \ItiCps\Code\Php\PhpStructDecl::class,
 
         "class" => \ItiCps\Code\Php\PhpClass::class,
+        "interface" => \ItiCps\Code\Php\PhpInterface::class,
         "trait" => \ItiCps\Code\Php\PhpTrait::class,
         "enum" => \ItiCps\Code\Php\PhpEnum::class,
 
