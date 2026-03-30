@@ -12,8 +12,6 @@ class AdaCommentLineSeparator extends Text
 
     public function __construct(string $label = "", int $length = 80)
     {
-        parent::__construct();
-
         $this->label = $label;
         $this->length = $length;
     }

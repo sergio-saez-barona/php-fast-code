@@ -12,8 +12,6 @@ class AdaSentence extends Text
 
     public function __construct(string $sentence, string $comment = "")
     {
-        parent::__construct();
-
         $this->sentence = $sentence;
         $this->comment = $comment;
     }

@@ -146,10 +146,10 @@ class Block extends Node implements PlaceHolderInterface
      */
     public function as(string $name, string $doc = ""): static
     {
-        if (!is_null($this->parent)) {
-            $this->parent->setPlace($this, $name);
+        if (!is_null($this->getParent())) {
+            $this->getParent()->setPlace($this, $name);
             if ($doc) {
-                $this->parent->setPlaceDoc($name, $doc);
+                $this->getParent()->setPlaceDoc($name, $doc);
             }
         } else {
             throw new \LogicException("Trying to set a new name '$name' to node without a parent block");

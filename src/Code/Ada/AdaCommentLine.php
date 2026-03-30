@@ -12,8 +12,6 @@ class AdaCommentLine extends Text
 
     public function __construct(string $line, bool $bottomEmptyLine = false)
     {
-        parent::__construct();
-
         $this->line = trim($line);
         $this->bottomEmptyLine = $bottomEmptyLine;
     }

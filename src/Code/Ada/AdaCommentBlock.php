@@ -12,8 +12,6 @@ class AdaCommentBlock extends Text
 
     public function __construct(string $line = "")
     {
-        parent::__construct();
-
         if ($line) {
             $this->addLine($line);
         }

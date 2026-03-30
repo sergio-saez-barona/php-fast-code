@@ -16,8 +16,6 @@ class AdaWith extends Text
 
     public function __construct(string $packageName, bool $useClause = false)
     {
-        parent::__construct();
-
         $this->packageName = $packageName;
         $this->useClause = $useClause;
     }

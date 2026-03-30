@@ -22,8 +22,6 @@ class AdaCommentBox extends Text
      */
     public function __construct(string $line = "", int $width = 40)
     {
-        parent::__construct();
-
         $this->width = $width;
 
         if ($line) {

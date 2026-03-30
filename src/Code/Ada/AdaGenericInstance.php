@@ -28,8 +28,6 @@ class AdaGenericInstance extends Text
      */
     public function __construct(string $kind, string $name, string $genericName, array $actuals = [])
     {
-        parent::__construct();
-
         $this->kind = $kind;
         $this->name = $name;
         $this->genericName = $genericName;

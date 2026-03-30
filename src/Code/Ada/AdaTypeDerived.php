@@ -23,8 +23,6 @@ class AdaTypeDerived extends Text
      */
     public function __construct(string $name, string $parent, string $constraint = "")
     {
-        parent::__construct();
-
         $this->name = $name;
         $this->parent = $parent;
         $this->constraint = $constraint;

@@ -1,0 +1,1577 @@
+./Idml/IdmlPackage.php:        $this->allow(IdmlCommentBlock::class, NewLine::class,
+./Idml/IdmlPackage.php:        if (is_null($this->commentBlock)) {
+./Idml/IdmlPackage.php:            $this->commentBlock = CodeFactory::createCommentBlock();
+./Idml/IdmlPackage.php:        $this->commentBlock->addLine($comment);
+./Idml/IdmlPackage.php:        if ($this->commentBlock) {
+./Idml/IdmlPackage.php:            $this->commentBlock->dump();
+./Idml/IdmlPackage.php:        Buffer::put("package " . $this->getName());
+./Idml/IdmlModule.php:        Buffer::put("module {$this->name}");
+./Idml/IdmlType.php:        $this->allow(IdmlTypeLangSpec::class);
+./Idml/IdmlType.php:        Buffer::put("type {$this->name}");
+./Idml/IdmlMemberInitialization.php:        $this->firstLevel = $firstLevel;
+./Idml/IdmlMemberInitialization.php:        $this->checkValue($value);
+./Idml/IdmlMemberInitialization.php:        $this->value = $value;
+./Idml/IdmlMemberInitialization.php:        $this->firstLevel = $firstLevel;
+./Idml/IdmlMemberInitialization.php:        if (count($this->allowedClasses) > 0) {
+./Idml/IdmlMemberInitialization.php:            foreach ($this->allowedClasses as $className) {
+./Idml/IdmlMemberInitialization.php:                $current = $value->getNodeClassName();
+./Idml/IdmlMemberInitialization.php:                $container = $this->getNodeClassName();
+./Idml/IdmlMemberInitialization.php:        $symbol = $this->getAssignText();
+./Idml/IdmlMemberInitialization.php:        Buffer::put("{$this->name} {$symbol} ", false);
+./Idml/IdmlMemberInitialization.php:        $this->value->dump();
+./Idml/IdmlMemberInitialization.php:        if ($this->firstLevel) {
+./Idml/IdmlMemberInitialization.php:        $this->allowedClasses = $classes;
+./Idml/IdmlObjectList.php:        $this->allow(IdmlObjectValue::class);
+./Idml/IdmlDatatypeValue.php:        $this->allow(IdmlAttributeInitialization::class);
+./Idml/IdmlDatatypeValue.php:        if ($this->getContents()) {
+./Idml/IdmlDatatypeValue.php:            foreach ($this->getContents() as $member) {
+./Idml/IdmlDatatypeValue.php:                $member->dump(); // No newline
+./Idml/IdmlOperationMember.php:        $this->indentation = strlen($this->getName()) + 1;
+./Idml/IdmlOperationMember.php:        $this->comment = $comment;
+./Idml/IdmlOperationMember.php:        $this->parameters[] = $parameter;
+./Idml/IdmlOperationMember.php:        $this->parameters[] = $parameter;
+./Idml/IdmlOperationMember.php:        $this->indentation = max($indentation, strlen($this->getName()) + 1);
+./Idml/IdmlOperationMember.php:        $this->multilineParams = $multilineParams;
+./Idml/IdmlOperationMember.php:        $this->returnType = $returnType;
+./Idml/IdmlOperationMember.php:        $this->cardinality = new IdmlCardinality($cardinality);
+./Idml/IdmlOperationMember.php:        $this->returnIsReference = $isReference;
+./Idml/IdmlOperationMember.php:        if ($this->comment) {
+./Idml/IdmlOperationMember.php:            Buffer::put("# {$this->comment}");
+./Idml/IdmlOperationMember.php:        $fill = str_repeat(" ", $this->indentation - strlen($this->getName()));
+./Idml/IdmlOperationMember.php:        $parameters = $this->getTextForParameters();
+./Idml/IdmlOperationMember.php:        Buffer::put("{$this->name}{$fill}({$parameters})", false);
+./Idml/IdmlOperationMember.php:        if ($this->returnType) {
+./Idml/IdmlOperationMember.php:            $cardinality = $this->cardinality->getValue();
+./Idml/IdmlOperationMember.php:            $returnKind = ($this->returnIsReference) ? "->" : ":";
+./Idml/IdmlOperationMember.php:            Buffer::put(" {$returnKind} {$this->returnType}{$cardinality}", false);
+./Idml/IdmlOperationMember.php:        $this->dumpFlags();
+./Idml/IdmlOperationMember.php:        $this->dumpExtensions();
+./Idml/IdmlOperationMember.php:        foreach ($this->parameters as $parameter) {
+./Idml/IdmlOperationMember.php:            $parameters_l[] = $parameter->toString();
+./Idml/IdmlOperationMember.php:        $tab = (($this->multilineParams) ? "\n" . str_repeat(" ", $this->indentation + 1) : "");
+./Idml/Traits/IdmlFlagsTrait.php:        $this->flags[$flag] = $flag;
+./Idml/Traits/IdmlFlagsTrait.php:        return implode(", ", array_values($this->flags));
+./Idml/Traits/IdmlFlagsTrait.php:        if (count($this->flags) > 0) {
+./Idml/Traits/IdmlFlagsTrait.php:            Buffer::put(" is " . $this->flagsToString(), $newline);
+./Idml/Traits/IdmlNamedTrait.php:        $this->name = $name;
+./Idml/Traits/IdmlNamedTrait.php:        return $this->name;
+./Idml/Traits/IdmlNamedTrait.php:        $this->name = $name;
+./Idml/Traits/IdmlExtensionsTrait.php:        $this->extensions[] = $extension;
+./Idml/Traits/IdmlExtensionsTrait.php:        if (count($this->extensions) > 0) {
+./Idml/Traits/IdmlExtensionsTrait.php:            foreach ($this->extensions as $extension) {
+./Idml/Traits/IdmlExtensionsTrait.php:                $extension->dump();
+./Idml/IdmlExtensionDetails.php:        $this->extension = $extension;
+./Idml/IdmlExtensionDetails.php:            $this->addValue($key, $value);
+./Idml/IdmlExtensionDetails.php:        $this->values[$key] = $value;
+./Idml/IdmlExtensionDetails.php:        if (count($this->values) > 1) {
+./Idml/IdmlExtensionDetails.php:            foreach ($this->values as $key => $value) {
+./Idml/IdmlExtensionDetails.php:            Buffer::put("with {$this->extension} details {$listText}");
+./Idml/IdmlExtensionDetails.php:            $key = array_key_first($this->values);
+./Idml/IdmlExtensionDetails.php:            $value = $this->values[$key];
+./Idml/IdmlExtensionDetails.php:            Buffer::put("with {$this->extension}::{$key} = \"$value\"");
+./Idml/IdmlLiteralValue.php:        $this->value = strval($value);
+./Idml/IdmlLiteralValue.php:        $this->value = strval($value);
+./Idml/IdmlLiteralValue.php:        $this->value = "@" . ltrim($value, "@");
+./Idml/IdmlLiteralValue.php:        $this->value = "\"$value\"";
+./Idml/IdmlLiteralValue.php:        Buffer::put($this->value, false);
+./Idml/IdmlReferenceInitialization.php:        $this->allow(IdmlObjectValue::class, IdmlObjectList::class);
+./Idml/IdmlReferenceInitialization.php:        return "<-";
+./Idml/IdmlEnum.php:        $this->values[$name] = $label;
+./Idml/IdmlEnum.php:        Buffer::put("enum {$this->name}", false);
+./Idml/IdmlEnum.php:        $this->dumpFlags();
+./Idml/IdmlEnum.php:        foreach ($this->values as $name => $label) {
+./Idml/IdmlCommentLine.php:        $this->line = trim($line);
+./Idml/IdmlCommentLine.php:        $this->bottomEmptyLine = $bottomEmptyLine;
+./Idml/IdmlCommentLine.php:        Buffer::put("# {$this->line}");
+./Idml/IdmlCommentLine.php:        if ($this->bottomEmptyLine) {
+./Idml/IdmlAttributeMember.php:        $this->type = $type;
+./Idml/IdmlAttributeMember.php:        $this->cardinality = new IdmlCardinality();
+./Idml/IdmlAttributeMember.php:        $this->cardinality = new IdmlCardinality($cardinality);
+./Idml/IdmlAttributeMember.php:        $this->alias = "{$reference}.{$alias}";
+./Idml/IdmlAttributeMember.php:        $this->defaultValue = $defaultValue;
+./Idml/IdmlAttributeMember.php:        $cardinality = $this->cardinality->getValue();
+./Idml/IdmlAttributeMember.php:        Buffer::put("{$this->name} : {$this->type}{$cardinality}", false);
+./Idml/IdmlAttributeMember.php:        if ($this->defaultValue) {
+./Idml/IdmlAttributeMember.php:            if ($this->type == "EString") {
+./Idml/IdmlAttributeMember.php:                Buffer::put(" = \"{$this->defaultValue}\"", false);
+./Idml/IdmlAttributeMember.php:                Buffer::put(" = {$this->defaultValue}", false);
+./Idml/IdmlAttributeMember.php:        $this->dumpFlags(false);
+./Idml/IdmlAttributeMember.php:        if ($this->alias) {
+./Idml/IdmlAttributeMember.php:            Buffer::put(" alias {$this->alias}", false);
+./Idml/IdmlAttributeMember.php:        $this->dumpExtensions();
+./Idml/IdmlAttributeInitialization.php:        $this->allow(IdmlLiteralValue::class, IdmlDatatypeValue::class, IdmlAttributeList::class);
+./Idml/IdmlAttributeList.php:        $this->allow(IdmlLiteralValue::class, IdmlDatatypeValue::class);
+./Idml/IdmlAttributeList.php:        foreach ($this->getContents() as $member) {
+./Idml/IdmlAttributeList.php:            $member->dump(); // No newline
+./Idml/IdmlInclude.php:        $this->filename = $filename;
+./Idml/IdmlInclude.php:        if (isset($this->languages[$lang])) {
+./Idml/IdmlInclude.php:            Log::critical("Lang '$lang' already allowed for '{$this->filename}'");
+./Idml/IdmlInclude.php:        $this->languages[$lang] = $lang;
+./Idml/IdmlInclude.php:        Buffer::put("include \"{$this->filename}\"", false);
+./Idml/IdmlInclude.php:        if (!empty($this->languages)) {
+./Idml/IdmlInclude.php:            Buffer::put(' when "' . implode('", "', $this->languages) . '"', false);
+./Idml/IdmlSubpackage.php:        $this->parentName = $parent;
+./Idml/IdmlSubpackage.php:        $this->allow(IdmlCommentBlock::class, NewLine::class,
+./Idml/IdmlSubpackage.php:        return $this->parentName;
+./Idml/IdmlSubpackage.php:        if (is_null($this->commentBlock)) {
+./Idml/IdmlSubpackage.php:            $this->commentBlock = CodeFactory::createCommentBlock();
+./Idml/IdmlSubpackage.php:        $this->commentBlock->addLine($comment);
+./Idml/IdmlSubpackage.php:        if ($this->commentBlock) {
+./Idml/IdmlSubpackage.php:            $this->commentBlock->dump();
+./Idml/IdmlSubpackage.php:        Buffer::put("subpackage {$this->getName()} of {$this->getParentName()}");
+./Idml/IdmlFile.php:        $this->brief = $brief;
+./Idml/IdmlFile.php:        $this->addHeader();
+./Idml/IdmlFile.php:        $this->addSections();
+./Idml/IdmlFile.php:        $this->addFooter();
+./Idml/IdmlFile.php:            $section = $this->addTextBlock()->as($id);
+./Idml/IdmlFile.php:            $section->allow(...$allowedClasses);
+./Idml/IdmlFile.php:            $section->setConditionalFooter(true);
+./Idml/IdmlFile.php:        // $this->getFooter()->addNewLine();
+./Idml/IdmlFile.php:        return $this->brief;
+./Idml/IdmlCardinality.php:        $this->cardinality = $cardinality;
+./Idml/IdmlCardinality.php:        return self::$values[$this->cardinality];
+./Idml/IdmlLangSupport.php: * php-fast-code
+./Idml/IdmlLangSupport.php:        "comment-line" => IdmlCommentLine::class,
+./Idml/IdmlLangSupport.php:        "comment-block" => IdmlCommentBlock::class,
+./Idml/IdmlLangSupport.php:        "comment-box" => IdmlCommentBox::class,
+./Idml/IdmlLangSupport.php:        "attribute-init" => IdmlAttributeInitialization::class,
+./Idml/IdmlLangSupport.php:        "reference-init" => IdmlReferenceInitialization::class,
+./Idml/IdmlLangSupport.php:        "attribute-list" => IdmlAttributeList::class,
+./Idml/IdmlLangSupport.php:        "datatype-value" => IdmlDatatypeValue::class,
+./Idml/IdmlLangSupport.php:        "object-list" => IdmlObjectList::class,
+./Idml/IdmlLangSupport.php:        "object-value" => IdmlObjectValue::class,
+./Idml/IdmlLangSupport.php:        "literal-value" => IdmlLiteralValue::class,
+./Idml/IdmlLangSupport.php:        Code::addLanguage("idml", $this->constructs);
+./Idml/IdmlCommentBox.php:        $this->length = $length;
+./Idml/IdmlCommentBox.php:        Buffer::put(str_repeat("#", $this->length));
+./Idml/IdmlCommentBox.php:        foreach ($this->lines as $line) {
+./Idml/IdmlCommentBox.php:        Buffer::put(str_repeat("#", $this->length));
+./Idml/IdmlTypeLangSpec.php:        $this->lang = $lang;
+./Idml/IdmlTypeLangSpec.php:        $this->nativeType = $nativeType;
+./Idml/IdmlTypeLangSpec.php:        $this->aliased = $aliased;
+./Idml/IdmlTypeLangSpec.php:        $this->reference = $reference;
+./Idml/IdmlTypeLangSpec.php:        $this->requires = $requires;
+./Idml/IdmlTypeLangSpec.php:        if ($this->aliased) {
+./Idml/IdmlTypeLangSpec.php:        } elseif ($this->reference) {
+./Idml/IdmlTypeLangSpec.php:        if ($this->requires) {
+./Idml/IdmlTypeLangSpec.php:            $flags .= " requires \"{$this->requires}\"";
+./Idml/IdmlTypeLangSpec.php:        Buffer::put("in {$this->lang} as {$this->nativeType}{$flags}");
+./Idml/IdmlTypeLangSpec.php:        $this->dumpExtensions();
+./Idml/IdmlCommentBlock.php:            $this->addLine($line);
+./Idml/IdmlCommentBlock.php:            $this->lines = $this->lines + explode("\n", $line);
+./Idml/IdmlCommentBlock.php:            $this->lines[] = $line;
+./Idml/IdmlCommentBlock.php:        $this->addLine($str);
+./Idml/IdmlCommentBlock.php:        foreach ($this->lines as $line) {
+./Idml/IdmlDatatype.php:        $this->allow(IdmlAttributeMember::class, IdmlOperationMember::class, NewLine::class);
+./Idml/IdmlDatatype.php:        Buffer::put("datatype {$this->name}", false);
+./Idml/IdmlDatatype.php:        $this->dumpFlags();
+./Idml/IdmlDatatype.php:        $this->dumpExtensions();
+./Idml/IdmlReferenceMember.php:        $this->target = $target;
+./Idml/IdmlReferenceMember.php:        $this->cardinality = new IdmlCardinality();
+./Idml/IdmlReferenceMember.php:        if ($this->owner && $containment) {
+./Idml/IdmlReferenceMember.php:        $this->containment = $containment;
+./Idml/IdmlReferenceMember.php:        if ($this->containment && $owner) {
+./Idml/IdmlReferenceMember.php:        $this->owner = $owner;
+./Idml/IdmlReferenceMember.php:        $this->target = $target;
+./Idml/IdmlReferenceMember.php:        $this->opposite = $opposite;
+./Idml/IdmlReferenceMember.php:        $this->cardinality = new IdmlCardinality($cardinality);
+./Idml/IdmlReferenceMember.php:        if ($this->map && $alias) {
+./Idml/IdmlReferenceMember.php:        $this->alias = $alias;
+./Idml/IdmlReferenceMember.php:        if ($this->alias && $map) {
+./Idml/IdmlReferenceMember.php:        $this->map = $map;
+./Idml/IdmlReferenceMember.php:        if ($this->alias) {
+./Idml/IdmlReferenceMember.php:        $this->map = true;
+./Idml/IdmlReferenceMember.php:        $this->referencedBy = $referencedBy;
+./Idml/IdmlReferenceMember.php:        if ($this->alias) {
+./Idml/IdmlReferenceMember.php:        $this->map = true;
+./Idml/IdmlReferenceMember.php:        $this->indexedBy = $indexedBy;
+./Idml/IdmlReferenceMember.php:        $relation = $this->getRelation();
+./Idml/IdmlReferenceMember.php:        $target = $this->getTarget();
+./Idml/IdmlReferenceMember.php:        $cardinality = $this->cardinality->getValue();
+./Idml/IdmlReferenceMember.php:        Buffer::put("{$this->name} {$relation} {$target}{$cardinality}", false);
+./Idml/IdmlReferenceMember.php:        if ($this->map) {
+./Idml/IdmlReferenceMember.php:            $this->addToFlags("map");
+./Idml/IdmlReferenceMember.php:        $this->dumpFlags(false);
+./Idml/IdmlReferenceMember.php:        if ($this->alias) {
+./Idml/IdmlReferenceMember.php:            Buffer::put(" alias {$this->alias}", false);
+./Idml/IdmlReferenceMember.php:        if ($this->referencedBy) {
+./Idml/IdmlReferenceMember.php:            Buffer::put(" referencedBy {$this->referencedBy}", false);
+./Idml/IdmlReferenceMember.php:        if ($this->indexedBy) {
+./Idml/IdmlReferenceMember.php:            Buffer::put(" indexedBy {$this->indexedBy}", false);
+./Idml/IdmlReferenceMember.php:        $this->dumpExtensions();
+./Idml/IdmlReferenceMember.php:        if ($this->containment) {
+./Idml/IdmlReferenceMember.php:        } elseif ($this->owner) {
+./Idml/IdmlReferenceMember.php:            return "->>";
+./Idml/IdmlReferenceMember.php:            return "->";
+./Idml/IdmlReferenceMember.php:        return ($this->opposite) ? "{$this->opposite} : {$this->target}" : $this->target ;
+./Idml/IdmlObjectValue.php:        $this->type = $type;
+./Idml/IdmlObjectValue.php:        $this->allow(IdmlAttributeInitialization::class, IdmlReferenceInitialization::class);
+./Idml/IdmlObjectValue.php:        Buffer::put("{$this->type} ", false);
+./Idml/IdmlExtension.php:        $this->url = $url;
+./Idml/IdmlExtension.php:        Buffer::put("extension \"{$this->url}\" as {$this->name}");
+./Idml/IdmlParameter.php:        $this->paramType = $paramType;
+./Idml/IdmlParameter.php:        $this->cardinality = new IdmlCardinality($cardinality);
+./Idml/IdmlParameter.php:        $this->paramIsReference = $isReference;
+./Idml/IdmlParameter.php:        $this->mode = $mode;
+./Idml/IdmlParameter.php:        $this->cardinality = new IdmlCardinality($cardinality);
+./Idml/IdmlParameter.php:        $this->mode = $mode;
+./Idml/IdmlParameter.php:        $cardinality = $this->cardinality->getValue();
+./Idml/IdmlParameter.php:        $paramKind = ($this->paramIsReference) ? "->" : ":";
+./Idml/IdmlParameter.php:        $modeStr = $this->modeToStr[$this->mode];
+./Idml/IdmlParameter.php:        return "{$modeStr} {$this->name} {$paramKind} {$this->paramType}{$cardinality}";
+./Idml/IdmlClass.php:        $this->parentClass = $parentElement;
+./Idml/IdmlClass.php:        $this->allow(IdmlCommentLine::class, IdmlCommentBlock::class, NewLine::class,
+./Idml/IdmlClass.php:        $this->parentClass = $parentClass;
+./Idml/IdmlClass.php:        Buffer::put("class {$this->name}", false);
+./Idml/IdmlClass.php:        if ($this->parentClass) {
+./Idml/IdmlClass.php:            Buffer::put(" extends {$this->parentClass}", false);
+./Idml/IdmlClass.php:        $this->dumpFlags();
+./Idml/IdmlClass.php:        $this->dumpExtensions();
+./Idml/IdmlObject.php:        $this->parentElement = $parentElement;
+./Idml/IdmlObject.php:        $this->isExtension = $isExtension;
+./Idml/IdmlObject.php:        $this->allow(IdmlMemberInitialization::class);
+./Idml/IdmlObject.php:        $this->parentElement = $parentElement;
+./Idml/IdmlObject.php:        $this->isExtension = $isExtension;
+./Idml/IdmlObject.php:        Buffer::put("object {$this->name}", false);
+./Idml/IdmlObject.php:        if ($this->isExtension) {
+./Idml/IdmlObject.php:            Buffer::put(" extends {$this->parentElement}", false);
+./Idml/IdmlObject.php:            Buffer::put(" implements {$this->parentElement}", false);
+./Idml/IdmlObject.php:        $this->dumpFlags();
+./Idml/IdmlObject.php:        $this->dumpExtensions();
+./Idml/IdmlImport.php:        $this->filename = $filename;
+./Idml/IdmlImport.php:        Buffer::put("import \"{$this->filename}\" as {$this->name}");
+./CodeManager.php:            "new-line" => \ItiCps\Code\Core\NewLine::class,
+./CodeManager.php:            "empty-line" => \ItiCps\Code\Core\NewLine::class,
+./CodeManager.php:            "text-block" => \ItiCps\Code\Core\TextBlock::class,
+./CodeManager.php:        app()->singleton(BufferInterface::class, Buffer::class);
+./CodeManager.php:        return $this->currentLanguage;
+./CodeManager.php:        $prevLang = $this->currentLanguage;
+./CodeManager.php:        if ($lang != $this->currentLanguage) {
+./CodeManager.php:            $factory = $this->findFactory($lang);
+./CodeManager.php:            app()->instance(CodeFactoryInterface::class, $factory);
+./CodeManager.php:            $this->currentLanguage = $lang;
+./CodeManager.php:        if (!array_key_exists($lang, $this->factories)) {
+./CodeManager.php:            $repository = $this->getLanguageConstructs($lang);
+./CodeManager.php:            $this->factories[$lang] = new NodeFactory($lang, $repository);
+./CodeManager.php:        return $this->factories[$lang];
+./CodeManager.php:        if (!array_key_exists($lang, $this->languages)) {
+./CodeManager.php:        return $this->languages[$lang];
+./CodeManager.php:        return $this->languages;
+./CodeManager.php:        if (array_key_exists($lang, $this->languages)) {
+./CodeManager.php:        $constructs += $this->getLanguageConstructs($extends);
+./CodeManager.php:        $this->languages[$lang] = $constructs;
+./Ada/AdaTypeExtension.php:        "<default>" => "Extension fields (use var-decl to add fields)"
+./Ada/AdaTypeExtension.php:        $this->name = $name;
+./Ada/AdaTypeExtension.php:        $this->parent = $parent;
+./Ada/AdaTypeExtension.php:        $this->isAbstract = $isAbstract;
+./Ada/AdaTypeExtension.php:        $this->isNullExtension = false;
+./Ada/AdaTypeExtension.php:        $this->isAbstract = $isAbstract;
+./Ada/AdaTypeExtension.php:        $this->isNullExtension = $isNull;
+./Ada/AdaTypeExtension.php:        $abstract = $this->isAbstract ? "abstract " : "";
+./Ada/AdaTypeExtension.php:        if ($this->isNullExtension || !$this->hasContents()) {
+./Ada/AdaTypeExtension.php:            Buffer::put("type {$this->name} is {$abstract}new {$this->parent} with null record;");
+./Ada/AdaTypeExtension.php:            Buffer::put("type {$this->name} is {$abstract}new {$this->parent} with record");
+./Ada/AdaDeclareBlock.php: *      -- declarations
+./Ada/AdaDeclareBlock.php: *      -- statements
+./Ada/AdaDeclareBlock.php:        $this->label = $label;
+./Ada/AdaDeclareBlock.php:        $this->setPlace($decls, "decls");
+./Ada/AdaDeclareBlock.php:        if ($this->label != "") {
+./Ada/AdaDeclareBlock.php:            Buffer::put("{$this->label}:");
+./Ada/AdaDeclareBlock.php:        $this->getPlace("decls")->dump();
+./Ada/AdaDeclareBlock.php:        $endLabel = ($this->label != "") ? " {$this->label}" : "";
+./Ada/AdaLValue.php:        $this->varname = $name;
+./Ada/AdaLValue.php:        $this->expression = $expression;
+./Ada/AdaLValue.php:        $this->expression = $expression;
+./Ada/AdaLValue.php:        $expression = Expression::string($this->expression);
+./Ada/AdaLValue.php:        $this->setSentence("{$this->varname} := {$expression}");
+./Ada/AdaFor.php:        $this->variable = $variable;
+./Ada/AdaFor.php:        $this->range = $range;
+./Ada/AdaFor.php:        $this->reverse = $reverse;
+./Ada/AdaFor.php:        $range = Expression::string($this->range);
+./Ada/AdaFor.php:        $reverseStr = $this->reverse ? "reverse " : "";
+./Ada/AdaFor.php:        Buffer::put("for {$this->variable} in {$reverseStr}{$range} loop");
+./Ada/AdaCaseStatement.php:        $this->allow(AdaCase::class);
+./Ada/AdaCaseStatement.php:        $this->expression = $expression;
+./Ada/AdaCaseStatement.php:        $othersHeader->addUntab();
+./Ada/AdaCaseStatement.php:        $othersHeader->addString("when others =>");
+./Ada/AdaCaseStatement.php:        $othersHeader->addTab();
+./Ada/AdaCaseStatement.php:        $others->setHeader($othersHeader);
+./Ada/AdaCaseStatement.php:        $others->setConditionalHeader(true);
+./Ada/AdaCaseStatement.php:        $this->setPlace($others, "others");
+./Ada/AdaCaseStatement.php:        $expression = Expression::string($this->expression);
+./Ada/AdaCaseStatement.php:        $this->getPlace("others")->dump();
+./Ada/AdaRecord.php:        "<default>" => "Record fields (use var-decl to add fields)"
+./Ada/AdaRecord.php:        $this->name = $name;
+./Ada/AdaRecord.php:        $this->isTagged = $isTagged;
+./Ada/AdaRecord.php:        $this->isAbstract = $isAbstract;
+./Ada/AdaRecord.php:        $this->isLimited = $isLimited;
+./Ada/AdaRecord.php:        $this->isTagged = $isTagged;
+./Ada/AdaRecord.php:        $this->isAbstract = $isAbstract;
+./Ada/AdaRecord.php:        $this->isLimited = $isLimited;
+./Ada/AdaRecord.php:        if ($this->isAbstract) {
+./Ada/AdaRecord.php:        if ($this->isTagged) {
+./Ada/AdaRecord.php:        if ($this->isLimited) {
+./Ada/AdaRecord.php:        $qualifiers = $this->getQualifiers();
+./Ada/AdaRecord.php:        Buffer::put("type {$this->name} is {$qualifiers}record");
+./Ada/AdaPackageSpec.php:        $this->name = $name;
+./Ada/AdaPackageSpec.php:        $privateHeader->addUntab();
+./Ada/AdaPackageSpec.php:        $privateHeader->addString("private");
+./Ada/AdaPackageSpec.php:        $privateHeader->addTab();
+./Ada/AdaPackageSpec.php:        $private->setHeader($privateHeader);
+./Ada/AdaPackageSpec.php:        $private->setConditionalHeader(true);
+./Ada/AdaPackageSpec.php:        $this->setPlace($private, "private");
+./Ada/AdaPackageSpec.php:        return $this->name;
+./Ada/AdaPackageSpec.php:        Buffer::put("package {$this->name} is");
+./Ada/AdaPackageSpec.php:        $this->getPlace("private")->dump();
+./Ada/AdaPackageSpec.php:        Buffer::put("end {$this->name};");
+./Ada/AdaCase.php:        $this->addChoice($choice);
+./Ada/AdaCase.php:        $this->choices[] = $choice;
+./Ada/AdaCase.php:        Buffer::put("when " . implode(" | ", $this->choices) . " =>");
+./Ada/AdaFunction.php:        $this->name = $name;
+./Ada/AdaFunction.php:        $this->hasBody = $hasBody;
+./Ada/AdaFunction.php:        if ($this->hasBody) {
+./Ada/AdaFunction.php:            $this->setPlace($decls, "decls");
+./Ada/AdaFunction.php:        $this->return = $return;
+./Ada/AdaFunction.php:        $this->parameters[] = $parameter;
+./Ada/AdaFunction.php:        if ($this->return == "") {
+./Ada/AdaFunction.php:            throw new \LogicException("Function '{$this->name}' has no return type");
+./Ada/AdaFunction.php:        Buffer::put("function {$this->name}", false);
+./Ada/AdaFunction.php:        $this->putParameters();
+./Ada/AdaFunction.php:        Buffer::put(" return {$this->return}", false);
+./Ada/AdaFunction.php:        if ($this->hasBody) {
+./Ada/AdaFunction.php:            $this->getPlace("decls")->dump();
+./Ada/AdaFunction.php:            Buffer::put("end {$this->name};");
+./Ada/AdaFunction.php:        if (count($this->parameters) == 0) {
+./Ada/AdaFunction.php:        foreach ($this->parameters as $parameter) {
+./Ada/AdaFunction.php:            $list[] = $parameter->toString();
+./Ada/AdaFunction.php:        if (count($this->parameters) > 1 && $this->hasBody) {
+./Ada/AdaFunction.php:        if (!$this->hasBody) {
+./Ada/AdaElsIf.php:        "<default>" => "Adds stuff to the elsif-then body",
+./Ada/AdaElsIf.php:        $this->condition = $condition;
+./Ada/AdaElsIf.php:        $condition = Expression::string($this->condition);
+./Ada/AdaSentence.php:        $this->sentence = $sentence;
+./Ada/AdaSentence.php:        $this->comment = $comment;
+./Ada/AdaSentence.php:        $this->sentence = $sentence;
+./Ada/AdaSentence.php:        $this->comment = $comment;
+./Ada/AdaSentence.php:        $commentStr = ($this->comment != "") ? " -- {$this->comment}" : "";
+./Ada/AdaSentence.php:        Buffer::put("{$this->sentence};{$commentStr}");
+./Ada/AdaCommentLineSeparator.php:        $this->label = $label;
+./Ada/AdaCommentLineSeparator.php:        $this->length = $length;
+./Ada/AdaCommentLineSeparator.php:        if ($this->label != "") {
+./Ada/AdaCommentLineSeparator.php:            $remaining = $this->length - strlen($this->label) - 5; // "-- " + " " + padding
+./Ada/AdaCommentLineSeparator.php:            $padding = ($remaining > 0) ? str_repeat("-", $remaining) : "";
+./Ada/AdaCommentLineSeparator.php:            Buffer::put("-- {$this->label} {$padding}");
+./Ada/AdaCommentLineSeparator.php:            Buffer::put(str_repeat("-", $this->length));
+./Ada/AdaTuple.php:     * @param array $items Numeric-indexed for positional, string-indexed for named
+./Ada/AdaTuple.php:            $this->items[$key] = $value;
+./Ada/AdaTuple.php:        $this->items[] = $value;
+./Ada/AdaTuple.php:        $this->items[$name] = $value;
+./Ada/AdaTuple.php:        return count($this->items) === 0;
+./Ada/AdaTuple.php:        foreach ($this->items as $key => $value) {
+./Ada/AdaIf.php:        "<default>" => "Adds stuff to the if-then body",
+./Ada/AdaIf.php:        "else" => "Adds stuff to the if-else body (optional)",
+./Ada/AdaIf.php:        $this->condition = $condition;
+./Ada/AdaIf.php:        $this->setPlace($this, "then");
+./Ada/AdaIf.php:        $this->setPlace($elsifBlock, "elsif");
+./Ada/AdaIf.php:        $elseHeader->addUntab();
+./Ada/AdaIf.php:        $elseHeader->addString("else");
+./Ada/AdaIf.php:        $elseHeader->addTab();
+./Ada/AdaIf.php:        $else->setHeader($elseHeader);
+./Ada/AdaIf.php:        $else->setConditionalHeader(true);
+./Ada/AdaIf.php:        $this->setPlace($else, "else");
+./Ada/AdaIf.php:        $condition = Expression::string($this->condition);
+./Ada/AdaIf.php:        $this->getPlace("elsif")->dump();
+./Ada/AdaIf.php:        $this->getPlace("else")->dump();
+./Ada/AdaCommentBlock.php:            $this->addLine($line);
+./Ada/AdaCommentBlock.php:            $this->lines = array_merge($this->lines, explode("\n", $line));
+./Ada/AdaCommentBlock.php:            $this->lines[] = $line;
+./Ada/AdaCommentBlock.php:        return $this->addLine($str);
+./Ada/AdaCommentBlock.php:        foreach ($this->lines as $line) {
+./Ada/AdaCommentBlock.php:            Buffer::put("-- {$line}");
+./Ada/AdaPackageBody.php:        $this->name = $name;
+./Ada/AdaPackageBody.php:        return $this->name;
+./Ada/AdaPackageBody.php:        Buffer::put("package body {$this->name} is");
+./Ada/AdaPackageBody.php:        Buffer::put("end {$this->name};");
+./Ada/AdaSubtypeDecl.php:        $this->name = $name;
+./Ada/AdaSubtypeDecl.php:        $this->definition = $definition;
+./Ada/AdaSubtypeDecl.php:        Buffer::put("subtype {$this->name} is {$this->definition};");
+./Ada/AdaVarDecl.php:        $this->varname = $varname;
+./Ada/AdaVarDecl.php:        $this->type = $type;
+./Ada/AdaVarDecl.php:        $this->value = $value;
+./Ada/AdaVarDecl.php:        $this->isConstant = $isConstant;
+./Ada/AdaVarDecl.php:        $this->isAliased = $isAliased;
+./Ada/AdaVarDecl.php:        $this->type = $type;
+./Ada/AdaVarDecl.php:        $this->value = $value;
+./Ada/AdaVarDecl.php:        $this->isConstant = $isConstant;
+./Ada/AdaVarDecl.php:        $this->isAliased = $isAliased;
+./Ada/AdaVarDecl.php:        if ($this->type == "") {
+./Ada/AdaVarDecl.php:            throw new \LogicException("Variable '{$this->varname}' declaration has no type");
+./Ada/AdaVarDecl.php:        $aliased = $this->isAliased ? "aliased " : "";
+./Ada/AdaVarDecl.php:        $constant = $this->isConstant ? "constant " : "";
+./Ada/AdaVarDecl.php:        if (!is_null($this->value)) {
+./Ada/AdaVarDecl.php:            $value = Expression::string($this->value);
+./Ada/AdaVarDecl.php:            $this->setSentence("{$this->varname} : {$aliased}{$constant}{$this->type} := {$value}");
+./Ada/AdaVarDecl.php:            $this->setSentence("{$this->varname} : {$aliased}{$constant}{$this->type}");
+./Ada/AdaProcedure.php:        $this->name = $name;
+./Ada/AdaProcedure.php:        $this->hasBody = $hasBody;
+./Ada/AdaProcedure.php:        if ($this->hasBody) {
+./Ada/AdaProcedure.php:            $this->setPlace($decls, "decls");
+./Ada/AdaProcedure.php:        $this->parameters[] = $parameter;
+./Ada/AdaProcedure.php:        Buffer::put("procedure {$this->name}", false);
+./Ada/AdaProcedure.php:        $this->putParameters();
+./Ada/AdaProcedure.php:        if ($this->hasBody) {
+./Ada/AdaProcedure.php:            $this->getPlace("decls")->dump();
+./Ada/AdaProcedure.php:            Buffer::put("end {$this->name};");
+./Ada/AdaProcedure.php:        if (count($this->parameters) == 0) {
+./Ada/AdaProcedure.php:        foreach ($this->parameters as $parameter) {
+./Ada/AdaProcedure.php:            $list[] = $parameter->toString();
+./Ada/AdaProcedure.php:        if (count($this->parameters) > 1 && $this->hasBody) {
+./Ada/AdaProcedure.php:        if (!$this->hasBody) {
+./Ada/AdaCommentLine.php:        $this->line = trim($line);
+./Ada/AdaCommentLine.php:        $this->bottomEmptyLine = $bottomEmptyLine;
+./Ada/AdaCommentLine.php:        Buffer::put("-- {$this->line}");
+./Ada/AdaCommentLine.php:        if ($this->bottomEmptyLine) {
+./Ada/AdaLangSupport.php:        "comment-line" => \ItiCps\Code\Ada\AdaCommentLine::class,
+./Ada/AdaLangSupport.php:        "comment-line-sep" => \ItiCps\Code\Ada\AdaCommentLineSeparator::class,
+./Ada/AdaLangSupport.php:        "comment-block" => \ItiCps\Code\Ada\AdaCommentBlock::class,
+./Ada/AdaLangSupport.php:        "comment-box" => \ItiCps\Code\Ada\AdaCommentBox::class,
+./Ada/AdaLangSupport.php:        "case-statement" => \ItiCps\Code\Ada\AdaCaseStatement::class,
+./Ada/AdaLangSupport.php:        "var-decl" => \ItiCps\Code\Ada\AdaVarDecl::class,
+./Ada/AdaLangSupport.php:        "type-decl" => \ItiCps\Code\Ada\AdaTypeDecl::class,
+./Ada/AdaLangSupport.php:        "subtype-decl" => \ItiCps\Code\Ada\AdaSubtypeDecl::class,
+./Ada/AdaLangSupport.php:        "type-derived" => \ItiCps\Code\Ada\AdaTypeDerived::class,
+./Ada/AdaLangSupport.php:        "type-extension" => \ItiCps\Code\Ada\AdaTypeExtension::class,
+./Ada/AdaLangSupport.php:        "declare-block" => \ItiCps\Code\Ada\AdaDeclareBlock::class,
+./Ada/AdaLangSupport.php:        "l-value" => \ItiCps\Code\Ada\AdaLValue::class,
+./Ada/AdaLangSupport.php:        "package-spec" => \ItiCps\Code\Ada\AdaPackageSpec::class,
+./Ada/AdaLangSupport.php:        "package-body" => \ItiCps\Code\Ada\AdaPackageBody::class,
+./Ada/AdaLangSupport.php:        "generic-instance" => \ItiCps\Code\Ada\AdaGenericInstance::class,
+./Ada/AdaLangSupport.php:        "ads-file" => \ItiCps\Code\Ada\AdaFileSpec::class,
+./Ada/AdaLangSupport.php:        "adb-file" => \ItiCps\Code\Ada\AdaFileBody::class,
+./Ada/AdaLangSupport.php:        Code::addLanguage("ada", $this->constructs);
+./Ada/AdaParameter.php:        $this->name = $name;
+./Ada/AdaParameter.php:        $this->type = $type;
+./Ada/AdaParameter.php:        $this->mode = $mode;
+./Ada/AdaParameter.php:        return $this->name;
+./Ada/AdaParameter.php:        return $this->type;
+./Ada/AdaParameter.php:        $this->type = $type;
+./Ada/AdaParameter.php:        return $this->mode;
+./Ada/AdaParameter.php:        $this->mode = $mode;
+./Ada/AdaParameter.php:        $modeStr = ($this->mode != "") ? "{$this->mode} " : "";
+./Ada/AdaParameter.php:        if ($this->name) {
+./Ada/AdaParameter.php:            return "{$this->name} : {$modeStr}{$this->type}";
+./Ada/AdaParameter.php:        return $this->type;
+./Ada/AdaWith.php:        $this->packageName = $packageName;
+./Ada/AdaWith.php:        $this->useClause = $useClause;
+./Ada/AdaWith.php:        $this->useClause = $useClause;
+./Ada/AdaWith.php:        Buffer::put("with {$this->packageName};");
+./Ada/AdaWith.php:        if ($this->useClause) {
+./Ada/AdaWith.php:            Buffer::put("use {$this->packageName};");
+./Ada/AdaGenericInstance.php:     * @param array $actuals Numeric-indexed for positional, string-indexed for named
+./Ada/AdaGenericInstance.php:        $this->kind = $kind;
+./Ada/AdaGenericInstance.php:        $this->name = $name;
+./Ada/AdaGenericInstance.php:        $this->genericName = $genericName;
+./Ada/AdaGenericInstance.php:        $this->actuals = new AdaTuple($actuals);
+./Ada/AdaGenericInstance.php:        $this->actuals->addValue($value);
+./Ada/AdaGenericInstance.php:        $this->actuals->addNamed($formal, $actual);
+./Ada/AdaGenericInstance.php:        return $this->actuals;
+./Ada/AdaGenericInstance.php:        $paramsStr = !$this->actuals->isEmpty() ? " {$this->actuals->toString()}" : "";
+./Ada/AdaGenericInstance.php:        Buffer::put("{$this->kind} {$this->name} is new {$this->genericName}{$paramsStr};");
+./Ada/AdaCommentBox.php: *   ----------------------
+./Ada/AdaCommentBox.php: *   -- My Section Title --
+./Ada/AdaCommentBox.php: *   ----------------------
+./Ada/AdaCommentBox.php:     * @param int $width Total width of the box (including "-- " prefix)
+./Ada/AdaCommentBox.php:        $this->width = $width;
+./Ada/AdaCommentBox.php:            $this->addLine($line);
+./Ada/AdaCommentBox.php:        $this->lines[] = $line;
+./Ada/AdaCommentBox.php:        // Calculate inner width: total - "-- " prefix (3) - " --" suffix (3)
+./Ada/AdaCommentBox.php:        $innerWidth = $this->width - 6;
+./Ada/AdaCommentBox.php:        foreach ($this->lines as $line) {
+./Ada/AdaCommentBox.php:        $border = str_repeat("-", $innerWidth + 6);
+./Ada/AdaCommentBox.php:        foreach ($this->lines as $line) {
+./Ada/AdaCommentBox.php:            Buffer::put("-- {$padded} --");
+./Ada/AdaTypeDerived.php: * Simple type derivation (non-tagged):
+./Ada/AdaTypeDerived.php:        $this->name = $name;
+./Ada/AdaTypeDerived.php:        $this->parent = $parent;
+./Ada/AdaTypeDerived.php:        $this->constraint = $constraint;
+./Ada/AdaTypeDerived.php:        $this->constraint = $constraint;
+./Ada/AdaTypeDerived.php:        $constraintStr = ($this->constraint != "") ? " {$this->constraint}" : "";
+./Ada/AdaTypeDerived.php:        Buffer::put("type {$this->name} is new {$this->parent}{$constraintStr};");
+./Ada/AdaFile.php:        $this->brief = $brief;
+./Ada/AdaFile.php:        $this->allowDate = $allowDate;
+./Ada/AdaFile.php:        $this->allowNote = $allowNote;
+./Ada/AdaFile.php:        $this->addHeader();
+./Ada/AdaFile.php:        $this->addSections();
+./Ada/AdaFile.php:        $this->addFooter();
+./Ada/AdaFile.php:        return $this->brief;
+./Ada/AdaFile.php:        return $this->allowDate;
+./Ada/AdaFile.php:        return $this->allowNote;
+./Ada/AdaFile.php:            $section = $this->addTextBlock()->as($id, $label);
+./Ada/AdaFile.php:                $section->getHeader()->addCommentLineSep($label, 80);
+./Ada/AdaFile.php:                $section->setConditionalHeader(true);
+./Ada/AdaFile.php:            $section->getFooter()->addNewLine();
+./Ada/AdaFile.php:            $section->setConditionalFooter(true);
+./Ada/AdaFile.php:        $this->getFooter()->addNewLine();
+./Ada/AdaWhile.php:        $this->condition = $condition;
+./Ada/AdaWhile.php:        $condition = Expression::string($this->condition);
+./Ada/AdaTypeDecl.php:        $this->name = $name;
+./Ada/AdaTypeDecl.php:        $this->definition = $definition;
+./Ada/AdaTypeDecl.php:        $this->definition = $definition;
+./Ada/AdaTypeDecl.php:        Buffer::put("type {$this->name} is {$this->definition};");
+./Java/JavaInterface.php:        $this->name = $name;
+./Java/JavaInterface.php:        $methods = $this->addTextBlock()->as("methods");
+./Java/JavaInterface.php:        $methods->addTextBlock()->as("public");
+./Java/JavaInterface.php:        $methods->addTextBlock()->as("protected");
+./Java/JavaInterface.php:        $methods->addTextBlock()->as("private");
+./Java/JavaInterface.php:        $this->namespace = $namespace;
+./Java/JavaInterface.php:        if ($this->namespace != "") {
+./Java/JavaInterface.php:            Buffer::put("namespace {$this->namespace};");
+./Java/JavaInterface.php:        Buffer::put("interface {$this->name}", false);
+./Java/JavaDictionary.php:        $this->name = $name;
+./Java/JavaDictionary.php:        $this->type = $type;
+./Java/JavaDictionary.php:        $this->prefix = $prefix;
+./Java/JavaDictionary.php:        return $this->name;
+./Java/JavaDictionary.php:        return $this->type;
+./Java/JavaDictionary.php:        return $this->prefix;
+./Java/JavaDictionary.php:        $this->type = $type;
+./Java/JavaDictionary.php:        $this->prefix = $prefix;
+./Java/JavaDictionary.php:        $this->values[] = $value;
+./Java/JavaDictionary.php:        if ($this->type == "") {
+./Java/JavaDictionary.php:            throw new \Exception("Dictionary '{$this->name}' declaration has no type");
+./Java/JavaDictionary.php:        if($this->prefix != "") {
+./Java/JavaDictionary.php:            Buffer::put("{$this->prefix} ", false);
+./Java/JavaDictionary.php:        Buffer::put("{$this->type} {$this->name} = new {$this->type}() {{");
+./Java/JavaDictionary.php:        foreach ($this->values as $value) {
+./Java/JavaLangSupport.php: * php-fast-code
+./Java/JavaLangSupport.php:        "for-each" => \ItiCps\Code\Java\JavaForEach::class,
+./Java/JavaLangSupport.php:        "cfile" => false, // Discard c-file construct from C Language
+./Java/JavaLangSupport.php:        "hfile" => false, // Discard h-file construct from C Language
+./Java/JavaLangSupport.php:        Code::addLanguage("java", $this->constructs, "c");
+./Java/JavaFunction.php:        $this->name = $name;
+./Java/JavaFunction.php:        $this->hasBody = $functionDefinition;
+./Java/JavaFunction.php:        $this->return = $return;
+./Java/JavaFunction.php:        $this->suffix = $suffix;
+./Java/JavaFunction.php:        $this->parameters[] = $parameter;
+./Java/JavaFunction.php:        $this->annotations[$annotation] = $annotation;
+./Java/JavaFunction.php:        if (count($this->annotations) > 0) {
+./Java/JavaFunction.php:            foreach ($this->annotations as $annotation) {
+./Java/JavaFunction.php:        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0 && $this->hasBody));
+./Java/JavaFunction.php:        $this->putParameters($this->hasBody);
+./Java/JavaFunction.php:        if($this->suffix != "") {
+./Java/JavaFunction.php:            Buffer::put(") {$this->suffix}", false);
+./Java/JavaFunction.php:        if ($this->hasBody) {
+./Java/JavaFunction.php:            Buffer::put("} /* end {$this->name} */");
+./Java/JavaFunction.php:        foreach ($this->parameters as $parameter) {
+./Java/JavaFunction.php:            $list[] = $parameter->toString();
+./Java/JavaFunction.php:        if (!$this->hasBody) {
+./Java/JavaForEach.php:        $this->arrayName = $arrayName;
+./Java/JavaForEach.php:        $this->elementType = $elementType;
+./Java/JavaForEach.php:        $this->elementName = $elementName;
+./Java/JavaForEach.php:        $arrayName = Expression::string($this->arrayName);
+./Java/JavaForEach.php:        $elementName = Expression::string($this->elementName);
+./Java/JavaForEach.php:        $elementType = Expression::string($this->elementType);
+./Java/JavaFile.php:        $this->namespace = $namespace;
+./Java/JavaFile.php:        $header = $this->getHeader();
+./Java/JavaFile.php:        if (!empty($this->namespace)) {
+./Java/JavaFile.php:            $header->addText("package {$this->namespace};");
+./Java/JavaFile.php:            $header->addNewLine();
+./Java/JavaEnum.php:        $this->name = $name;
+./Java/JavaEnum.php:        $this->values[$value] = $value;
+./Java/JavaEnum.php:        Buffer::put("enum {$this->name} {");
+./Java/JavaEnum.php:        $len = count($this->values);
+./Java/JavaEnum.php:        foreach ($this->values as $value) {
+./Java/JavaEnum.php:            $len--;
+./Java/JavaEnum.php:        if(count($this->values) > 0) {
+./Java/JavaTry.php:        $catchHeader->addUntab();
+./Java/JavaTry.php:        $catchHeader->addString("} catch ({$condition}) {");
+./Java/JavaTry.php:        $catchHeader->addTab();
+./Java/JavaTry.php:        $catch->setHeader($catchHeader);
+./Java/JavaTry.php:        $this->setPlace($catch, "catch");
+./Java/JavaTry.php:        $this->getPlace("catch")->dump();
+./Java/JavaClass.php:        $this->name = $name;
+./Java/JavaClass.php:        $this->superclass = $superclass;
+./Java/JavaClass.php:        $prolog = $this->addTextBlock()->as("prolog");
+./Java/JavaClass.php:        $prolog->getFooter()->addNewLine();
+./Java/JavaClass.php:        $prolog->setConditionalFooter(true);
+./Java/JavaClass.php:        $constants = $this->addTextBlock()->as("constants");
+./Java/JavaClass.php:        $constants->getFooter()->addNewLine();
+./Java/JavaClass.php:        $constants->setConditionalFooter(true);
+./Java/JavaClass.php:        $members = $this->addTextBlock()->as("members");
+./Java/JavaClass.php:        $members->addTextBlock()->as("public");
+./Java/JavaClass.php:        $members->addTextBlock()->as("protected");
+./Java/JavaClass.php:        $members->addTextBlock()->as("private");
+./Java/JavaClass.php:        $members->getFooter()->addNewLine();
+./Java/JavaClass.php:        $members->setConditionalFooter(true);
+./Java/JavaClass.php:        $methods = $this->addTextBlock()->as("methods");
+./Java/JavaClass.php:        $methods->addTextBlock()->as("public");
+./Java/JavaClass.php:        $methods->addTextBlock()->as("protected");
+./Java/JavaClass.php:        $methods->addTextBlock()->as("private");
+./Java/JavaClass.php:        $this->superclass = $superclass;
+./Java/JavaClass.php:        return $this->abstract;
+./Java/JavaClass.php:        $this->abstract = $abstract;
+./Java/JavaClass.php:        $this->interfaces[$interfacename] = $interfacename;
+./Java/JavaClass.php:        if ($this->isAbstract()) {
+./Java/JavaClass.php:        Buffer::put("class {$this->name}", false);
+./Java/JavaClass.php:        if ($this->superclass != "") {
+./Java/JavaClass.php:            Buffer::put(" extends {$this->superclass}", false);
+./Java/JavaClass.php:        if (count($this->interfaces) > 0) {
+./Java/JavaClass.php:            foreach ($this->interfaces as $interfacename) {
+./PlantUml/VisibilityTrait.php:        "private" => "-",
+./PlantUml/VisibilityTrait.php:        if (!$this->checkVisibility($visibility)) {
+./PlantUml/VisibilityTrait.php:            throw new \Exception("Invalid visibility '$visibility' for member '{$this->getName()}'");
+./PlantUml/VisibilityTrait.php:        $this->visibility = $visibility;
+./PlantUml/VisibilityTrait.php:        return $this->visibility;
+./PlantUml/VisibilityTrait.php:        return $this->visibilitySymbols[$this->visibility];
+./PlantUml/VisibilityTrait.php:        if ($this->visibility == "" && ($visibility = $this->getPlaceName()) != "" &&
+./PlantUml/VisibilityTrait.php:            $this->checkVisibility($visibility)) {
+./PlantUml/VisibilityTrait.php:            $this->setVisibility($visibility);
+./PlantUml/PlantUmlField.php:        $this->name = $name;
+./PlantUml/PlantUmlField.php:        $this->type = $type;
+./PlantUml/PlantUmlField.php:        return $this->name;
+./PlantUml/PlantUmlField.php:        return $this->type;
+./PlantUml/PlantUmlField.php:        $this->type = $type;
+./PlantUml/PlantUmlField.php:        return $this->prefix;
+./PlantUml/PlantUmlField.php:        $this->prefix = $prefix;
+./PlantUml/PlantUmlField.php:        $this->guessVisibility(); // Guess visibility if not set
+./PlantUml/PlantUmlField.php:        if ($this->getVisibility() != "") {
+./PlantUml/PlantUmlField.php:            Buffer::put("{$this->getVisibilitySymbol()} ", false);
+./PlantUml/PlantUmlField.php:        if ($this->prefix != "") {
+./PlantUml/PlantUmlField.php:            Buffer::put("{$this->prefix} ", false);
+./PlantUml/PlantUmlField.php:        Buffer::put("{$this->name}: {$this->type}");
+./PlantUml/PlantUmlLangSupport.php: * php-fast-code
+./PlantUml/PlantUmlLangSupport.php:        Code::addLanguage("plantuml", $this->constructs);
+./PlantUml/PlantUmlComposition.php:        $this->name = $name;
+./PlantUml/PlantUmlComposition.php:        $this->expression = $expression;
+./PlantUml/PlantUmlComposition.php:        $this->expression = $expression;
+./PlantUml/PlantUmlComposition.php:        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+./PlantUml/PlantUmlComposition.php:        $this->setSentence("{$this->name} *-- {$expression}");
+./PlantUml/PlantUmlAggregation.php:        $this->name = $name;
+./PlantUml/PlantUmlAggregation.php:        $this->expression = $expression;
+./PlantUml/PlantUmlAggregation.php:        $this->expression = $expression;
+./PlantUml/PlantUmlAggregation.php:        $expression = Expression::string($this->expression);
+./PlantUml/PlantUmlAggregation.php:        $this->setSentence("{$this->name} o-- {$expression}");
+./PlantUml/PlantUmlClass.php:        $this->name = $name;
+./PlantUml/PlantUmlClass.php:        $this->hasBody = $functionDefinition;
+./PlantUml/PlantUmlClass.php:        Buffer::put("class {$this->name}", !$this->hasBody);
+./PlantUml/PlantUmlClass.php:        if ($this->hasBody) {
+./PlantUml/PlantUmlClass.php:        if (!$this->hasBody) {
+./PlantUml/PlantUmlFile.php:        $this->addHeader();
+./PlantUml/PlantUmlFile.php:        $this->addFooter();
+./PlantUml/PlantUmlFile.php:        $header = $this->getHeader();
+./PlantUml/PlantUmlFile.php:        $header->addText("@startuml");
+./PlantUml/PlantUmlFile.php:        $header->addNewLine();
+./PlantUml/PlantUmlFile.php:        $footer = $this->getFooter();
+./PlantUml/PlantUmlFile.php:        $footer->addNewLine();
+./PlantUml/PlantUmlFile.php:        $footer->addText("@enduml");
+./PlantUml/PlantUmlSentence.php:        $this->sentence = $sentence;
+./PlantUml/PlantUmlSentence.php:        $this->sentence = $sentence;
+./PlantUml/PlantUmlSentence.php:        Buffer::put($this->sentence);
+./PlantUml/PlantUmlParameter.php:        $this->name = $name;
+./PlantUml/PlantUmlParameter.php:        $this->type = $type;
+./PlantUml/PlantUmlParameter.php:        return $this->name;
+./PlantUml/PlantUmlParameter.php:        return $this->type;
+./PlantUml/PlantUmlParameter.php:        $this->type = $type;
+./PlantUml/PlantUmlParameter.php:        if($this->name) {
+./PlantUml/PlantUmlParameter.php:            return "{$this->name}: {$this->type}";
+./PlantUml/PlantUmlParameter.php:        return $this->type;
+./PlantUml/PlantUmlEnum.php:        $this->name = $name;
+./PlantUml/PlantUmlEnum.php:        $this->hasBody = $functionDefinition;
+./PlantUml/PlantUmlEnum.php:        Buffer::put("enum {$this->name}", !$this->hasBody);
+./PlantUml/PlantUmlEnum.php:        if ($this->hasBody) {
+./PlantUml/PlantUmlEnum.php:        if (!$this->hasBody) {
+./PlantUml/PlantUmlMethod.php:        $this->name = $name;
+./PlantUml/PlantUmlMethod.php:        return $this->name;
+./PlantUml/PlantUmlMethod.php:        $this->return = $return;
+./PlantUml/PlantUmlMethod.php:        return $this->prefix;
+./PlantUml/PlantUmlMethod.php:        $this->prefix = $prefix;
+./PlantUml/PlantUmlMethod.php:        $this->parameters[] = $parameter;
+./PlantUml/PlantUmlMethod.php:        if (count($this->parameters) == 0)
+./PlantUml/PlantUmlMethod.php:        foreach ($this->parameters as $parameter) {
+./PlantUml/PlantUmlMethod.php:            $list[] = $parameter->toString();
+./PlantUml/PlantUmlMethod.php:        $this->guessVisibility(); // Guess visibility if not set
+./PlantUml/PlantUmlMethod.php:        if ($this->getVisibility() != "") {
+./PlantUml/PlantUmlMethod.php:            Buffer::put("{$this->getVisibilitySymbol()} ", false);
+./PlantUml/PlantUmlMethod.php:        if ($this->prefix != "") {
+./PlantUml/PlantUmlMethod.php:            Buffer::put("{$this->prefix} ", false);
+./PlantUml/PlantUmlMethod.php:        Buffer::put("{$this->name}(", false);
+./PlantUml/PlantUmlMethod.php:        $this->putParameters();
+./PlantUml/PlantUmlMethod.php:        if ($this->return != "") {
+./PlantUml/PlantUmlMethod.php:            Buffer::put("): {$this->return}");
+./PlantUml/PlantUmlExtension.php:        $this->name = $name;
+./PlantUml/PlantUmlExtension.php:        $this->expression = $expression;
+./PlantUml/PlantUmlExtension.php:        $this->expression = $expression;
+./PlantUml/PlantUmlExtension.php:        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+./PlantUml/PlantUmlExtension.php:        $this->setSentence("{$this->name} <|-- {$expression}");
+./PlantUml/PlantUmlLink.php:        $this->name = $name;
+./PlantUml/PlantUmlLink.php:        $this->expression = $expression;
+./PlantUml/PlantUmlLink.php:        $this->expression = $expression;
+./PlantUml/PlantUmlLink.php:        $expression = ($this->expression instanceof Expression) ? $this->expression->toString() : $this->expression;
+./PlantUml/PlantUmlLink.php:        $this->setSentence("{$this->name} -- {$expression}");
+./Python/PyClass.php:        $this->name = $name;
+./Python/PyClass.php:        $this->superclass = $superclass;
+./Python/PyClass.php:        $prolog = $this->addTextBlock()->as("prolog");
+./Python/PyClass.php:        $prolog->getFooter()->addNewLine();
+./Python/PyClass.php:        $prolog->setConditionalFooter(true);
+./Python/PyClass.php:        $constants = $this->addTextBlock()->as("constants");
+./Python/PyClass.php:        $constants->getFooter()->addNewLine();
+./Python/PyClass.php:        $constants->setConditionalFooter(true);
+./Python/PyClass.php:        $members = $this->addTextBlock()->as("members");
+./Python/PyClass.php:        $members->getFooter()->addNewLine();
+./Python/PyClass.php:        $members->setConditionalFooter(true);
+./Python/PyClass.php:        $methods = $this->addTextBlock()->as("methods");
+./Python/PyClass.php:        $this->superclass = $superclass;
+./Python/PyClass.php:        $this->imports[$classname] = $classname;
+./Python/PyClass.php:        Buffer::put("class {$this->name}", false);
+./Python/PyClass.php:        if ($this->superclass != "") {
+./Python/PyClass.php:            Buffer::put(" ({$this->superclass})", false);
+./Python/PyClass.php:        if (count($this->imports) > 0) {
+./Python/PyClass.php:            foreach ($this->imports as $classname) {
+./Python/PyIf.php:        "<default>" => "Adds stuff to the if-then body",
+./Python/PyIf.php:        "else" => "Adds stuff to the if-else body (optional)",
+./Python/PyIf.php:        $this->condition = $condition;
+./Python/PyIf.php:        $elseHeader->addUntab();
+./Python/PyIf.php:        $elseHeader->addString("else:");
+./Python/PyIf.php:        $elseHeader->addTab();
+./Python/PyIf.php:        $this->setPlace($elseIf, "else-if");
+./Python/PyIf.php:        $else->setHeader($elseHeader);
+./Python/PyIf.php:        $else->setConditionalHeader(true);
+./Python/PyIf.php:        $this->setPlace($else, "else");
+./Python/PyIf.php:        $condition = Expression::string($this->condition);
+./Python/PyIf.php:        $this->getPlace("else-if")->dump();
+./Python/PyIf.php:        $this->getPlace("else")->dump();
+./Python/PyCommentLineSeparator.php:            $str .= str_repeat("*", $width - strlen($str));
+./Python/PyCommentLine.php:        $this->line = trim($line);
+./Python/PyCommentLine.php:        $this->bottomEmptyLine = $bottomEmptyLine;
+./Python/PyCommentLine.php:        Buffer::put("# {$this->line}");
+./Python/PyCommentLine.php:        if ($this->bottomEmptyLine) {
+./Python/PySentence.php:        $this->sentence = $sentence;
+./Python/PySentence.php:        $this->comment = $comment;
+./Python/PySentence.php:        $this->sentence = $sentence;
+./Python/PySentence.php:        $this->comment = $comment;
+./Python/PySentence.php:        $commentStr = ($this->comment != "") ? " # {$this->comment}" : "";
+./Python/PySentence.php:        Buffer::put("{$this->sentence}{$commentStr}");
+./Python/PyLValue.php:        $this->name = $name;
+./Python/PyLValue.php:        $this->expression = $expression;
+./Python/PyLValue.php:        $this->expression = $expression;
+./Python/PyLValue.php:        $expression = Expression::string($this->expression);
+./Python/PyLValue.php:        $this->setSentence("{$this->name} = {$expression}");
+./Python/PyFor.php:        $this->arrayName = $arrayName;
+./Python/PyFor.php:        $this->elementName = $elementName;
+./Python/PyFor.php:        $arrayName = Expression::string($this->arrayName);
+./Python/PyFor.php:        $elementName = Expression::string($this->elementName);
+./Python/PyFunction.php:        $this->name = $name;
+./Python/PyFunction.php:        return $this->name;
+./Python/PyFunction.php:        $this->parameters[] = $parameter;
+./Python/PyFunction.php:        if (count($this->decorators) > 0) {
+./Python/PyFunction.php:            foreach ($this->decorators as $decorator) {
+./Python/PyFunction.php:        if (!$hasSelfParameter && count($this->parameters) == 0)
+./Python/PyFunction.php:        foreach ($this->parameters as $parameter) {
+./Python/PyFunction.php:            $list[] = $parameter->toString();
+./Python/PyFunction.php:        $this->decorators[$decorator] = $decorator;
+./Python/PyFunction.php:        if (count($this->decorators) > 0) {
+./Python/PyFunction.php:            foreach ($this->decorators as $decorator) {
+./Python/PyFunction.php:        Buffer::put("def {$this->name}(", false);
+./Python/PyFunction.php:        $this->putParameters();
+./Python/PyWhile.php:        $this->condition = $condition;
+./Python/PyWhile.php:        $condition = Expression::string($this->condition);
+./Python/PyDictionary.php:        $this->name = $name;
+./Python/PyDictionary.php:        return $this->name;
+./Python/PyDictionary.php:        $this->values[] = $value;
+./Python/PyDictionary.php:        Buffer::put("{$this->name} = {");
+./Python/PyDictionary.php:        $len = count($this->values);
+./Python/PyDictionary.php:        foreach ($this->values as $value) {
+./Python/PyDictionary.php:            $len--;
+./Python/PyFile.php:        $this->brief = $brief;
+./Python/PyFile.php:        $this->allowDate = $allowDate;
+./Python/PyFile.php:        $this->allowNote = $allowNote;
+./Python/PyFile.php:        $this->addHeader();
+./Python/PyFile.php:        $this->addSections();
+./Python/PyFile.php:        $this->addFooter();
+./Python/PyFile.php:        $header = $this->getHeader();
+./Python/PyFile.php:        $comment = $header->addCommentBlock("", true);
+./Python/PyFile.php:        $comment->addLine("@file {$this->getFilename()}");
+./Python/PyFile.php:        $comment->addLine("");
+./Python/PyFile.php:            $comment->addLine("@author {$author}");
+./Python/PyFile.php:            $comment->addLine("@license {$license}");
+./Python/PyFile.php:        if ($this->allowDate && $timeZone) {
+./Python/PyFile.php:            $comment->addLine("");
+./Python/PyFile.php:            $date = $dateTime->format("Y-m-d H:i");
+./Python/PyFile.php:            $comment->addLine("@date {$date}");
+./Python/PyFile.php:        if ($this->allowNote && $note) {
+./Python/PyFile.php:            $comment->addLine("");
+./Python/PyFile.php:            $comment->addLine("@note {$note}");
+./Python/PyFile.php:        if ($this->brief) {
+./Python/PyFile.php:            $comment->addLine("");
+./Python/PyFile.php:            $comment->addLine("@brief");
+./Python/PyFile.php:            $comment->addLine(Buffer::getTab() . $this->brief);
+./Python/PyFile.php:        $header->addNewLine();
+./Python/PyFile.php:            $section = $this->addTextBlock()->as($id, $label);
+./Python/PyFile.php:                $section->getHeader()->addCommentLineSep($label, 80);
+./Python/PyFile.php:                $section->setConditionalHeader(true);
+./Python/PyFile.php:            $section->getFooter()->addNewLine();
+./Python/PyFile.php:            $section->setConditionalFooter(true);
+./Python/PyFile.php:        $this->getFooter()->addNewLine();
+./Python/PyCommentBlock.php:            $this->addLine($line);
+./Python/PyCommentBlock.php:            $this->lines = $this->lines + explode("\n", $line);
+./Python/PyCommentBlock.php:            $this->lines[] = $line;
+./Python/PyCommentBlock.php:        $this->addLine($str);
+./Python/PyCommentBlock.php:        foreach ($this->lines as $line) {
+./Python/PyElseIf.php:        "<default>" => "Adds stuff to the else if-then body",
+./Python/PyElseIf.php:        $this->condition = $condition;
+./Python/PyElseIf.php:        $condition = Expression::string($this->condition);
+./Python/PyLangSupport.php: * php-fast-code
+./Python/PyLangSupport.php:        "comment-line" => \ItiCps\Code\Python\PyCommentLine::class,
+./Python/PyLangSupport.php:        "comment-line-sep" => \ItiCps\Code\Python\PyCommentLineSeparator::class,
+./Python/PyLangSupport.php:        "comment-block" => \ItiCps\Code\Python\PyCommentBlock::class,
+./Python/PyLangSupport.php:        "else-if" => \ItiCps\Code\Python\PyElseIf::class,
+./Python/PyLangSupport.php:        Code::addLanguage("python", $this->constructs);
+./Python/PyTry.php:        $catchHeader->addUntab();
+./Python/PyTry.php:            $catchHeader->addString("except {$condition}:");
+./Python/PyTry.php:            $catchHeader->addString("except:");
+./Python/PyTry.php:        $catchHeader->addTab();
+./Python/PyTry.php:        $catch->setHeader($catchHeader);
+./Python/PyTry.php:        $this->setPlace($catch, "catch");
+./Python/PyTry.php:        $this->getPlace("catch")->dump();
+./Python/PyParameter.php:        $this->name = $name;
+./Python/PyParameter.php:        $this->value = $value;
+./Python/PyParameter.php:        return $this->value;
+./Python/PyParameter.php:        $this->value = $value;
+./Python/PyParameter.php:        return $this->name;
+./Python/PyParameter.php:        $str = $this->getName();
+./Python/PyParameter.php:        if ($this->getValue() != "") {
+./Python/PyParameter.php:            $value = $this->getValue();
+./Buffer.php:        return $this->tabSize;
+./Buffer.php:        $this->tabSize = $tabSize;
+./Buffer.php:        return str_repeat(" ", $this->tabSize);
+./Buffer.php:        $this->column += $inc;
+./Buffer.php:        $this->column -= $dec;
+./Buffer.php:        if ($this->column < 0) {
+./Buffer.php:            $this->column = 0;
+./Buffer.php:        $tab = str_repeat(" ", $this->tabSize * $column);
+./Buffer.php:        if ($this->lastNewline) {
+./Buffer.php:            $input = $this->indent($input, $this->column);
+./Buffer.php:        $this->write($input, $newline);
+./Buffer.php:        $this->lastNewline = $newline;
+./Buffer.php:        $this->lastNewline = true;
+./Core/Text.php: * php-fast-code
+./Core/Text.php:        $this->dump();
+./Core/CodeHeaderTrait.php:        $header = $this->getHeader();
+./Core/CodeHeaderTrait.php:        $comment = $header->addCommentBlock("", true);
+./Core/CodeHeaderTrait.php:        $comment->addLine("@file {$this->getFilename()}");
+./Core/CodeHeaderTrait.php:        $comment->addLine("");
+./Core/CodeHeaderTrait.php:            $comment->addLine("@author {$author}");
+./Core/CodeHeaderTrait.php:            $comment->addLine("@license {$license}");
+./Core/CodeHeaderTrait.php:        if ($this->isAllowedDate() && $timeZone) {
+./Core/CodeHeaderTrait.php:            $comment->addLine("");
+./Core/CodeHeaderTrait.php:            $date = $dateTime->format("Y-m-d H:i");
+./Core/CodeHeaderTrait.php:            $comment->addLine("@date {$date}");
+./Core/CodeHeaderTrait.php:        if ($this->isAllowedNote() && $note) {
+./Core/CodeHeaderTrait.php:            $comment->addLine("");
+./Core/CodeHeaderTrait.php:            $comment->addLine("@note {$note}");
+./Core/CodeHeaderTrait.php:        if ($this->brief) {
+./Core/CodeHeaderTrait.php:            $comment->addLine("");
+./Core/CodeHeaderTrait.php:            $comment->addLine("@brief");
+./Core/CodeHeaderTrait.php:            $comment->addLine(Buffer::getTab() . $this->brief);
+./Core/CodeHeaderTrait.php:        $header->addNewLine();
+./Core/HeaderFooterTrait.php: * php-fast-code
+./Core/HeaderFooterTrait.php:        if (is_null($this->header)) {
+./Core/HeaderFooterTrait.php:            $this->header = new TextBlock();
+./Core/HeaderFooterTrait.php:        return $this->header;
+./Core/HeaderFooterTrait.php:        if (is_null($this->footer)) {
+./Core/HeaderFooterTrait.php:            $this->footer = new TextBlock();
+./Core/HeaderFooterTrait.php:        return $this->footer;
+./Core/HeaderFooterTrait.php:        $this->header = $header;
+./Core/HeaderFooterTrait.php:        $this->footer = $footer;
+./Core/TextBlock.php: * php-fast-code
+./Core/TextBlock.php:        $this->allow(TextBlock::class, Text::class);
+./Core/TextBlock.php:        $this->conditionalHeader = $conditionalHeader;
+./Core/TextBlock.php:        $this->conditionalFooter = $conditionalFooter;
+./Core/TextBlock.php:        if (!$this->conditionalHeader || $this->hasContents()) {
+./Core/TextBlock.php:            $this->dumpNode($this->header);
+./Core/TextBlock.php:        if (!$this->conditionalFooter || $this->hasContents()) {
+./Core/TextBlock.php:            $this->dumpNode($this->footer);
+./Core/TextString.php:        $this->text = $text;
+./Core/TextString.php:        Buffer::put($this->text);
+./Core/PlaceHolderTrait.php:        return $this->getPlace($name);
+./Core/PlaceHolderTrait.php:        if (isset($this->places[$name])) {
+./Core/PlaceHolderTrait.php:            return $this->places[$name];
+./Core/PlaceHolderTrait.php:            return $this->getPlace($path[0], $ignoreError)?->getPlace($path[1], $ignoreError);
+./Core/PlaceHolderTrait.php:        if (!isset($this->places[$name])) {
+./Core/PlaceHolderTrait.php:            $this->places[$name] = $node;
+./Core/PlaceHolderTrait.php:                $node->setPlaceName($name);
+./Core/PlaceHolderTrait.php:        unset($this->places[$name]);
+./Core/PlaceHolderTrait.php:        if (isset($this->placesDoc[$name])) {
+./Core/PlaceHolderTrait.php:            return $this->placesDoc[$name];
+./Core/PlaceHolderTrait.php:        $this->placesDoc[$name] = $text;
+./Core/View.php:            $this->unsetPlace($name);
+./Core/View.php:        $this->setPlace($node, $name, false);
+./Core/View.php:        $this->unsetPlace($name);
+./Core/File.php:        $this->allow(TextBlock::class, Text::class);
+./Core/File.php:            $this->filename = $filename;
+./Core/File.php:            $this->filename = "{$filename}.{$extension}";
+./Core/File.php:        return $this->filename;
+./Core/File.php:        Log::info("Creating file: '{$this->filename}'");
+./Core/File.php:        $this->dumpNode($this->header);
+./Core/File.php:        $this->dumpNode($this->footer);
+./Core/File.php:        file_put_contents($this->filename, ob_get_clean());
+./Core/Block.php: * php-fast-code
+./Core/Block.php:                foreach ($node->getContents() as $child) {
+./Core/Block.php:                    $allowed = $node->isAllowed($child, $allowedClasses);
+./Core/Block.php:                        Log::error("Child node of type '{$child->getNodeClassName()}' is not allowed!");
+./Core/Block.php:        $this->allowedClasses = $classes;
+./Core/Block.php:        if (!empty($this->allowedClasses)) {
+./Core/Block.php:            $allowed = $this->isAllowed($node, $this->allowedClasses);
+./Core/Block.php:                $current = $node->getNodeClassName();
+./Core/Block.php:                $container = $this->getNodeClassName();
+./Core/Block.php:        foreach ($this->allowedClasses as $className) {
+./Core/Block.php:            $info[] = $this->getNodeClassName($className);
+./Core/Block.php:        return $this->appendNode($name, $arguments);
+./Core/Block.php:        return $this->appendContents($node);
+./Core/Block.php:        $this->checkContent($node);
+./Core/Block.php:        $this->contents[] = $node;
+./Core/Block.php:        $node->setParent($this);
+./Core/Block.php:        return $this->prependNode($name, $arguments);
+./Core/Block.php:        return $this->prependContents($node);
+./Core/Block.php:        $this->checkContent($node);
+./Core/Block.php:        array_unshift($this->contents, $node);
+./Core/Block.php:        $node->setParent($this);
+./Core/Block.php:        if (!is_null($this->parent)) {
+./Core/Block.php:            $this->parent->setPlace($this, $name);
+./Core/Block.php:                $this->parent->setPlaceDoc($name, $doc);
+./Core/Block.php:        foreach ($this->contents as $item) {
+./Core/Block.php:            $this->dumpNode($item);
+./Core/Block.php:            $node->preDump();
+./Core/Block.php:        $node->dump();
+./Core/Block.php:            $node->postDump();
+./Core/Block.php:        return $this->contents;
+./Core/Block.php:        return (!empty($this->contents));
+./Core/Block.php:        preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $methodName, $match);
+./Core/Block.php:                return $this->appendNode($name, $arguments);
+./Core/Block.php:                return $this->prependNode($name, $arguments);
+./Core/Directory.php:        $this->allow(File::class, Directory::class);
+./Core/Directory.php:        $this->name = $name;
+./Core/Directory.php:        return $this->name;
+./Core/Directory.php:        if (!is_dir($this->name)) {
+./Core/Directory.php:            $rc = mkdir($this->name, 0777, true);
+./Core/Directory.php:            if (!$rc && !is_dir($this->name)) {
+./Core/Directory.php:                Log::critical("Directory '{$this->name}' cannot be created in '{$cwd}'");
+./Core/Directory.php:            Log::info("New directory '{$this->name}'");
+./Core/Directory.php:            Log::info("Directory '{$this->name}' already exists");
+./Core/Directory.php:        chdir($this->name);
+./Core/Directory.php:        $parent->setPlace($this, $this->getName());
+./Core/Node.php:        return $this->nodeName;
+./Core/Node.php:        $this->nodeName = $nodeName;
+./Core/Node.php:        return $this->placeName;
+./Core/Node.php:        $this->placeName = $placeName;
+./Core/Node.php:        return $this->parent;
+./Core/Node.php:        $this->parent = $parent;
+./Core/Expression.php:        return ($value instanceof Expression) ? $value->toString() : $value;
+./NodeFactory.php:        $this->lang = $lang;
+./NodeFactory.php:        $this->repository = $repository;
+./NodeFactory.php:        return $this->lang;
+./NodeFactory.php:        if (!array_key_exists($nodeName, $this->repository)) {
+./NodeFactory.php:            throw new \LogicException("Node '$nodeName' does not exist in language '{$this->lang}'");
+./NodeFactory.php:        $className = $this->repository[$nodeName];
+./NodeFactory.php:        $node->setNodeName($nodeName);
+./NodeFactory.php:        preg_match("/^([a-z]*)([A-Z][a-zA-Z]*)/", $methodName, $match);
+./NodeFactory.php:                return $this->create($name, ...$arguments);
+./Typescript/TSLangSupport.php: * php-fast-code
+./Typescript/TSLangSupport.php:        "comment-line" => \ItiCps\Code\Typescript\TSCommentLine::class,
+./Typescript/TSLangSupport.php:        "comment-line-sep" => \ItiCps\Code\Typescript\TSCommentLineSeparator::class,
+./Typescript/TSLangSupport.php:        "comment-block" => \ItiCps\Code\Typescript\TSCommentBlock::class,
+./Typescript/TSLangSupport.php:        "data-type" => \ItiCps\Code\Typescript\TSDataType::class,
+./Typescript/TSLangSupport.php:        "else-if" => \ItiCps\Code\Typescript\TSElseIf::class,
+./Typescript/TSLangSupport.php:        "for-each" => \ItiCps\Code\Typescript\TSForEach::class,
+./Typescript/TSLangSupport.php:        "var-decl" => \ItiCps\Code\Typescript\TSVarDecl::class,
+./Typescript/TSLangSupport.php:        Code::addLanguage("ts", $this->constructs);
+./Typescript/TSFor.php:        $this->arrayName = $arrayName;
+./Typescript/TSFor.php:        $this->elementName = $elementName;
+./Typescript/TSFor.php:        $this->useIn = $useIn;
+./Typescript/TSFor.php:        $arrayName = Expression::string($this->arrayName);
+./Typescript/TSFor.php:        $elementName = Expression::string($this->elementName);
+./Typescript/TSFor.php:        if ($this->useIn) {
+./Typescript/TSMethod.php:        $this->name = $name;
+./Typescript/TSMethod.php:        $this->return = $return;
+./Typescript/TSMethod.php:        $this->prefix = $prefix;
+./Typescript/TSMethod.php:        if($this->prefix) {
+./Typescript/TSMethod.php:            $prefixStr = "{$this->prefix} ";
+./Typescript/TSMethod.php:        Buffer::put("{$prefixStr}{$this->name} (", false);
+./Typescript/TSMethod.php:        $this->putParameters(false);
+./Typescript/TSMethod.php:        if($this->return) {
+./Typescript/TSMethod.php:            $returnStr = ": {$this->return}";
+./Typescript/TSMember.php:        $this->name = $name;
+./Typescript/TSMember.php:        $this->type = $type;
+./Typescript/TSMember.php:        $this->value = $value;
+./Typescript/TSMember.php:        $this->comment = $comment;
+./Typescript/TSMember.php:        $this->type = $type;
+./Typescript/TSMember.php:        $this->value = $value;
+./Typescript/TSMember.php:        $this->prefix = $prefix;
+./Typescript/TSMember.php:        if ($this->type == "") {
+./Typescript/TSMember.php:            Log::critical("Variable '{$this->name}' declaration has no type");
+./Typescript/TSMember.php:        if ($this->prefix) {
+./Typescript/TSMember.php:            Buffer::put("{$this->prefix} ", false);
+./Typescript/TSMember.php:        Buffer::put("{$this->name}: {$this->type}", false);
+./Typescript/TSMember.php:        $value = Expression::string($this->value);
+./Typescript/TSMember.php:        $commentStr = (!empty($this->comment)) ? " // {$this->comment}" : "";
+./Typescript/TSType.php:        $this->name = $name;
+./Typescript/TSType.php:        return $this->name;
+./Typescript/TSType.php:        $this->exported = $exported;
+./Typescript/TSType.php:        if ($this->exported) {
+./Typescript/TSType.php:        Buffer::put("{$export}type {$this->getName()} = {");
+./Typescript/TSChain.php:        $this->chain = $chain;
+./Typescript/TSChain.php:        $this->function = $function;
+./Typescript/TSChain.php:        $this->end = $end;
+./Typescript/TSChain.php:        Buffer::put(".{$this->chain}( {$this->function}(", false);
+./Typescript/TSChain.php:        $this->putParameters(false);
+./Typescript/TSChain.php:        Buffer::put("}){$this->end}");
+./Typescript/TSCase.php:        $this->addLabel($label);
+./Typescript/TSCase.php:        $this->breakRequired = $breakRequired;
+./Typescript/TSCase.php:        $this->labels[] = $label;
+./Typescript/TSCase.php:        $this->breakRequired = $breakRequired;
+./Typescript/TSCase.php:        foreach ($this->labels as $label) {
+./Typescript/TSCase.php:        if ($this->breakRequired) {
+./Typescript/TSElseIf.php:        "<default>" => "Adds stuff to the else if-then body",
+./Typescript/TSElseIf.php:        $this->condition = $condition;
+./Typescript/TSElseIf.php:        $condition = Expression::string($this->condition);
+./Typescript/TSVarDecl.php:        $this->name = $name;
+./Typescript/TSVarDecl.php:        $this->type = $type;
+./Typescript/TSVarDecl.php:        $this->value = $value;
+./Typescript/TSVarDecl.php:        return $this->name;
+./Typescript/TSVarDecl.php:        $this->prefix = $prefix;
+./Typescript/TSVarDecl.php:        $this->type = $type;
+./Typescript/TSVarDecl.php:        $this->value = $value;
+./Typescript/TSVarDecl.php:        if ($this->type == "") {
+./Typescript/TSVarDecl.php:            Log::critical("Variable '{$this->name}' declaration has no type");
+./Typescript/TSVarDecl.php:        if (!empty($this->prefix)) {
+./Typescript/TSVarDecl.php:            Buffer::put("{$this->prefix} ", false);
+./Typescript/TSVarDecl.php:        $value = Expression::string($this->value);
+./Typescript/TSVarDecl.php:            $this->setSentence("{$this->name}: {$this->type} = {$value}");
+./Typescript/TSVarDecl.php:            $this->setSentence("{$this->name}: {$this->type}");
+./Typescript/TSSentence.php:        $this->sentence = $sentence;
+./Typescript/TSSentence.php:        $this->comment = $comment;
+./Typescript/TSSentence.php:        $this->sentence = $sentence;
+./Typescript/TSSentence.php:        $this->comment = $comment;
+./Typescript/TSSentence.php:        $commentStr = ($this->comment != "") ? " // {$this->comment}" : "";
+./Typescript/TSSentence.php:        Buffer::put("{$this->sentence};{$commentStr}");
+./Typescript/TSSwitch.php:        $this->allow(TSCase::class);
+./Typescript/TSSwitch.php:        $this->expression = $expression;
+./Typescript/TSSwitch.php:        $defaultHeader->addUntab();
+./Typescript/TSSwitch.php:        $defaultHeader->addString("default:");
+./Typescript/TSSwitch.php:        $defaultHeader->addTab();
+./Typescript/TSSwitch.php:        $default->setHeader($defaultHeader);
+./Typescript/TSSwitch.php:        $default->setConditionalHeader(true);
+./Typescript/TSSwitch.php:        $this->setPlace($default, "default");
+./Typescript/TSSwitch.php:        $this->expression = $expression;
+./Typescript/TSSwitch.php:        $expression = Expression::string($this->expression);
+./Typescript/TSSwitch.php:        $this->getPlace("default")->dump();
+./Typescript/TSClass.php:        $this->name = $name;
+./Typescript/TSClass.php:        $membersBlock = $this->addTextBlock()->as("members");
+./Typescript/TSClass.php:        $membersBlock->getFooter()->addNewLine();
+./Typescript/TSClass.php:        $membersBlock->setConditionalFooter(true);
+./Typescript/TSClass.php:        $methodsBlock = $this->addTextBlock()->as("methods");
+./Typescript/TSClass.php:        return $this->name;
+./Typescript/TSClass.php:        $this->abstract = $abstract;
+./Typescript/TSClass.php:        $this->exported = $exported;
+./Typescript/TSClass.php:        $this->parentClass = $parentClass;
+./Typescript/TSClass.php:        if ($this->exported) {
+./Typescript/TSClass.php:        if ($this->abstract) {
+./Typescript/TSClass.php:        if ($this->parentClass) {
+./Typescript/TSClass.php:            $extends = " extends {$this->parentClass}";
+./Typescript/TSClass.php:        Buffer::put("{$export}{$abstract}class {$this->getName()}$extends {");
+./Typescript/TSImport.php:        $this->name = $name;
+./Typescript/TSImport.php:        $this->path = $path;
+./Typescript/TSImport.php:        Buffer::put("import { {$this->name} } from '{$this->path}';");
+./Typescript/TSEnum.php:        $this->name = $name;
+./Typescript/TSEnum.php:        return $this->name;
+./Typescript/TSEnum.php:        $this->literals[$name] = $label;
+./Typescript/TSEnum.php:        Buffer::put("export enum {$this->getName()} {");
+./Typescript/TSEnum.php:        foreach ($this->literals as $name => $label) {
+./Typescript/TSIf.php:        "<default>" => "Adds stuff to the if-then body",
+./Typescript/TSIf.php:        "else" => "Adds stuff to the if-else body (optional)",
+./Typescript/TSIf.php:        $this->condition = $condition;
+./Typescript/TSIf.php:        $elseHeader->addUntab();
+./Typescript/TSIf.php:        $elseHeader->addString("} else {");
+./Typescript/TSIf.php:        $elseHeader->addTab();
+./Typescript/TSIf.php:        $this->setPlace($elseIf, "else-if");
+./Typescript/TSIf.php:        $else->setHeader($elseHeader);
+./Typescript/TSIf.php:        $else->setConditionalHeader(true);
+./Typescript/TSIf.php:        $this->setPlace($else, "else");
+./Typescript/TSIf.php:        $condition = Expression::string($this->condition);
+./Typescript/TSIf.php:        $this->getPlace("else-if")->dump();
+./Typescript/TSIf.php:        $this->getPlace("else")->dump();
+./Typescript/TSCommentLineSeparator.php:            $str .= str_repeat("*", $width - strlen($str));
+./Typescript/TSFile.php:        $this->addSections();
+./Typescript/TSFile.php:            $section = $this->addTextBlock()->as($id, $label);
+./Typescript/TSFile.php:                $section->getHeader()->addCommentLineSep($label, 80);
+./Typescript/TSFile.php:                $section->setConditionalHeader(true);
+./Typescript/TSFile.php:            $section->getFooter()->addNewLine();
+./Typescript/TSFile.php:            $section->setConditionalFooter(true);
+./Typescript/ParametersTrait.php:        $this->parameters[] = $parameter;
+./Typescript/ParametersTrait.php:        if (empty($this->parameters)) {
+./Typescript/ParametersTrait.php:        foreach ($this->parameters as $parameter) {
+./Typescript/ParametersTrait.php:            $list[] = $parameter->toString();
+./Typescript/TSParameter.php:        $this->name = $name;
+./Typescript/TSParameter.php:        $this->type = $type;
+./Typescript/TSParameter.php:        return $this->name;
+./Typescript/TSParameter.php:        return $this->type;
+./Typescript/TSParameter.php:        return "{$this->name}: {$this->type}";
+./Typescript/TSCommentBlock.php:        $this->docFormat = $docFormat;
+./Typescript/TSCommentBlock.php:            $this->addLine($line);
+./Typescript/TSCommentBlock.php:            $this->lines = $this->lines + explode("\n", $line);
+./Typescript/TSCommentBlock.php:            $this->lines[] = $line;
+./Typescript/TSCommentBlock.php:        $this->addLine($str);
+./Typescript/TSCommentBlock.php:        Buffer::put("/*" . (($this->docFormat) ? "*" : ""));
+./Typescript/TSCommentBlock.php:        foreach ($this->lines as $line) {
+./Typescript/TSCommentLine.php:        $this->line = trim($line);
+./Typescript/TSCommentLine.php:        $this->blockComments = $blockComments;
+./Typescript/TSCommentLine.php:        $this->bottomEmptyLine = $bottomEmptyLine;
+./Typescript/TSCommentLine.php:        $prefix = ($this->blockComments) ? "/*" : "//";
+./Typescript/TSCommentLine.php:        $prefix .= (substr($this->line, 0, 1) == "*") ? "" : " ";
+./Typescript/TSCommentLine.php:        $suffix = (substr($this->line, -1, 1) == "*") ? "" : " ";
+./Typescript/TSCommentLine.php:        $suffix .= ($this->blockComments) ? "*/" : "";
+./Typescript/TSCommentLine.php:        Buffer::put("{$prefix}{$this->line}{$suffix}");
+./Typescript/TSCommentLine.php:        if ($this->bottomEmptyLine) {
+./Typescript/TSLValue.php:        $this->name = $name;
+./Typescript/TSLValue.php:        $this->expression = $expression;
+./Typescript/TSLValue.php:        $this->expression = $expression;
+./Typescript/TSLValue.php:        $expression = Expression::string($this->expression);
+./Typescript/TSLValue.php:        $this->setSentence("{$this->name} = {$expression}");
+./Typescript/TSDataType.php:        $this->constructor = $constructor;
+./Typescript/TSDataType.php:        Buffer::put("export class {$this->getName()} {");
+./Typescript/TSDataType.php:        $this->constructor->dump();
+./Typescript/TSForEach.php:        $this->arrayName = $arrayName;
+./Typescript/TSForEach.php:        $this->elementName = $elementName;
+./Typescript/TSForEach.php:        $this->elementType = $elementType;
+./Typescript/TSForEach.php:        $arrayName = Expression::string($this->arrayName);
+./Typescript/TSForEach.php:        $elementName = Expression::string($this->elementName);
+./Typescript/TSForEach.php:        $elementType = Expression::string($this->elementType);
+./Cpp/CppEnumClass.php:        $this->name = $name;
+./Cpp/CppEnumClass.php:        $this->values[$value] = $value;
+./Cpp/CppEnumClass.php:        Buffer::put("enum class {$this->name} {");
+./Cpp/CppEnumClass.php:        $len = count($this->values);
+./Cpp/CppEnumClass.php:        foreach ($this->values as $value) {
+./Cpp/CppEnumClass.php:            $len--;
+./Cpp/CppEnumClass.php:        if(count($this->values)) {
+./Cpp/CppTry.php:        $catchHeader->addUntab();
+./Cpp/CppTry.php:        $catchHeader->addString("} catch ({$condition}) {");
+./Cpp/CppTry.php:        $catchHeader->addTab();
+./Cpp/CppTry.php:        $catch->setHeader($catchHeader);
+./Cpp/CppTry.php:        $this->setPlace($catch, "catch");
+./Cpp/CppTry.php:        $this->getPlace("catch")->dump();
+./Cpp/CppNamespace.php:        $this->name = $name;
+./Cpp/CppNamespace.php:        $name = Expression::string($this->name);
+./Cpp/CppMethod.php:        $this->suffix = $suffix;
+./Cpp/CppMethod.php:        if (empty($this->parameters)) {
+./Cpp/CppMethod.php:        foreach ($this->parameters as $parameter) {
+./Cpp/CppMethod.php:            $list[] = $parameter->toString();
+./Cpp/CppMethod.php:        if ($this->return) {
+./Cpp/CppMethod.php:            $signature = "{$this->return} {$this->name} (";
+./Cpp/CppMethod.php:            $signature = "{$this->name} (";
+./Cpp/CppMethod.php:        Buffer::put($signature, (count($this->parameters) > 0 && $this->hasBody));
+./Cpp/CppMethod.php:        $this->putParameters($this->hasBody);
+./Cpp/CppMethod.php:        if ($this->suffix) {
+./Cpp/CppMethod.php:            Buffer::put(") {$this->suffix}", false);
+./Cpp/CppMethod.php:        if ($this->hasBody) {
+./Cpp/CppMethod.php:            Buffer::put("} /* end {$this->name} */");
+./Cpp/CppLangSupport.php: * php-fast-code
+./Cpp/CppLangSupport.php:        "for-each" => \ItiCps\Code\Cpp\CppForEach::class,
+./Cpp/CppLangSupport.php:        "enum-class" => \ItiCps\Code\Cpp\CppEnumClass::class,
+./Cpp/CppLangSupport.php:        Code::addLanguage("c++", $this->constructs, "c");
+./Cpp/CppForEach.php:        $this->arrayName = $arrayName;
+./Cpp/CppForEach.php:        $this->arrayType = $arrayType;
+./Cpp/CppForEach.php:        $this->elementName = $elementName;
+./Cpp/CppForEach.php:        $arrayName = Expression::string($this->arrayName);
+./Cpp/CppForEach.php:        $arrayType = Expression::string($this->arrayType);
+./Cpp/CppForEach.php:        $elementName = Expression::string($this->elementName);
+./Cpp/CppMember.php:        $this->name = $name;
+./Cpp/CppMember.php:        $this->type = $type;
+./Cpp/CppMember.php:        $this->value = $value;
+./Cpp/CppMember.php:        $this->type = $type;
+./Cpp/CppMember.php:        $this->value = $value;
+./Cpp/CppMember.php:        if (!empty($this->type)) {
+./Cpp/CppMember.php:            Buffer::put("{$this->type} ", false);
+./Cpp/CppMember.php:        Buffer::put("{$this->name}", false);
+./Cpp/CppMember.php:        if (!is_null($this->value)) {
+./Cpp/CppMember.php:            Buffer::put(" { {$this->value} }", false);
+./Cpp/CppClass.php:        $this->name = $name;
+./Cpp/CppClass.php:        $this->superclasses = $superclasses;
+./Cpp/CppClass.php:        $header->addUntab();
+./Cpp/CppClass.php:        $header->addString("public:");
+./Cpp/CppClass.php:        $header->addTab();
+./Cpp/CppClass.php:        $visibilityBlock = $this->addTextBlock()->as("constants");
+./Cpp/CppClass.php:        $visibilityBlock->setHeader($header);
+./Cpp/CppClass.php:        $visibilityBlock->setConditionalHeader(true);
+./Cpp/CppClass.php:        $visibilityBlock->getFooter()->addNewLine();
+./Cpp/CppClass.php:        $visibilityBlock->setConditionalFooter(true);
+./Cpp/CppClass.php:        $methods = $this->addTextBlock()->as("methods");
+./Cpp/CppClass.php:        $header->addUntab();
+./Cpp/CppClass.php:        $header->addString("public:");
+./Cpp/CppClass.php:        $header->addTab();
+./Cpp/CppClass.php:        $visibilityBlock = $methods->addTextBlock()->as("public");
+./Cpp/CppClass.php:        $visibilityBlock->setHeader($header);
+./Cpp/CppClass.php:        $visibilityBlock->setConditionalHeader(true);
+./Cpp/CppClass.php:        $header->addUntab();
+./Cpp/CppClass.php:        $header->addString("protected:");
+./Cpp/CppClass.php:        $header->addTab();
+./Cpp/CppClass.php:        $visibilityBlock = $methods->addTextBlock()->as("protected");
+./Cpp/CppClass.php:        $visibilityBlock->setHeader($header);
+./Cpp/CppClass.php:        $visibilityBlock->setConditionalHeader(true);
+./Cpp/CppClass.php:        $header->addUntab();
+./Cpp/CppClass.php:        $header->addString("private:");
+./Cpp/CppClass.php:        $header->addTab();
+./Cpp/CppClass.php:        $visibilityBlock = $methods->addTextBlock()->as("private");
+./Cpp/CppClass.php:        $visibilityBlock->setHeader($header);
+./Cpp/CppClass.php:        $visibilityBlock->setConditionalHeader(true);
+./Cpp/CppClass.php:        $header->addUntab();
+./Cpp/CppClass.php:        $header->addString("private:");
+./Cpp/CppClass.php:        $header->addTab();
+./Cpp/CppClass.php:        $visibilityBlock =  $this->addTextBlock()->as("members");
+./Cpp/CppClass.php:        $visibilityBlock->setHeader($header);
+./Cpp/CppClass.php:        $visibilityBlock->setConditionalHeader(true);
+./Cpp/CppClass.php:        return $this->name;
+./Cpp/CppClass.php:        $this->superclasses[] = $superclass;
+./Cpp/CppClass.php:        return $this->abstract;
+./Cpp/CppClass.php:        $this->abstract = $abstract;
+./Cpp/CppClass.php:        Buffer::put("class {$this->name}", false);
+./Cpp/CppClass.php:        foreach($this->superclasses as $superclass) {
+./Cpp/CppInclude.php:        $this->path = $path;
+./Cpp/CppInclude.php:        $this->system = $system;
+./Cpp/CppInclude.php:        if ($this->system) {
+./Cpp/CppInclude.php:            Buffer::put("#include <{$this->path}>");
+./Cpp/CppInclude.php:            Buffer::put("#include \"{$this->path}\"");
+./Php/VisibilityTrait.php:        if (!$this->checkVisibility($visibility)) {
+./Php/VisibilityTrait.php:            Log::critical("Invalid visibility '$visibility' for member '{$this->getName()}'");
+./Php/VisibilityTrait.php:        $this->visibility = $visibility;
+./Php/VisibilityTrait.php:        return $this->visibility;
+./Php/VisibilityTrait.php:        if ($this->visibility == "" && ($visibility = $this->getPlaceName()) != "" &&
+./Php/VisibilityTrait.php:            $this->checkVisibility($visibility)) {
+./Php/VisibilityTrait.php:            $this->setVisibility($visibility);
+./Php/PhpForEach.php:        $this->arrayName = $arrayName;
+./Php/PhpForEach.php:        $this->elementName = $elementName;
+./Php/PhpForEach.php:        $arrayName = Expression::string($this->arrayName);
+./Php/PhpForEach.php:        $elementName = Expression::string($this->elementName);
+./Php/PhpClass.php:        $this->name = $name;
+./Php/PhpClass.php:        $this->superclass = $superclass;
+./Php/PhpClass.php:        $prolog = $this->addTextBlock()->as("prolog");
+./Php/PhpClass.php:        $prolog->getFooter()->addNewLine();
+./Php/PhpClass.php:        $prolog->setConditionalFooter(true);
+./Php/PhpClass.php:        $constants = $this->addTextBlock()->as("constants");
+./Php/PhpClass.php:        $constants->getFooter()->addNewLine();
+./Php/PhpClass.php:        $constants->setConditionalFooter(true);
+./Php/PhpClass.php:        $members = $this->addTextBlock()->as("members");
+./Php/PhpClass.php:        $members->addTextBlock()->as("public");
+./Php/PhpClass.php:        $members->addTextBlock()->as("protected");
+./Php/PhpClass.php:        $members->addTextBlock()->as("private");
+./Php/PhpClass.php:        $members->getFooter()->addNewLine();
+./Php/PhpClass.php:        $members->setConditionalFooter(true);
+./Php/PhpClass.php:        $methods = $this->addTextBlock()->as("methods");
+./Php/PhpClass.php:        $methods->addTextBlock()->as("public");
+./Php/PhpClass.php:        $methods->addTextBlock()->as("protected");
+./Php/PhpClass.php:        $methods->addTextBlock()->as("private");
+./Php/PhpClass.php:        $this->superclass = $superclass;
+./Php/PhpClass.php:        return $this->abstract;
+./Php/PhpClass.php:        $this->abstract = $abstract;
+./Php/PhpClass.php:        return $this->final;
+./Php/PhpClass.php:        $this->final = $final;
+./Php/PhpClass.php:        $this->uses[$trait] = $trait;
+./Php/PhpClass.php:        if ($this->isAbstract()) {
+./Php/PhpClass.php:        } elseif ($this->isFinal()) {
+./Php/PhpClass.php:        Buffer::put("class {$this->name}", false);
+./Php/PhpClass.php:        if ($this->superclass != "") {
+./Php/PhpClass.php:            Buffer::put(" extends {$this->superclass}", false);
+./Php/PhpClass.php:        if (count($this->uses) > 0) {
+./Php/PhpClass.php:            foreach ($this->uses as $trait) {
+./Php/PhpLangSupport.php: * php-fast-code
+./Php/PhpLangSupport.php:        "for-each" => \ItiCps\Code\Php\PhpForEach::class,
+./Php/PhpLangSupport.php:        "struct-decl" => \ItiCps\Code\Php\PhpStructDecl::class,
+./Php/PhpLangSupport.php:        "cfile" => false, // Discard c-file construct from C Language
+./Php/PhpLangSupport.php:        "hfile" => false, // Discard h-file construct from C Language
+./Php/PhpLangSupport.php:        Code::addLanguage("php", $this->constructs, "c");
+./Php/PhpTry.php:        $catchHeader->addUntab();
+./Php/PhpTry.php:        $catchHeader->addString("} catch ({$condition}) {");
+./Php/PhpTry.php:        $catchHeader->addTab();
+./Php/PhpTry.php:        $catch->setHeader($catchHeader);
+./Php/PhpTry.php:        $this->setPlace($catch, "catch");
+./Php/PhpTry.php:        $this->getPlace("catch")->dump();
+./Php/PhpParameter.php:        $this->name = $name;
+./Php/PhpParameter.php:        $this->type = $type;
+./Php/PhpParameter.php:        $this->value = $value;
+./Php/PhpParameter.php:        $this->isString = $isString;
+./Php/PhpParameter.php:        $this->type = $type;
+./Php/PhpParameter.php:        $this->value = $value;
+./Php/PhpParameter.php:        $this->isString = $isString;
+./Php/PhpParameter.php:        if (!empty($this->type)) {
+./Php/PhpParameter.php:            $str .= "{$this->type} ";
+./Php/PhpParameter.php:        $str .= "\$" . $this->name;
+./Php/PhpParameter.php:        if (!is_null($this->value)) {
+./Php/PhpParameter.php:            if (($this->isString)) {
+./Php/PhpParameter.php:                $value = trim($this->value, '"');
+./Php/PhpParameter.php:                $str .= " = {$this->value}";
+./Php/PhpTrait.php:        $this->name = $name;
+./Php/PhpTrait.php:        $methods = $this->addTextBlock()->as("methods");
+./Php/PhpTrait.php:        $methods->addTextBlock()->as("public");
+./Php/PhpTrait.php:        $methods->addTextBlock()->as("protected");
+./Php/PhpTrait.php:        $methods->addTextBlock()->as("private");
+./Php/PhpTrait.php:        Buffer::put("trait {$this->name}", false);
+./Php/PhpMethod.php:        $this->prefix = $prefix;
+./Php/PhpMethod.php:        $this->static = $static;
+./Php/PhpMethod.php:        $this->final = $final;
+./Php/PhpMethod.php:        $this->abstract = $abstract;
+./Php/PhpMethod.php:        $this->hasBody = !$abstract;
+./Php/PhpMethod.php:        if ($this->final) {
+./Php/PhpMethod.php:        } elseif ($this->abstract) {
+./Php/PhpMethod.php:        if (!empty($this->getVisibility())) {
+./Php/PhpMethod.php:            Buffer::put("{$this->getVisibility()} ", false);
+./Php/PhpMethod.php:        if ($this->static) {
+./Php/PhpMethod.php:        } elseif (!empty($this->prefix)) {
+./Php/PhpMethod.php:            Buffer::put("{$this->prefix} ", false);
+./Php/PhpConst.php:        $this->name = ($uppercase) ? strtoupper($name) : $name;
+./Php/PhpConst.php:        $this->value = ($isString) ? "'{$value}'" : $value;
+./Php/PhpConst.php:        return $this->name;
+./Php/PhpConst.php:        $prefix = (!empty($this->getVisibility())) ?  "{$this->getVisibility()} " : "";
+./Php/PhpConst.php:        Buffer::put("{$prefix}const {$this->name} = {$this->value};");
+./Php/PhpEnum.php:        $this->name = $name;
+./Php/PhpEnum.php:        $this->scalarType = $scalarType;
+./Php/PhpEnum.php:        $prolog = $this->addTextBlock()->as("prolog");
+./Php/PhpEnum.php:        $prolog->getFooter()->addNewLine();
+./Php/PhpEnum.php:        $prolog->setConditionalFooter(true);
+./Php/PhpEnum.php:        $constants = $this->addTextBlock()->as("constants");
+./Php/PhpEnum.php:        $constants->getFooter()->addNewLine();
+./Php/PhpEnum.php:        $constants->setConditionalFooter(true);
+./Php/PhpEnum.php:        $methods = $this->addTextBlock()->as("methods");
+./Php/PhpEnum.php:        $methods->addTextBlock()->as("public");
+./Php/PhpEnum.php:        $methods->addTextBlock()->as("protected");
+./Php/PhpEnum.php:        $methods->addTextBlock()->as("private");
+./Php/PhpEnum.php:        $this->scalarType = $scalarType;
+./Php/PhpEnum.php:        $this->uses[$trait] = $trait;
+./Php/PhpEnum.php:        $this->cases[$case] = $value;
+./Php/PhpEnum.php:        Buffer::put("enum {$this->name}", false);
+./Php/PhpEnum.php:        if (!empty($this->scalarType)) {
+./Php/PhpEnum.php:            Buffer::put(": {$this->scalarType}", false);
+./Php/PhpEnum.php:        if (!empty($this->uses)) {
+./Php/PhpEnum.php:            foreach ($this->uses as $trait) {
+./Php/PhpEnum.php:        if (!empty($this->cases)) {
+./Php/PhpEnum.php:            foreach ($this->cases as $case => $value) {
+./Php/PhpEnum.php:                $valueStr = match ($this->scalarType) {
+./Php/PhpInterface.php:        $this->name = $name;
+./Php/PhpInterface.php:        $this->superInterface = $superInterface;
+./Php/PhpInterface.php:        $this->addTextBlock()->as("methods");
+./Php/PhpInterface.php:        $this->superInterface = $superInterface;
+./Php/PhpInterface.php:        Buffer::put("interface {$this->name}", false);
+./Php/PhpInterface.php:        if ($this->superInterface != "") {
+./Php/PhpInterface.php:            Buffer::put(" extends {$this->superInterface}", false);
+./Php/PhpStructDecl.php:        if ($this->type == "") {
+./Php/PhpStructDecl.php:            Log::critical("Struct '{$this->name}' declaration has no type");
+./Php/PhpStructDecl.php:        if (!empty($this->getVisibility())) {
+./Php/PhpStructDecl.php:            Buffer::put("{$this->getVisibility()} ", false);
+./Php/PhpStructDecl.php:        Buffer::put("{$this->type} {$this->name} = [");
+./Php/PhpStructDecl.php:        $len = count($this->values);
+./Php/PhpStructDecl.php:        foreach ($this->values as $value) {
+./Php/PhpStructDecl.php:            $len--;
+./Php/PhpFunction.php:        $this->name = $name;
+./Php/PhpFunction.php:        $this->hasBody = $functionDefinition;
+./Php/PhpFunction.php:        return $this->name;
+./Php/PhpFunction.php:        $this->return = $return;
+./Php/PhpFunction.php:        $this->parameters[] = $parameter;
+./Php/PhpFunction.php:        if (count($this->parameters) == 0)
+./Php/PhpFunction.php:        foreach ($this->parameters as $parameter) {
+./Php/PhpFunction.php:            $list[] = $parameter->toString();
+./Php/PhpFunction.php:        Buffer::put("function {$this->name}(", false);
+./Php/PhpFunction.php:        $this->putParameters();
+./Php/PhpFunction.php:        if ($this->return != "") {
+./Php/PhpFunction.php:            Buffer::put(": {$this->return}", false);
+./Php/PhpFunction.php:        } else if ($this->name != "__construct") {
+./Php/PhpFunction.php:        if ($this->hasBody) {
+./Php/PhpFile.php:        $this->namespace = $namespace;
+./Php/PhpFile.php:        $this->namespace = $namespace;
+./Php/PhpFile.php:        $this->uses[$classname] = $classname;
+./Php/PhpFile.php:        $header = $this->getHeader();
+./Php/PhpFile.php:        $header->prependText("<?php\n");
+./Php/PhpFile.php:        if ($this->namespace != "") {
+./Php/PhpFile.php:            Buffer::put("namespace {$this->namespace};");
+./Php/PhpFile.php:        if (count($this->uses) > 0) {
+./Php/PhpFile.php:            foreach ($this->uses as $use) {
+./Php/PhpMember.php:        $this->name = $name;
+./Php/PhpMember.php:        $this->type = $type;
+./Php/PhpMember.php:        $this->value = $value;
+./Php/PhpMember.php:        $this->isString = $isString;
+./Php/PhpMember.php:        return $this->name;
+./Php/PhpMember.php:        $this->type = $type;
+./Php/PhpMember.php:        $this->value = $value;
+./Php/PhpMember.php:        $this->isString = $isString;
+./Php/PhpMember.php:        if (!empty($this->getVisibility())) {
+./Php/PhpMember.php:            Buffer::put("{$this->getVisibility()} ", false);
+./Php/PhpMember.php:        if (!empty($this->type)) {
+./Php/PhpMember.php:            Buffer::put("{$this->type} ", false);
+./Php/PhpMember.php:        Buffer::put("\${$this->name}", false);
+./Php/PhpMember.php:        if (!is_null($this->value)) {
+./Php/PhpMember.php:            $value = Expression::string($this->value);
+./Php/PhpMember.php:            if ($this->isString) {
+./Php/PhpMember.php:                $value = trim($this->value, '"');
+./C/CLValue.php:        $this->name = $name;
+./C/CLValue.php:        $this->expression = $expression;
+./C/CLValue.php:        $this->expression = $expression;
+./C/CLValue.php:        $expression = Expression::string($this->expression);
+./C/CLValue.php:        $this->setSentence("{$this->name} = {$expression}");
+./C/CDo.php:        $this->condition = $condition;
+./C/CDo.php:        $condition = Expression::string($this->condition);
+./C/CFileSpec.php:        $header = $this->getHeader();
+./C/CFileSpec.php:        $str = strtoupper(str_replace(["-", ".", " "], "_", Str::separateCapsCase($this->getFilename())));
+./C/CFileSpec.php:        $header->addText("#ifndef {$str}");
+./C/CFileSpec.php:        $header->addText("#define {$str}");
+./C/CFileSpec.php:        $header->addEmptyLine();
+./C/CFileSpec.php:        $footer = $this->getFooter();
+./C/CFileSpec.php:        $str = strtoupper(str_replace(["-", ".", " "], "_", Str::separateCapsCase($this->getFilename())));
+./C/CFileSpec.php:        $footer->prependText("#endif /* {$str} */");
+./C/CFileSpec.php:        $footer->prependEmptyLine();
+./C/CWhile.php:        $this->condition = $condition;
+./C/CWhile.php:        $condition = Expression::string($this->condition);
+./C/CCommentBlock.php:        $this->docFormat = $docFormat;
+./C/CCommentBlock.php:            $this->addLine($line);
+./C/CCommentBlock.php:            $this->lines = $this->lines + explode("\n", $line);
+./C/CCommentBlock.php:            $this->lines[] = $line;
+./C/CCommentBlock.php:        return $this->addLine($str);
+./C/CCommentBlock.php:        Buffer::put("/*" . (($this->docFormat) ? "*" : ""));
+./C/CCommentBlock.php:        foreach ($this->lines as $line) {
+./C/CCase.php:        $this->addLabel($label);
+./C/CCase.php:        $this->breakRequired = $breakRequired;
+./C/CCase.php:        $this->labels[] = $label;
+./C/CCase.php:        $this->breakRequired = $breakRequired;
+./C/CCase.php:        foreach ($this->labels as $label) {
+./C/CCase.php:        if ($this->breakRequired) {
+./C/CCodeBlock.php:        $this->startComment = $startComment;
+./C/CCodeBlock.php:        $this->endComment = $endComment;
+./C/CCodeBlock.php:        if ($this->startComment) {
+./C/CCodeBlock.php:            Buffer::put("{ /* {$this->startComment} */");
+./C/CCodeBlock.php:        if ($this->endComment) {
+./C/CCodeBlock.php:            Buffer::put("} /* {$this->endComment} */");
+./C/CFunction.php:        $this->name = $name;
+./C/CFunction.php:        $this->hasBody = $functionDefinition;
+./C/CFunction.php:        $this->return = $return;
+./C/CFunction.php:        $this->parameters[] = $parameter;
+./C/CFunction.php:        Buffer::put("{$this->return} {$this->name} (", (count($this->parameters) > 0 && $this->hasBody));
+./C/CFunction.php:        $this->putParameters($this->hasBody);
+./C/CFunction.php:        if ($this->hasBody) {
+./C/CFunction.php:            Buffer::put("} /* end {$this->name} */");
+./C/CFunction.php:        if (count($this->parameters) == 0) {
+./C/CFunction.php:        foreach ($this->parameters as $parameter) {
+./C/CFunction.php:            $list[] = $parameter->toString();
+./C/CFunction.php:        if (!$this->hasBody) {
+./C/CTypedef.php:        $this->type = $type;
+./C/CTypedef.php:        $this->alias = $alias;
+./C/CTypedef.php:        Buffer::put("typedef {$this->type} {$this->alias};");
+./C/CIf.php:        "<default>" => "Adds stuff to the if-then body",
+./C/CIf.php:        "else" => "Adds stuff to the if-else body (optional)",
+./C/CIf.php:        $this->condition = $condition;
+./C/CIf.php:        $this->setPlace($this, "then");
+./C/CIf.php:        $this->setPlace($elseIf, "else-if");
+./C/CIf.php:        $elseHeader->addUntab();
+./C/CIf.php:        $elseHeader->addString("} else {");
+./C/CIf.php:        $elseHeader->addTab();
+./C/CIf.php:        $else->setHeader($elseHeader);
+./C/CIf.php:        $else->setConditionalHeader(true);
+./C/CIf.php:        $this->setPlace($else, "else");
+./C/CIf.php:        $condition = Expression::string($this->condition);
+./C/CIf.php:        $this->getPlace("else-if")->dump();
+./C/CIf.php:        $this->getPlace("else")->dump();
+./C/CStructDecl.php:        $this->name = $name;
+./C/CStructDecl.php:        $this->type = $type;
+./C/CStructDecl.php:        return $this->name;
+./C/CStructDecl.php:        return $this->type;
+./C/CStructDecl.php:        $this->type = $type;
+./C/CStructDecl.php:        $this->values[] = $value;
+./C/CStructDecl.php:        if ($this->type == "") {
+./C/CStructDecl.php:            Log::critical("Struct '{$this->name}' declaration has no type");
+./C/CStructDecl.php:        Buffer::put("{$this->type} {$this->name} = {");
+./C/CStructDecl.php:        $len = count($this->values);
+./C/CStructDecl.php:        foreach ($this->values as $value) {
+./C/CStructDecl.php:            $len--;
+./C/CCommentLineSeparator.php:            $str .= str_repeat("*", $width - strlen($str));
+./C/CCommentLine.php:        $this->line = trim($line);
+./C/CCommentLine.php:        $this->blockComments = $blockComments;
+./C/CCommentLine.php:        $this->bottomEmptyLine = $bottomEmptyLine;
+./C/CCommentLine.php:        $prefix = ($this->blockComments) ? "/*" : "//";
+./C/CCommentLine.php:        $prefix .= (substr($this->line, 0, 1) == "*") ? "" : " ";
+./C/CCommentLine.php:        $suffix = (substr($this->line, -1, 1) == "*") ? "" : " ";
+./C/CCommentLine.php:        $suffix .= ($this->blockComments) ? "*/" : "";
+./C/CCommentLine.php:        Buffer::put("{$prefix}{$this->line}{$suffix}");
+./C/CCommentLine.php:        if ($this->bottomEmptyLine) {
+./C/CFileBody.php:        "global-vars" => "Global Variables",
+./C/CFileBody.php:        "local-vars" => "Local Variables",
+./C/CFileBody.php:        "local-code" => "Local Functions",
+./C/CFileBody.php:        "global-code" => "Exported Functions",
+./C/CFileBody.php:        $header = $this->getHeader();
+./C/CFileBody.php:        $str = strtoupper(str_replace(["-", ".", " "], "_", Str::separateCapsCase($this->getFilename())));
+./C/CFileBody.php:        $header->addText("#define {$str}");
+./C/CFileBody.php:        $header->addEmptyLine();
+./C/CSwitch.php:        $this->allow(CCase::class);
+./C/CSwitch.php:        $this->expression = $expression;
+./C/CSwitch.php:        $defaultHeader->addUntab();
+./C/CSwitch.php:        $defaultHeader->addString("default:");
+./C/CSwitch.php:        $defaultHeader->addTab();
+./C/CSwitch.php:        $default->setHeader($defaultHeader);
+./C/CSwitch.php:        $default->setConditionalHeader(true);
+./C/CSwitch.php:        $this->setPlace($default, "default");
+./C/CSwitch.php:        $this->expression = $expression;
+./C/CSwitch.php:        $expression = Expression::string($this->expression);
+./C/CSwitch.php:        $this->getPlace("default")->dump();
+./C/CVarDecl.php:        $this->name = $name;
+./C/CVarDecl.php:        $this->type = $type;
+./C/CVarDecl.php:        $this->value = $value;
+./C/CVarDecl.php:        return $this->name;
+./C/CVarDecl.php:        return $this->type;
+./C/CVarDecl.php:        $this->type = $type;
+./C/CVarDecl.php:        $this->value = $value;
+./C/CVarDecl.php:        if ($this->type == "") {
+./C/CVarDecl.php:            Log::critical("Variable '{$this->name}' declaration has no type");
+./C/CVarDecl.php:        if (!is_null($this->value)) {
+./C/CVarDecl.php:            $value = Expression::string($this->value);
+./C/CVarDecl.php:            $this->setSentence("{$this->type} {$this->name} = {$value}");
+./C/CVarDecl.php:            $this->setSentence("{$this->type} {$this->name}");
+./C/CLangSupport.php: * php-fast-code
+./C/CLangSupport.php:        "comment-line" => \ItiCps\Code\C\CCommentLine::class,
+./C/CLangSupport.php:        "comment-line-sep" => \ItiCps\Code\C\CCommentLineSeparator::class,
+./C/CLangSupport.php:        "comment-block" => \ItiCps\Code\C\CCommentBlock::class,
+./C/CLangSupport.php:        "else-if" => \ItiCps\Code\C\CElseIf::class,
+./C/CLangSupport.php:        "var-decl" => \ItiCps\Code\C\CVarDecl::class,
+./C/CLangSupport.php:        "struct-decl" => \ItiCps\Code\C\CStructDecl::class,
+./C/CLangSupport.php:        "code-block" => \ItiCps\Code\C\CCodeBlock::class,
+./C/CLangSupport.php:        Code::addLanguage("c", $this->constructs);
+./C/CFor.php:        $this->init = $init;
+./C/CFor.php:        $this->condition = $condition;
+./C/CFor.php:        $this->step = $step;
+./C/CFor.php:        $init = Expression::string($this->init);
+./C/CFor.php:        $condition = Expression::string($this->condition);
+./C/CFor.php:        $step = Expression::string($this->step);
+./C/CSentence.php:        $this->sentence = $sentence;
+./C/CSentence.php:        $this->comment = $comment;
+./C/CSentence.php:        $this->sentence = $sentence;
+./C/CSentence.php:        $this->comment = $comment;
+./C/CSentence.php:        $commentStr = (!empty($this->comment)) ? " // {$this->comment}" : "";
+./C/CSentence.php:        Buffer::put("{$this->sentence};{$commentStr}");
+./C/CParameter.php:        $this->name = $name;
+./C/CParameter.php:        $this->type = $type;
+./C/CParameter.php:        return $this->name;
+./C/CParameter.php:        return $this->type;
+./C/CParameter.php:        $this->type = $type;
+./C/CParameter.php:        if($this->name) {
+./C/CParameter.php:            return "{$this->type} {$this->name}";
+./C/CParameter.php:        return $this->type;
+./C/CElseIf.php:        "<default>" => "Adds stuff to the else if-then body",
+./C/CElseIf.php:        $this->condition = $condition;
+./C/CElseIf.php:        $condition = Expression::string($this->condition);
+./C/CFile.php:        $this->brief = $brief;
+./C/CFile.php:        $this->allowDate = $allowDate;
+./C/CFile.php:        $this->allowNote = $allowNote;
+./C/CFile.php:        $this->addHeader();
+./C/CFile.php:        $this->addSections();
+./C/CFile.php:        $this->addFooter();
+./C/CFile.php:        return $this->brief;
+./C/CFile.php:        return $this->allowDate;
+./C/CFile.php:        return $this->allowNote;
+./C/CFile.php:            $section = $this->addTextBlock()->as($id, $label);
+./C/CFile.php:                $section->getHeader()->addCommentLineSep($label, 80);
+./C/CFile.php:                $section->setConditionalHeader(true);
+./C/CFile.php:            $section->getFooter()->addNewLine();
+./C/CFile.php:            $section->setConditionalFooter(true);
+./C/CFile.php:        $this->getFooter()->addNewLine();

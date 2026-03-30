@@ -4,10 +4,10 @@ namespace ItiCps\Code\Core;
 
 abstract class Node
 {
-    protected string $nodeName = "";
-    protected string $placeName = "";
+    private string $nodeName = "";
+    private string $placeName = "";
 
-    protected ?Block $parent = null;
+    private ?Block $parent = null;
 
     /**
      * @return string

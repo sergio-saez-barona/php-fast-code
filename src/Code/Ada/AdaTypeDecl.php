@@ -20,8 +20,6 @@ class AdaTypeDecl extends Text
      */
     public function __construct(string $name, string $definition)
     {
-        parent::__construct();
-
         $this->name = $name;
         $this->definition = $definition;
     }
