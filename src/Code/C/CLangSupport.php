@@ -25,6 +25,7 @@ class CLangSupport
         "for" => \ItiCps\Code\C\CFor::class,
 
         "var-decl" => \ItiCps\Code\C\CVarDecl::class,
+        "typedef" => \ItiCps\Code\C\CTypedef::class,
         "struct-decl" => \ItiCps\Code\C\CStructDecl::class,
         "lvalue" => \ItiCps\Code\C\CLValue::class,
         "sentence" => \ItiCps\Code\C\CSentence::class,

@@ -18,10 +18,13 @@ class CppLangSupport
         "class" => \ItiCps\Code\Cpp\CppClass::class,
         "enum-class" => \ItiCps\Code\Cpp\CppEnumClass::class,
         "method" => \ItiCps\Code\Cpp\CppMethod::class,
+        "member" => \ItiCps\Code\Cpp\CppMember::class,
+        "include" => \ItiCps\Code\Cpp\CppInclude::class,
         "namespace" => \ItiCps\Code\Cpp\CppNamespace::class,
 
         "try" => \ItiCps\Code\Cpp\CppTry::class,
 
+        "cfile" => \ItiCps\Code\C\CFileBody::class,
         "hfile" => \ItiCps\Code\C\CFileSpec::class,
     ];
 

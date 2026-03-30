@@ -33,6 +33,8 @@ class PhpLangSupport
 
         "cfile" => false, // Discard c-file construct from C Language
         "hfile" => false, // Discard h-file construct from C Language
+        "typedef" => false, // Discard typedef construct from C Language
+        "include" => false, // Discard include construct from C Language
     ];
 
     public function __construct()

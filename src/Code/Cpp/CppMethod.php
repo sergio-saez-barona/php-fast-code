@@ -85,6 +85,7 @@ class CppMethod extends CFunction
 
             Buffer::untab();
             Buffer::put("} /* end {$this->name} */");
+            Buffer::emptyline();
         } else {
             Buffer::put(";");
         }
