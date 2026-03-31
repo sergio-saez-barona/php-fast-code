@@ -28,9 +28,9 @@ class AdaWith extends Text
 
     public function dump(): void
     {
-        Buffer::put("with {$this->packageName};");
+        Buffer::put("with {$this->packageName};", !$this->useClause);
         if ($this->useClause) {
-            Buffer::put("use {$this->packageName};");
+            Buffer::put(" use {$this->packageName};");
         }
     }
 }

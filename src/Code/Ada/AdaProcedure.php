@@ -59,6 +59,7 @@ class AdaProcedure extends TextBlock
 
             Buffer::untab();
             Buffer::put("end {$this->name};");
+            Buffer::emptyline();
         } else {
             Buffer::put(";");
         }

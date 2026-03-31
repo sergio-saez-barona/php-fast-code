@@ -17,6 +17,7 @@ class AdaFunction extends TextBlock
     protected bool $hasBody;
     protected array $parameters = [];
     protected string $return = "";
+    protected ?string $expression = null;
 
     public function __construct(string $name, bool $hasBody = false)
     {
@@ -38,6 +39,15 @@ class AdaFunction extends TextBlock
         return $this;
     }
 
+    /**
+     * Makes this an expression function: function Name (...) return Type is (expression);
+     */
+    public function setExpression(string $expression): self
+    {
+        $this->expression = $expression;
+        return $this;
+    }
+
     public function addParameter(string $name, string $type = "", string $mode = ""): AdaParameter
     {
         $parameter = new AdaParameter($name, $type, $mode);
@@ -56,7 +66,10 @@ class AdaFunction extends TextBlock
         $this->putParameters();
         Buffer::put(" return {$this->return}", false);
 
-        if ($this->hasBody) {
+        if ($this->expression !== null) {
+            // Expression function: function Name (...) return Type is (expression);
+            Buffer::put(" is ({$this->expression});");
+        } elseif ($this->hasBody) {
             Buffer::put(" is");
             Buffer::tab();
 
@@ -70,7 +83,8 @@ class AdaFunction extends TextBlock
             parent::dump();
 
             Buffer::untab();
-            Buffer::put("end {$this->name};");
+            Buffer::put("end {$this->name};"); 
+            Buffer::emptyline();
         } else {
             Buffer::put(";");
         }
