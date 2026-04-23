@@ -64,6 +64,7 @@ class AdaGenericInstance extends Text
     {
         $paramsStr = !$this->actuals->isEmpty() ? " {$this->actuals->toString()}" : "";
 
-        Buffer::put("{$this->kind} {$this->name} is new {$this->genericName}{$paramsStr};");
+        Buffer::put("{$this->kind} {$this->name} is new {$this->genericName}");
+        Buffer::put("  {$paramsStr};");
     }
 }

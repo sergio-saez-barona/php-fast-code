@@ -24,7 +24,6 @@ abstract class AdaFile extends File
 
         $this->addHeader();
         $this->addSections();
-        $this->addFooter();
     }
 
     private function getBrief(): string
@@ -42,6 +41,11 @@ abstract class AdaFile extends File
         return $this->allowNote;
     }
 
+    public function unsetHeader(): void
+    {
+        $this->getHeader()->setContents([]);
+    }
+
     protected function addSections(): void
     {
         foreach (static::$sections as $id => $label) {
@@ -49,17 +53,10 @@ abstract class AdaFile extends File
             $section = $this->addTextBlock()->as($id, $label);
 
             if ($label != "") {
+                $section->getHeader()->addNewLine();
                 $section->getHeader()->addCommentLineSep($label, 80);
                 $section->setConditionalHeader(true);
             }
-
-            $section->getFooter()->addNewLine();
-            $section->setConditionalFooter(true);
         }
-    }
-
-    protected function addFooter(): void
-    {
-        $this->getFooter()->addNewLine();
     }
 }

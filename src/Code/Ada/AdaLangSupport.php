@@ -51,6 +51,7 @@ class AdaLangSupport
         // Files
         "ads-file" => \ItiCps\Code\Ada\AdaFileSpec::class,
         "adb-file" => \ItiCps\Code\Ada\AdaFileBody::class,
+        "ada-separate-file" => AdaFileSeparate::class,
     ];
 
     public function __construct()

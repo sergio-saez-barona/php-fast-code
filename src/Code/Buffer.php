@@ -68,7 +68,7 @@ class Buffer implements BufferInterface
      */
     public function write(string $input, bool $newline = true): void
     {
-        echo $input . (($newline) ? "\n" : "");
+        echo (($newline) ? rtrim($input) . "\n" : $input);
         $this->lastNewline = $newline;
     }
 

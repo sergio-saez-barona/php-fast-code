@@ -37,8 +37,8 @@ class AdaCommentBox extends Text
 
     public function dump(): void
     {
-        // Calculate inner width: total - "-- " prefix (3) - " --" suffix (3)
-        $innerWidth = $this->width - 6;
+        // Calculate inner width: total - "--  " prefix (4) - "  --" suffix (4)
+        $innerWidth = $this->width - 8;
         if ($innerWidth < 1) {
             $innerWidth = 1;
         }
@@ -50,12 +50,12 @@ class AdaCommentBox extends Text
             }
         }
 
-        $border = str_repeat("-", $innerWidth + 6);
+        $border = str_repeat("-", $innerWidth + 8);
 
         Buffer::put($border);
         foreach ($this->lines as $line) {
             $padded = str_pad($line, $innerWidth);
-            Buffer::put("-- {$padded} --");
+            Buffer::put("--  {$padded}  --");
         }
         Buffer::put($border);
     }

@@ -20,6 +20,16 @@ class AdaWith extends Text
         $this->useClause = $useClause;
     }
 
+    public function getPackageName(): string
+    {
+        return $this->packageName;
+    }
+
+    public function isUseClause(): bool
+    {
+        return $this->useClause;
+    }
+
     public function setUseClause(bool $useClause = true): self
     {
         $this->useClause = $useClause;

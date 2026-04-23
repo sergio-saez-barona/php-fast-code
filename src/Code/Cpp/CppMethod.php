@@ -6,6 +6,7 @@ use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\C\CFunction;
+use ItiCps\Code\C\CParameter;
 
 class CppMethod extends CFunction
 {
@@ -34,6 +35,14 @@ class CppMethod extends CFunction
         $this->suffix = $suffix;
 
         return $this;
+    }
+
+    public function addParameter(string $name, string $type = "", ?string $defaultValue = null, bool $isString = false): CParameter
+    {
+        $parameter = new CppParameter($name, $type, $defaultValue, $isString);
+        $this->parameters[] = $parameter;
+
+        return $parameter;
     }
 
     /**

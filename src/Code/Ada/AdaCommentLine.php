@@ -18,7 +18,7 @@ class AdaCommentLine extends Text
 
     public function dump(): void
     {
-        Buffer::put("-- {$this->line}");
+        Buffer::put("--  {$this->line}");
         if ($this->bottomEmptyLine) {
             Buffer::emptyline();
         }

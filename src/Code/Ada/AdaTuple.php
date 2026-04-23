@@ -52,7 +52,7 @@ class AdaTuple extends Expression
         return count($this->items) === 0;
     }
 
-    public function toString()
+    public function toString(): string
     {
         $parts = [];
         foreach ($this->items as $key => $value) {

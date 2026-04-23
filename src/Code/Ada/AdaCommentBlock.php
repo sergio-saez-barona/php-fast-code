@@ -38,7 +38,7 @@ class AdaCommentBlock extends Text
     {
         foreach ($this->lines as $line) {
             $line = rtrim($line);
-            Buffer::put("-- {$line}");
+            Buffer::put("--  {$line}");
         }
     }
 }

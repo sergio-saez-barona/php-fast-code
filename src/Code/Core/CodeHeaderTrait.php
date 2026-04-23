@@ -44,7 +44,6 @@ trait CodeHeaderTrait
             $comment->addLine(Buffer::getTab() . $this->brief);
         }
 
-        $header->addNewLine();
     }
 
     abstract private function getBrief(): string;

@@ -15,6 +15,7 @@ class AdaFunction extends TextBlock
 
     protected string $name;
     protected bool $hasBody;
+    protected bool $isSeparate = false;
     protected array $parameters = [];
     protected string $return = "";
     protected ?string $expression = null;
@@ -48,9 +49,15 @@ class AdaFunction extends TextBlock
         return $this;
     }
 
-    public function addParameter(string $name, string $type = "", string $mode = ""): AdaParameter
+    public function setSeparate(bool $isSeparate = true): self
     {
-        $parameter = new AdaParameter($name, $type, $mode);
+        $this->isSeparate = $isSeparate;
+        return $this;
+    }
+
+    public function addParameter(string $name, string $type = "", string $mode = "", ?string $defaultValue = null, bool $isString = false): AdaParameter
+    {
+        $parameter = new AdaParameter($name, $type, $mode, $defaultValue, $isString);
         $this->parameters[] = $parameter;
 
         return $parameter;
@@ -66,7 +73,11 @@ class AdaFunction extends TextBlock
         $this->putParameters();
         Buffer::put(" return {$this->return}", false);
 
-        if ($this->expression !== null) {
+        if ($this->isSeparate) {
+            // separate stub: function Name (...) return Type is separate;
+            Buffer::put(" is separate;");
+            Buffer::emptyline();
+        } elseif ($this->expression !== null) {
             // Expression function: function Name (...) return Type is (expression);
             Buffer::put(" is ({$this->expression});");
         } elseif ($this->hasBody) {

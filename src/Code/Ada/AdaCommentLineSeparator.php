@@ -19,9 +19,9 @@ class AdaCommentLineSeparator extends Text
     public function dump(): void
     {
         if ($this->label != "") {
-            $remaining = $this->length - strlen($this->label) - 5; // "-- " + " " + padding
+            $remaining = $this->length - strlen($this->label) - 6; // "-- " + " " + padding
             $padding = ($remaining > 0) ? str_repeat("-", $remaining) : "";
-            Buffer::put("-- {$this->label} {$padding}");
+            Buffer::put("--  {$this->label} {$padding}");
         } else {
             Buffer::put(str_repeat("-", $this->length));
         }

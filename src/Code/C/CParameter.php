@@ -51,7 +51,7 @@ class CParameter extends Expression
 
     public function toString(): string
     {
-        if($this->name) {
+        if ($this->name) {
             return "{$this->type} {$this->name}";
         }
 

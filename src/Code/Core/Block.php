@@ -185,9 +185,14 @@ class Block extends Node implements PlaceHolderInterface
     /**
      * @return array
      */
-    protected function getContents(): array
+    public function getContents(): array
     {
         return $this->contents;
+    }
+
+    public function setContents(array $contents): void
+    {
+        $this->contents = $contents;
     }
 
     protected function preDump() : void
