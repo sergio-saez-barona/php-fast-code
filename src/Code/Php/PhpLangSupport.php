@@ -21,6 +21,8 @@ class PhpLangSupport
         "for-each" => \ItiCps\Code\Php\PhpForEach::class,
         "try" => \ItiCps\Code\Php\PhpTry::class,
         "struct-decl" => \ItiCps\Code\Php\PhpStructDecl::class,
+        "match" => \ItiCps\Code\Php\PhpMatch::class,
+        "match-arm" => \ItiCps\Code\Php\PhpMatchArm::class,
 
         "class" => \ItiCps\Code\Php\PhpClass::class,
         "interface" => \ItiCps\Code\Php\PhpInterface::class,

@@ -16,6 +16,7 @@ class AdaLangSupport
         // Control flow
         "if" => \ItiCps\Code\Ada\AdaIf::class,
         "elsif" => \ItiCps\Code\Ada\AdaElsIf::class,
+        "else-if" => \ItiCps\Code\Ada\AdaElsIf::class,
         "while" => \ItiCps\Code\Ada\AdaWhile::class,
         "for" => \ItiCps\Code\Ada\AdaFor::class,
         "loop" => \ItiCps\Code\Ada\AdaLoop::class,
