@@ -2,7 +2,7 @@
   "name": "ssaezba/phpfastcode",
   "description": "PHP flexible abstract syntax tree for code generation",
   "require": {
-    "php": ">=8.0",
+    "php": ">=8.2",
     "ssaezba/appsupport": "dev-main"
   },
   "repositories": [
