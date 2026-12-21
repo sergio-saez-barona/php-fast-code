@@ -3,7 +3,7 @@
   "description": "PHP flexible abstract syntax tree for code generation",
   "require": {
     "php": ">=8.2",
-    "ssaezba/appsupport": "dev-main"
+    "ssaezba/appsupport": "^2.0"
   },
   "repositories": [
     {
