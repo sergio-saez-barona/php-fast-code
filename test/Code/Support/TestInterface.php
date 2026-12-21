@@ -5,7 +5,7 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Test\Code\Support;
+namespace Ssaezba\PhpFastCode\Test\Support;
 
 
 interface TestInterface

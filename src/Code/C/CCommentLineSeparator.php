@@ -6,7 +6,7 @@
  * Time: 19:37
  */
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
 
 class CCommentLineSeparator extends CCommentLine

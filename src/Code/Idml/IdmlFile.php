@@ -1,11 +1,11 @@
 <?php
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Core\CodeHeaderTrait;
-use ItiCps\Code\Core\File;
-use ItiCps\Code\Core\NewLine;
-use ItiCps\Code\Core\TextBlock;
+use Ssaezba\PhpFastCode\Core\CodeHeaderTrait;
+use Ssaezba\PhpFastCode\Core\File;
+use Ssaezba\PhpFastCode\Core\NewLine;
+use Ssaezba\PhpFastCode\Core\TextBlock;
 
 class IdmlFile extends File
 {

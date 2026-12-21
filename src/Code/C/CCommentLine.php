@@ -6,10 +6,10 @@
  * Time: 19:37
  */
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class CCommentLine extends Text
 {

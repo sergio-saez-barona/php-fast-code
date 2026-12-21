@@ -6,10 +6,10 @@
  * Time: 18:48
  */
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
 
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 trait VisibilityTrait
 {

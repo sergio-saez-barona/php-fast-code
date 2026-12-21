@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 /**
  * Subtype declaration: subtype Name is Base_Type [constraint];

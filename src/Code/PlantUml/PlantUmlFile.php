@@ -1,11 +1,11 @@
 <?php
 
-namespace ItiCps\Code\PlantUml;
+namespace Ssaezba\PhpFastCode\PlantUml;
 
-use ItiCps\Code\Core\File;
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use AppSupport\Support\Facades\Config;
+use Ssaezba\PhpFastCode\Core\File;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\AppSupport\Support\Facades\Config;
 
 class PlantUmlFile extends File
 {

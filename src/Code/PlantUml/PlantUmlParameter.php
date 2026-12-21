@@ -6,9 +6,9 @@
  * Time: 18:26
  */
 
-namespace ItiCps\Code\PlantUml;
+namespace Ssaezba\PhpFastCode\PlantUml;
 
-use ItiCps\Code\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Expression;
 
 class PlantUmlParameter extends Expression
 {

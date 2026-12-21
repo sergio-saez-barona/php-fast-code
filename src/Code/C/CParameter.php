@@ -6,10 +6,10 @@
  * Time: 20:03
  */
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
 
-use ItiCps\Code\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Expression;
 
 class CParameter extends Expression
 {

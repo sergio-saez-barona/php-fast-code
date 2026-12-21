@@ -1,10 +1,10 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Idml\Traits\IdmlFlagsTrait;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Idml\Traits\IdmlFlagsTrait;
 
 class IdmlAttributeMember extends IdmlModelItem
 {

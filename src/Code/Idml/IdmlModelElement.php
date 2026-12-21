@@ -1,9 +1,9 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Idml\Traits\IdmlExtensionsTrait;
+use Ssaezba\PhpFastCode\Idml\Traits\IdmlExtensionsTrait;
 
 class IdmlModelElement extends IdmlNamedElement
 {

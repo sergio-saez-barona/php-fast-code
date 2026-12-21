@@ -6,11 +6,11 @@
  * Time: 17:10
  */
 
-namespace ItiCps\Code\Typescript;
+namespace Ssaezba\PhpFastCode\Typescript;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Facades\Buffer;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class TSVarDecl extends TSSentence
 {

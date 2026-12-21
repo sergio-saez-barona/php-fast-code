@@ -6,9 +6,9 @@
  * Time: 11:58
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class TextString extends Text
 {

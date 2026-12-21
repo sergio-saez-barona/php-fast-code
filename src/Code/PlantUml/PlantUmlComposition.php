@@ -6,10 +6,10 @@
  * Time: 17:04
  */
 
-namespace ItiCps\Code\PlantUml;
+namespace Ssaezba\PhpFastCode\PlantUml;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Core\Node;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Node;
 
 class PlantUmlComposition extends PlantUmlSentence
 {

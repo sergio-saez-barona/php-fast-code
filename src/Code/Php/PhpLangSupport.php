@@ -5,33 +5,33 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class PhpLangSupport
 {
     private array $constructs = [
-        "file" => \ItiCps\Code\Php\PhpFile::class,
+        "file" => \Ssaezba\PhpFastCode\Php\PhpFile::class,
 
-        "function" => \ItiCps\Code\Php\PhpFunction::class,
-        "parameter" => \ItiCps\Code\Php\PhpParameter::class,
+        "function" => \Ssaezba\PhpFastCode\Php\PhpFunction::class,
+        "parameter" => \Ssaezba\PhpFastCode\Php\PhpParameter::class,
 
-        "for-each" => \ItiCps\Code\Php\PhpForEach::class,
-        "try" => \ItiCps\Code\Php\PhpTry::class,
-        "struct-decl" => \ItiCps\Code\Php\PhpStructDecl::class,
-        "match" => \ItiCps\Code\Php\PhpMatch::class,
-        "match-arm" => \ItiCps\Code\Php\PhpMatchArm::class,
+        "for-each" => \Ssaezba\PhpFastCode\Php\PhpForEach::class,
+        "try" => \Ssaezba\PhpFastCode\Php\PhpTry::class,
+        "struct-decl" => \Ssaezba\PhpFastCode\Php\PhpStructDecl::class,
+        "match" => \Ssaezba\PhpFastCode\Php\PhpMatch::class,
+        "match-arm" => \Ssaezba\PhpFastCode\Php\PhpMatchArm::class,
 
-        "class" => \ItiCps\Code\Php\PhpClass::class,
-        "interface" => \ItiCps\Code\Php\PhpInterface::class,
-        "trait" => \ItiCps\Code\Php\PhpTrait::class,
-        "enum" => \ItiCps\Code\Php\PhpEnum::class,
+        "class" => \Ssaezba\PhpFastCode\Php\PhpClass::class,
+        "interface" => \Ssaezba\PhpFastCode\Php\PhpInterface::class,
+        "trait" => \Ssaezba\PhpFastCode\Php\PhpTrait::class,
+        "enum" => \Ssaezba\PhpFastCode\Php\PhpEnum::class,
 
-        "const" => \ItiCps\Code\Php\PhpConst::class,
-        "member" => \ItiCps\Code\Php\PhpMember::class,
-        "method" => \ItiCps\Code\Php\PhpMethod::class,
+        "const" => \Ssaezba\PhpFastCode\Php\PhpConst::class,
+        "member" => \Ssaezba\PhpFastCode\Php\PhpMember::class,
+        "method" => \Ssaezba\PhpFastCode\Php\PhpMethod::class,
 
         "cfile" => false, // Discard c-file construct from C Language
         "hfile" => false, // Discard h-file construct from C Language

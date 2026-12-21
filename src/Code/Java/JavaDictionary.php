@@ -6,10 +6,10 @@
  * Time: 17:10
  */
 
-namespace ItiCps\Code\Java;
+namespace Ssaezba\PhpFastCode\Java;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class JavaDictionary extends Text
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace ItiCps\Code\Contracts;
+namespace Ssaezba\PhpFastCode\Contracts;
 
 interface CodeInterface
 {

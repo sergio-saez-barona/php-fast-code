@@ -6,10 +6,10 @@
  * Time: 16:58
  */
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class CSentence extends Text
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 /**
  * Type extension (tagged type derivation with new fields):

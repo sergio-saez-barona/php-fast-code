@@ -1,10 +1,10 @@
 <?php
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Core\NewLine;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Core\NewLine;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
 
 class IdmlSubpackage extends IdmlNamedElement
 {

@@ -1,12 +1,12 @@
 <?php
 
-namespace ItiCps\Code\Facades;
+namespace Ssaezba\PhpFastCode\Facades;
 
-use ItiCps\Code\Contracts\CodeFactoryInterface;
-use ItiCps\Code\Core\Block;
-use ItiCps\Code\Core\Node;
-use ItiCps\Code\Core\TextBlock;
-use AppSupport\Support\Facades\Facade;
+use Ssaezba\PhpFastCode\Contracts\CodeFactoryInterface;
+use Ssaezba\PhpFastCode\Core\Block;
+use Ssaezba\PhpFastCode\Core\Node;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\AppSupport\Support\Facades\Facade;
 
 /**
  * Class Factory

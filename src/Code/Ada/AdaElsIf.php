@@ -1,10 +1,10 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class AdaElsIf extends TextBlock
 {

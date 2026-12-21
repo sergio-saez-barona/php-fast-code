@@ -5,12 +5,12 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Contracts\PlaceHolderInterface;
-use ItiCps\Code\Facades\CodeFactory;
-use AppSupport\Support\Facades\Log;
-use AppSupport\Utilities\Str;
+use Ssaezba\PhpFastCode\Contracts\PlaceHolderInterface;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
+use Ssaezba\AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Utilities\Str;
 
 class Block extends Node implements PlaceHolderInterface
 {

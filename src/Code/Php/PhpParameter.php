@@ -6,9 +6,9 @@
  * Time: 18:26
  */
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
-use ItiCps\Code\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Expression;
 
 class PhpParameter extends Expression
 {

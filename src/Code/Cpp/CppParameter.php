@@ -1,8 +1,8 @@
 <?php
 
-namespace ItiCps\Code\Cpp;
+namespace Ssaezba\PhpFastCode\Cpp;
 
-use ItiCps\Code\C\CParameter;
+use Ssaezba\PhpFastCode\C\CParameter;
 
 class CppParameter extends CParameter
 {

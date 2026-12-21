@@ -6,11 +6,11 @@
  * Time: 13:39
  */
 
-namespace ItiCps\Code\Typescript;
+namespace Ssaezba\PhpFastCode\Typescript;
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
 
 class TSDataType extends TextBlock
 {

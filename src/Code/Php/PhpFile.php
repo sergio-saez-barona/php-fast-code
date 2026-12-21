@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
-use ItiCps\Code\C\CFile;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\C\CFile;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class PhpFile extends CFile
 {

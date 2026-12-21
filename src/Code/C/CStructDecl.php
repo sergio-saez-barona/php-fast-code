@@ -6,11 +6,11 @@
  * Time: 17:10
  */
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class CStructDecl extends Text
 {

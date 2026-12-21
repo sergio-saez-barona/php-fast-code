@@ -1,12 +1,12 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
 use ErrorException;
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Idml\Traits\IdmlNamedTrait;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Idml\Traits\IdmlNamedTrait;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class IdmlParameter extends Expression
 {

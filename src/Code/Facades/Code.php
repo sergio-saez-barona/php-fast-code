@@ -1,14 +1,14 @@
 <?php
 
-namespace ItiCps\Code\Facades;
+namespace Ssaezba\PhpFastCode\Facades;
 
-use ItiCps\Code\Contracts\CodeInterface;
-use AppSupport\Support\Facades\Facade;
+use Ssaezba\PhpFastCode\Contracts\CodeInterface;
+use Ssaezba\AppSupport\Support\Facades\Facade;
 
 /**
  * Class Code
  *
- * @package ItiCps\Code\Facades
+ * @package Ssaezba\PhpFastCode\Facades
  *
  * @method static void setCurrentLanguage(string $lang)
  * @method static string getCurrentLanguage()

@@ -5,9 +5,9 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
 
 class TextBlock extends Block
 {

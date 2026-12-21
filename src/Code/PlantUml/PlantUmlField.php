@@ -6,10 +6,10 @@
  * Time: 17:57
  */
 
-namespace ItiCps\Code\PlantUml;
+namespace Ssaezba\PhpFastCode\PlantUml;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class PlantUmlField extends Text
 {

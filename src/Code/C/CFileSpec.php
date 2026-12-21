@@ -1,8 +1,8 @@
 <?php
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
-use AppSupport\Utilities\Str;
+use Ssaezba\AppSupport\Utilities\Str;
 
 class CFileSpec extends CFile
 {

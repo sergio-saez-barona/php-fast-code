@@ -1,8 +1,8 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
-use ItiCps\Code\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Expression;
 
 /**
  * Ada aggregate (tuple) expression.

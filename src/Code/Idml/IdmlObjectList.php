@@ -1,6 +1,6 @@
 <?php
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
 class IdmlObjectList extends IdmlAttributeList
 {

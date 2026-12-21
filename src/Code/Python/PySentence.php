@@ -6,10 +6,10 @@
  * Time: 16:58
  */
 
-namespace ItiCps\Code\Python;
+namespace Ssaezba\PhpFastCode\Python;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class PySentence extends Text
 {

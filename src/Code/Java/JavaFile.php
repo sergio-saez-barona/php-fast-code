@@ -1,8 +1,8 @@
 <?php
 
-namespace ItiCps\Code\Java;
+namespace Ssaezba\PhpFastCode\Java;
 
-use ItiCps\Code\C\CFile;
+use Ssaezba\PhpFastCode\C\CFile;
 
 class JavaFile extends CFile
 {

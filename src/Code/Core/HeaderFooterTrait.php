@@ -5,7 +5,7 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
 
 trait HeaderFooterTrait

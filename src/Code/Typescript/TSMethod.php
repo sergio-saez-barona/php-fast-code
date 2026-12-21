@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Typescript;
+namespace Ssaezba\PhpFastCode\Typescript;
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class TSMethod extends TextBlock
 {

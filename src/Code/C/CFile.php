@@ -1,12 +1,12 @@
 <?php
 
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
 
-use ItiCps\Code\Core\CodeHeaderTrait;
-use ItiCps\Code\Core\File;
-use ItiCps\Code\Core\TextBlock;
+use Ssaezba\PhpFastCode\Core\CodeHeaderTrait;
+use Ssaezba\PhpFastCode\Core\File;
+use Ssaezba\PhpFastCode\Core\TextBlock;
 
 
 abstract class CFile extends File

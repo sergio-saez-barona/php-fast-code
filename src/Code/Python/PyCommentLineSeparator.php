@@ -6,7 +6,7 @@
  * Time: 19:37
  */
 
-namespace ItiCps\Code\Python;
+namespace Ssaezba\PhpFastCode\Python;
 
 
 class PyCommentLineSeparator extends PyCommentLine

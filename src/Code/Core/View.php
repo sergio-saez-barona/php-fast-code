@@ -6,9 +6,9 @@
  * Time: 15:42
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Contracts\PlaceHolderInterface;
+use Ssaezba\PhpFastCode\Contracts\PlaceHolderInterface;
 
 /**
  * Class View
@@ -17,7 +17,7 @@ use ItiCps\Code\Contracts\PlaceHolderInterface;
  *   It allows the user to access the nodes using place names different from the original ones.
  *   Node hierarchy and original place names are not modified.
  *
- * @package ItiCps\Code
+ * @package Ssaezba\PhpFastCode
  */
 class View implements PlaceHolderInterface
 {

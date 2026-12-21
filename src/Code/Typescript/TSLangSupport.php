@@ -5,42 +5,42 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Typescript;
+namespace Ssaezba\PhpFastCode\Typescript;
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class TSLangSupport
 {
     private array $constructs = [
-        "comment-line" => \ItiCps\Code\Typescript\TSCommentLine::class,
-        "comment-line-sep" => \ItiCps\Code\Typescript\TSCommentLineSeparator::class,
-        "comment-block" => \ItiCps\Code\Typescript\TSCommentBlock::class,
+        "comment-line" => \Ssaezba\PhpFastCode\Typescript\TSCommentLine::class,
+        "comment-line-sep" => \Ssaezba\PhpFastCode\Typescript\TSCommentLineSeparator::class,
+        "comment-block" => \Ssaezba\PhpFastCode\Typescript\TSCommentBlock::class,
 
-        "class" => \ItiCps\Code\Typescript\TSClass::class,
-        "type" => \ItiCps\Code\Typescript\TSType::class,
-        "data-type" => \ItiCps\Code\Typescript\TSDataType::class,
-        "enum" => \ItiCps\Code\Typescript\TSEnum::class,
+        "class" => \Ssaezba\PhpFastCode\Typescript\TSClass::class,
+        "type" => \Ssaezba\PhpFastCode\Typescript\TSType::class,
+        "data-type" => \Ssaezba\PhpFastCode\Typescript\TSDataType::class,
+        "enum" => \Ssaezba\PhpFastCode\Typescript\TSEnum::class,
 
-        "if" => \ItiCps\Code\Typescript\TSIf::class,
-        "else-if" => \ItiCps\Code\Typescript\TSElseIf::class,
-        "switch" => \ItiCps\Code\Typescript\TSSwitch::class,
-        "case" => \ItiCps\Code\Typescript\TSCase::class,
-        "for" => \ItiCps\Code\Typescript\TSFor::class,
-        "for-each" => \ItiCps\Code\Typescript\TSForEach::class,
+        "if" => \Ssaezba\PhpFastCode\Typescript\TSIf::class,
+        "else-if" => \Ssaezba\PhpFastCode\Typescript\TSElseIf::class,
+        "switch" => \Ssaezba\PhpFastCode\Typescript\TSSwitch::class,
+        "case" => \Ssaezba\PhpFastCode\Typescript\TSCase::class,
+        "for" => \Ssaezba\PhpFastCode\Typescript\TSFor::class,
+        "for-each" => \Ssaezba\PhpFastCode\Typescript\TSForEach::class,
 
-        "var-decl" => \ItiCps\Code\Typescript\TSVarDecl::class,
-        "lvalue" => \ItiCps\Code\Typescript\TSLValue::class,
-        "sentence" => \ItiCps\Code\Typescript\TSSentence::class,
+        "var-decl" => \Ssaezba\PhpFastCode\Typescript\TSVarDecl::class,
+        "lvalue" => \Ssaezba\PhpFastCode\Typescript\TSLValue::class,
+        "sentence" => \Ssaezba\PhpFastCode\Typescript\TSSentence::class,
 
-        "member" => \ItiCps\Code\Typescript\TSMember::class,
+        "member" => \Ssaezba\PhpFastCode\Typescript\TSMember::class,
 
-        "method" => \ItiCps\Code\Typescript\TSMethod::class,
-        "parameter" => \ItiCps\Code\Typescript\TSParameter::class,
-        "chain" => \ItiCps\Code\Typescript\TSChain::class,
+        "method" => \Ssaezba\PhpFastCode\Typescript\TSMethod::class,
+        "parameter" => \Ssaezba\PhpFastCode\Typescript\TSParameter::class,
+        "chain" => \Ssaezba\PhpFastCode\Typescript\TSChain::class,
 
-        "import" => \ItiCps\Code\Typescript\TSImport::class,
+        "import" => \Ssaezba\PhpFastCode\Typescript\TSImport::class,
 
-        "file" => \ItiCps\Code\Typescript\TSFile::class,
+        "file" => \Ssaezba\PhpFastCode\Typescript\TSFile::class,
     ];
 
     public function __construct()

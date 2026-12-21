@@ -1,10 +1,10 @@
 <?php
 
 
-namespace ItiCps\Code\Idml\Traits;
+namespace Ssaezba\PhpFastCode\Idml\Traits;
 
 
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 trait IdmlFlagsTrait
 {

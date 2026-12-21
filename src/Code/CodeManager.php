@@ -6,12 +6,12 @@
  * Time: 12:41
  */
 
-namespace ItiCps\Code;
+namespace Ssaezba\PhpFastCode;
 
-use ItiCps\Code\Contracts\BufferInterface;
-use ItiCps\Code\Contracts\CodeInterface;
-use ItiCps\Code\Contracts\CodeFactoryInterface;
-use ItiCps\Code\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Contracts\BufferInterface;
+use Ssaezba\PhpFastCode\Contracts\CodeInterface;
+use Ssaezba\PhpFastCode\Contracts\CodeFactoryInterface;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
 
 class CodeManager implements CodeInterface
 {
@@ -20,18 +20,18 @@ class CodeManager implements CodeInterface
 
     private array $languages = [
         "core" => [
-            "file" => \ItiCps\Code\Core\File::class,
-            "directory" => \ItiCps\Code\Core\Directory::class,
+            "file" => \Ssaezba\PhpFastCode\Core\File::class,
+            "directory" => \Ssaezba\PhpFastCode\Core\Directory::class,
 
-            "new-line" => \ItiCps\Code\Core\NewLine::class,
-            "empty-line" => \ItiCps\Code\Core\NewLine::class,
-            "tab" => \ItiCps\Code\Core\Tab::class,
-            "untab" => \ItiCps\Code\Core\Untab::class,
+            "new-line" => \Ssaezba\PhpFastCode\Core\NewLine::class,
+            "empty-line" => \Ssaezba\PhpFastCode\Core\NewLine::class,
+            "tab" => \Ssaezba\PhpFastCode\Core\Tab::class,
+            "untab" => \Ssaezba\PhpFastCode\Core\Untab::class,
 
-            "block" => \ItiCps\Code\Core\Block::class,
-            "text-block" => \ItiCps\Code\Core\TextBlock::class,
-            "string" => \ItiCps\Code\Core\TextString::class,
-            "text" => \ItiCps\Code\Core\TextString::class,
+            "block" => \Ssaezba\PhpFastCode\Core\Block::class,
+            "text-block" => \Ssaezba\PhpFastCode\Core\TextBlock::class,
+            "string" => \Ssaezba\PhpFastCode\Core\TextString::class,
+            "text" => \Ssaezba\PhpFastCode\Core\TextString::class,
         ]
     ];
 

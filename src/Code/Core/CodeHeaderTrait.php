@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Facades\Buffer;
-use AppSupport\Support\Facades\Config;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\AppSupport\Support\Facades\Config;
 
 trait CodeHeaderTrait
 {

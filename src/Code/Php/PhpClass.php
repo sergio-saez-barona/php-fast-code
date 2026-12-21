@@ -6,11 +6,11 @@
  * Time: 17:34
  */
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class PhpClass extends TextBlock
 {

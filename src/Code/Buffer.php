@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code;
+namespace Ssaezba\PhpFastCode;
 
 
-use ItiCps\Code\Contracts\BufferInterface;
+use Ssaezba\PhpFastCode\Contracts\BufferInterface;
 
 class Buffer implements BufferInterface
 {

@@ -13,8 +13,8 @@
   ],
   "autoload": {
     "psr-4": {
-      "ItiCps\\Code\\": "src/Code",
-      "ItiCps\\Test\\Code\\": "test/Code"
+      "Ssaezba\\PhpFastCode\\": "src/Code",
+      "Ssaezba\\PhpFastCode\\Test\\": "test/Code"
     }
   },
   "version": "0.0.3",

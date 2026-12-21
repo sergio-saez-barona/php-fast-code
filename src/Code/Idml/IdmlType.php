@@ -1,11 +1,11 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
 
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\TextBlock;
 
 class IdmlType extends IdmlModelElement
 {

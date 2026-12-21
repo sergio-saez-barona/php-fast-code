@@ -5,25 +5,25 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Java;
+namespace Ssaezba\PhpFastCode\Java;
 
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class JavaLangSupport
 {
     private array $constructs = [
-        "file" => \ItiCps\Code\Java\JavaFile::class,
+        "file" => \Ssaezba\PhpFastCode\Java\JavaFile::class,
 
-        "for-each" => \ItiCps\Code\Java\JavaForEach::class,
+        "for-each" => \Ssaezba\PhpFastCode\Java\JavaForEach::class,
 
-        "class" => \ItiCps\Code\Java\JavaClass::class,
-        "interface" => \ItiCps\Code\Java\JavaInterface::class,
-        "enum" => \ItiCps\Code\Java\JavaEnum::class,
+        "class" => \Ssaezba\PhpFastCode\Java\JavaClass::class,
+        "interface" => \Ssaezba\PhpFastCode\Java\JavaInterface::class,
+        "enum" => \Ssaezba\PhpFastCode\Java\JavaEnum::class,
 
-        "dictionary" => \ItiCps\Code\Java\JavaDictionary::class,
-        "function" => \ItiCps\Code\Java\JavaFunction::class,
-        "try" => \ItiCps\Code\Java\JavaTry::class,
+        "dictionary" => \Ssaezba\PhpFastCode\Java\JavaDictionary::class,
+        "function" => \Ssaezba\PhpFastCode\Java\JavaFunction::class,
+        "try" => \Ssaezba\PhpFastCode\Java\JavaTry::class,
 
         "cfile" => false, // Discard c-file construct from C Language
         "hfile" => false, // Discard h-file construct from C Language

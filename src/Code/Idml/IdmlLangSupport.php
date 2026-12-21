@@ -5,9 +5,9 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class IdmlLangSupport
 {

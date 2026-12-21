@@ -1,10 +1,10 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
 
-use ItiCps\Code\Core\TextBlock;
+use Ssaezba\PhpFastCode\Core\TextBlock;
 
 abstract class IdmlInitializationValue extends TextBlock
 {

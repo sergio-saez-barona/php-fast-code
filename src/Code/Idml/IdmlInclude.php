@@ -1,10 +1,10 @@
 <?php
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class IdmlInclude extends Text
 {

@@ -1,9 +1,9 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Core\Text;use ItiCps\Code\Facades\Buffer;use ItiCps\Code\Idml\Traits\IdmlExtensionsTrait;
+use Ssaezba\PhpFastCode\Core\Text;use Ssaezba\PhpFastCode\Facades\Buffer;use Ssaezba\PhpFastCode\Idml\Traits\IdmlExtensionsTrait;
 
 class IdmlTypeLangSpec extends Text
 {

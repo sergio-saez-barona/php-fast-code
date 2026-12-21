@@ -1,12 +1,12 @@
 <?php
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Core\Node;
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Node;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
 
 
 class CSwitch extends TextBlock

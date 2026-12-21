@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Cpp;
+namespace Ssaezba\PhpFastCode\Cpp;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class CppInclude extends Text
 {

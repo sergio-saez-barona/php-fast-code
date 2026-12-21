@@ -1,10 +1,10 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
 
 /**
  * Declare block:

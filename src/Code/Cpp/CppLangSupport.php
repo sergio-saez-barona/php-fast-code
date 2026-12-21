@@ -5,27 +5,27 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Cpp;
+namespace Ssaezba\PhpFastCode\Cpp;
 
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class CppLangSupport
 {
     private array $constructs = [
-        "for-each" => \ItiCps\Code\Cpp\CppForEach::class,
+        "for-each" => \Ssaezba\PhpFastCode\Cpp\CppForEach::class,
 
-        "class" => \ItiCps\Code\Cpp\CppClass::class,
-        "enum-class" => \ItiCps\Code\Cpp\CppEnumClass::class,
-        "method" => \ItiCps\Code\Cpp\CppMethod::class,
-        "member" => \ItiCps\Code\Cpp\CppMember::class,
-        "include" => \ItiCps\Code\Cpp\CppInclude::class,
-        "namespace" => \ItiCps\Code\Cpp\CppNamespace::class,
+        "class" => \Ssaezba\PhpFastCode\Cpp\CppClass::class,
+        "enum-class" => \Ssaezba\PhpFastCode\Cpp\CppEnumClass::class,
+        "method" => \Ssaezba\PhpFastCode\Cpp\CppMethod::class,
+        "member" => \Ssaezba\PhpFastCode\Cpp\CppMember::class,
+        "include" => \Ssaezba\PhpFastCode\Cpp\CppInclude::class,
+        "namespace" => \Ssaezba\PhpFastCode\Cpp\CppNamespace::class,
 
-        "try" => \ItiCps\Code\Cpp\CppTry::class,
+        "try" => \Ssaezba\PhpFastCode\Cpp\CppTry::class,
 
-        "cfile" => \ItiCps\Code\C\CFileBody::class,
-        "hfile" => \ItiCps\Code\C\CFileSpec::class,
+        "cfile" => \Ssaezba\PhpFastCode\C\CFileBody::class,
+        "hfile" => \Ssaezba\PhpFastCode\C\CFileSpec::class,
     ];
 
     public function __construct()

@@ -5,33 +5,33 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\Python;
+namespace Ssaezba\PhpFastCode\Python;
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class PyLangSupport
 {
     private array $constructs = [
-        "comment-line" => \ItiCps\Code\Python\PyCommentLine::class,
-        "comment-line-sep" => \ItiCps\Code\Python\PyCommentLineSeparator::class,
-        "comment-block" => \ItiCps\Code\Python\PyCommentBlock::class,
+        "comment-line" => \Ssaezba\PhpFastCode\Python\PyCommentLine::class,
+        "comment-line-sep" => \Ssaezba\PhpFastCode\Python\PyCommentLineSeparator::class,
+        "comment-block" => \Ssaezba\PhpFastCode\Python\PyCommentBlock::class,
 
-        "if" => \ItiCps\Code\Python\PyIf::class,
-        "else-if" => \ItiCps\Code\Python\PyElseIf::class,
-        "while" => \ItiCps\Code\Python\PyWhile::class,
-        "for" => \ItiCps\Code\Python\PyFor::class,
+        "if" => \Ssaezba\PhpFastCode\Python\PyIf::class,
+        "else-if" => \Ssaezba\PhpFastCode\Python\PyElseIf::class,
+        "while" => \Ssaezba\PhpFastCode\Python\PyWhile::class,
+        "for" => \Ssaezba\PhpFastCode\Python\PyFor::class,
 
-        "class" => \ItiCps\Code\Python\PyClass::class,
-        "dictionary" => \ItiCps\Code\Python\PyDictionary::class,
-        "lvalue" => \ItiCps\Code\Python\PyLValue::class,
-        "sentence" => \ItiCps\Code\Python\PySentence::class,
+        "class" => \Ssaezba\PhpFastCode\Python\PyClass::class,
+        "dictionary" => \Ssaezba\PhpFastCode\Python\PyDictionary::class,
+        "lvalue" => \Ssaezba\PhpFastCode\Python\PyLValue::class,
+        "sentence" => \Ssaezba\PhpFastCode\Python\PySentence::class,
 
-        "function" => \ItiCps\Code\Python\PyFunction::class,
-        "parameter" => \ItiCps\Code\Python\PyParameter::class,
+        "function" => \Ssaezba\PhpFastCode\Python\PyFunction::class,
+        "parameter" => \Ssaezba\PhpFastCode\Python\PyParameter::class,
 
-        "try" => \ItiCps\Code\Python\PyTry::class,
+        "try" => \Ssaezba\PhpFastCode\Python\PyTry::class,
 
-        "file" => \ItiCps\Code\Python\PyFile::class,
+        "file" => \Ssaezba\PhpFastCode\Python\PyFile::class,
     ];
 
     public function __construct()

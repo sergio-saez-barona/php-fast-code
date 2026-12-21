@@ -6,11 +6,11 @@
  * Time: 17:10
  */
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
-use ItiCps\Code\C\CStructDecl;
-use ItiCps\Code\Facades\Buffer;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\PhpFastCode\C\CStructDecl;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class PhpStructDecl extends CStructDecl
 {

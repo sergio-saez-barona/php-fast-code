@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Idml\Traits\IdmlNamedTrait;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Idml\Traits\IdmlNamedTrait;
 
 abstract class IdmlNamedItem extends Text
 {

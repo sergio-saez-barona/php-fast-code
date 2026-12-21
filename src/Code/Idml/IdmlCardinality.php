@@ -1,8 +1,8 @@
 <?php
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class IdmlCardinality
 {

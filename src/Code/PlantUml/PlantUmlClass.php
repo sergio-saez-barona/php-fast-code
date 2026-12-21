@@ -1,12 +1,12 @@
 <?php
 
-namespace ItiCps\Code\PlantUml;
+namespace Ssaezba\PhpFastCode\PlantUml;
 
-use ItiCps\Code\Core\Node;
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
-use ItiCps\Code\C\CParameter;
+use Ssaezba\PhpFastCode\Core\Node;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\C\CParameter;
 
 class PlantUmlClass extends TextBlock
 {

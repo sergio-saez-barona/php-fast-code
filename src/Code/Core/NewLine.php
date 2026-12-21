@@ -6,9 +6,9 @@
  * Time: 0:25
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class NewLine extends Text
 {

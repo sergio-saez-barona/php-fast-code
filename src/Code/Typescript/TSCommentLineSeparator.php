@@ -6,7 +6,7 @@
  * Time: 19:37
  */
 
-namespace ItiCps\Code\Typescript;
+namespace Ssaezba\PhpFastCode\Typescript;
 
 
 class TSCommentLineSeparator extends TSCommentLine

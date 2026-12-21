@@ -1,14 +1,14 @@
 <?php
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 /**
  * Class PhpForEach
- * @package ItiCps\Code\Core
+ * @package Ssaezba\PhpFastCode\Core
  */
 class PhpForEach extends TextBlock
 {

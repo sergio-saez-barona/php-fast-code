@@ -1,7 +1,7 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
 
 abstract class IdmlModelItem extends IdmlModelElement

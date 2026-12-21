@@ -5,14 +5,14 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Test\Code\Core;
+namespace Ssaezba\PhpFastCode\Test\Core;
 
-use ItiCps\Code\Core\Directory;
-use ItiCps\Code\Core\View;
-use ItiCps\Code\Facades\Code;
-use ItiCps\Code\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Core\Directory;
+use Ssaezba\PhpFastCode\Core\View;
+use Ssaezba\PhpFastCode\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
 
-class Test1 extends \ItiCps\Test\Code\Support\Test
+class Test1 extends \Ssaezba\PhpFastCode\Test\Support\Test
 {
     protected $description = "Test basic core language capabilities";
 

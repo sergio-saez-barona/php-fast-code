@@ -6,9 +6,9 @@
  * Time: 18:26
  */
 
-namespace ItiCps\Code\Python;
+namespace Ssaezba\PhpFastCode\Python;
 
-use ItiCps\Code\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Expression;
 
 class PyParameter extends Expression
 {

@@ -6,10 +6,10 @@
  * Time: 17:10
  */
 
-namespace ItiCps\Code\C;
+namespace Ssaezba\PhpFastCode\C;
 
-use ItiCps\Code\Core\Expression;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 class CVarDecl extends CSentence
 {

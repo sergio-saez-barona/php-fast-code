@@ -6,10 +6,10 @@
  * Time: 17:34
  */
 
-namespace ItiCps\Code\Java;
+namespace Ssaezba\PhpFastCode\Java;
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class JavaEnum extends TextBlock
 {

@@ -5,27 +5,27 @@
  * @author: ssaez
  */
 
-namespace ItiCps\Code\PlantUml;
+namespace Ssaezba\PhpFastCode\PlantUml;
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class PlantUmlLangSupport
 {
     private $constructs = [
-        "file" => \ItiCps\Code\PlantUml\PlantUmlFile::class,
+        "file" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlFile::class,
 
-        "class" => \ItiCps\Code\PlantUml\PlantUmlClass::class,
-        "enum" => \ItiCps\Code\PlantUml\PlantUmlEnum::class,
-        "field" => \ItiCps\Code\PlantUml\PlantUmlField::class,
+        "class" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlClass::class,
+        "enum" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlEnum::class,
+        "field" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlField::class,
 
-        "method" => \ItiCps\Code\PlantUml\PlantUmlMethod::class,
-        "parameter" => \ItiCps\Code\PlantUml\PlantUmlParameter::class,
+        "method" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlMethod::class,
+        "parameter" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlParameter::class,
 
-        "link" => \ItiCps\Code\PlantUml\PlantUmlLink::class,
-        "extension" => \ItiCps\Code\PlantUml\PlantUmlExtension::class,
-        "composition" => \ItiCps\Code\PlantUml\PlantUmlComposition::class,
-        "aggregation" => \ItiCps\Code\PlantUml\PlantUmlAggregation::class,
-        "sentence" => \ItiCps\Code\PlantUml\PlantUmlSentence::class,
+        "link" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlLink::class,
+        "extension" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlExtension::class,
+        "composition" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlComposition::class,
+        "aggregation" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlAggregation::class,
+        "sentence" => \Ssaezba\PhpFastCode\PlantUml\PlantUmlSentence::class,
     ];
 
     public function __construct()

@@ -1,10 +1,10 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class IdmlDatatypeValue extends IdmlInitializationValue
 {

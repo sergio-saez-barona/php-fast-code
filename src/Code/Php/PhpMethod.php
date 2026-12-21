@@ -6,9 +6,9 @@
  * Time: 18:18
  */
 
-namespace ItiCps\Code\Php;
+namespace Ssaezba\PhpFastCode\Php;
 
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class PhpMethod extends PhpFunction
 {

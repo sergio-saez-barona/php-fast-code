@@ -6,9 +6,9 @@
  * Time: 10:27
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class Untab extends Text
 {

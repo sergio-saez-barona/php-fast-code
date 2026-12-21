@@ -1,11 +1,11 @@
 <?php
 
 
-namespace ItiCps\Code\Idml\Traits;
+namespace Ssaezba\PhpFastCode\Idml\Traits;
 
 
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Idml\IdmlExtensionDetails;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Idml\IdmlExtensionDetails;
 
 trait IdmlExtensionsTrait
 {

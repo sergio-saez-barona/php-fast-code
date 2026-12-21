@@ -1,6 +1,6 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
 /**
  * Ada specification file (.ads)

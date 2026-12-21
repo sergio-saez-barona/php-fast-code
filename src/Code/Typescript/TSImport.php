@@ -6,11 +6,11 @@
  * Time: 10:29
  */
 
-namespace ItiCps\Code\Typescript;
+namespace Ssaezba\PhpFastCode\Typescript;
 
-use ItiCps\Code\Core\Text;
-use ItiCps\Code\Facades\Buffer;
-use AppSupport\Utilities\Str;
+use Ssaezba\PhpFastCode\Core\Text;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\AppSupport\Utilities\Str;
 
 class TSImport extends Text
 {

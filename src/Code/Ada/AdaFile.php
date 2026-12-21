@@ -1,10 +1,10 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
-use ItiCps\Code\Core\CodeHeaderTrait;
-use ItiCps\Code\Core\File;
-use ItiCps\Code\Core\TextBlock;
+use Ssaezba\PhpFastCode\Core\CodeHeaderTrait;
+use Ssaezba\PhpFastCode\Core\File;
+use Ssaezba\PhpFastCode\Core\TextBlock;
 
 abstract class AdaFile extends File
 {

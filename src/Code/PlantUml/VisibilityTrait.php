@@ -6,7 +6,7 @@
  * Time: 18:48
  */
 
-namespace ItiCps\Code\PlantUml;
+namespace Ssaezba\PhpFastCode\PlantUml;
 
 trait VisibilityTrait
 {

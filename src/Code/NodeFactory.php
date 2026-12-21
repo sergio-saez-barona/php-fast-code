@@ -1,11 +1,11 @@
 <?php
 
-namespace ItiCps\Code;
+namespace Ssaezba\PhpFastCode;
 
-use ItiCps\Code\Contracts\CodeFactoryInterface;
-use ItiCps\Code\Core\Node;
-use AppSupport\Support\Facades\Log;
-use AppSupport\Utilities\Str;
+use Ssaezba\PhpFastCode\Contracts\CodeFactoryInterface;
+use Ssaezba\PhpFastCode\Core\Node;
+use Ssaezba\AppSupport\Support\Facades\Log;
+use Ssaezba\AppSupport\Utilities\Str;
 
 class NodeFactory implements CodeFactoryInterface
 {

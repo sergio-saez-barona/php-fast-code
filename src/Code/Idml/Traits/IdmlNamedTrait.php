@@ -1,7 +1,7 @@
 <?php
 
 
-namespace ItiCps\Code\Idml\Traits;
+namespace Ssaezba\PhpFastCode\Idml\Traits;
 
 trait IdmlNamedTrait
 {

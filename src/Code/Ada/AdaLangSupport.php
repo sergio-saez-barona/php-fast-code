@@ -1,57 +1,57 @@
 <?php
 
-namespace ItiCps\Code\Ada;
+namespace Ssaezba\PhpFastCode\Ada;
 
-use ItiCps\Code\Facades\Code;
+use Ssaezba\PhpFastCode\Facades\Code;
 
 class AdaLangSupport
 {
     private array $constructs = [
         // Comments
-        "comment-line" => \ItiCps\Code\Ada\AdaCommentLine::class,
-        "comment-line-sep" => \ItiCps\Code\Ada\AdaCommentLineSeparator::class,
-        "comment-block" => \ItiCps\Code\Ada\AdaCommentBlock::class,
-        "comment-box" => \ItiCps\Code\Ada\AdaCommentBox::class,
+        "comment-line" => \Ssaezba\PhpFastCode\Ada\AdaCommentLine::class,
+        "comment-line-sep" => \Ssaezba\PhpFastCode\Ada\AdaCommentLineSeparator::class,
+        "comment-block" => \Ssaezba\PhpFastCode\Ada\AdaCommentBlock::class,
+        "comment-box" => \Ssaezba\PhpFastCode\Ada\AdaCommentBox::class,
 
         // Control flow
-        "if" => \ItiCps\Code\Ada\AdaIf::class,
-        "elsif" => \ItiCps\Code\Ada\AdaElsIf::class,
-        "else-if" => \ItiCps\Code\Ada\AdaElsIf::class,
-        "while" => \ItiCps\Code\Ada\AdaWhile::class,
-        "for" => \ItiCps\Code\Ada\AdaFor::class,
-        "loop" => \ItiCps\Code\Ada\AdaLoop::class,
-        "case-statement" => \ItiCps\Code\Ada\AdaCaseStatement::class,
-        "case" => \ItiCps\Code\Ada\AdaCase::class,
+        "if" => \Ssaezba\PhpFastCode\Ada\AdaIf::class,
+        "elsif" => \Ssaezba\PhpFastCode\Ada\AdaElsIf::class,
+        "else-if" => \Ssaezba\PhpFastCode\Ada\AdaElsIf::class,
+        "while" => \Ssaezba\PhpFastCode\Ada\AdaWhile::class,
+        "for" => \Ssaezba\PhpFastCode\Ada\AdaFor::class,
+        "loop" => \Ssaezba\PhpFastCode\Ada\AdaLoop::class,
+        "case-statement" => \Ssaezba\PhpFastCode\Ada\AdaCaseStatement::class,
+        "case" => \Ssaezba\PhpFastCode\Ada\AdaCase::class,
 
         // Declarations
-        "var-decl" => \ItiCps\Code\Ada\AdaVarDecl::class,
-        "type-decl" => \ItiCps\Code\Ada\AdaTypeDecl::class,
-        "subtype-decl" => \ItiCps\Code\Ada\AdaSubtypeDecl::class,
-        "type-derived" => \ItiCps\Code\Ada\AdaTypeDerived::class,
-        "type-extension" => \ItiCps\Code\Ada\AdaTypeExtension::class,
-        "record" => \ItiCps\Code\Ada\AdaRecord::class,
-        "declare-block" => \ItiCps\Code\Ada\AdaDeclareBlock::class,
-        "l-value" => \ItiCps\Code\Ada\AdaLValue::class,
-        "sentence" => \ItiCps\Code\Ada\AdaSentence::class,
+        "var-decl" => \Ssaezba\PhpFastCode\Ada\AdaVarDecl::class,
+        "type-decl" => \Ssaezba\PhpFastCode\Ada\AdaTypeDecl::class,
+        "subtype-decl" => \Ssaezba\PhpFastCode\Ada\AdaSubtypeDecl::class,
+        "type-derived" => \Ssaezba\PhpFastCode\Ada\AdaTypeDerived::class,
+        "type-extension" => \Ssaezba\PhpFastCode\Ada\AdaTypeExtension::class,
+        "record" => \Ssaezba\PhpFastCode\Ada\AdaRecord::class,
+        "declare-block" => \Ssaezba\PhpFastCode\Ada\AdaDeclareBlock::class,
+        "l-value" => \Ssaezba\PhpFastCode\Ada\AdaLValue::class,
+        "sentence" => \Ssaezba\PhpFastCode\Ada\AdaSentence::class,
 
         // Subprograms
-        "procedure" => \ItiCps\Code\Ada\AdaProcedure::class,
-        "function" => \ItiCps\Code\Ada\AdaFunction::class,
-        "parameter" => \ItiCps\Code\Ada\AdaParameter::class,
+        "procedure" => \Ssaezba\PhpFastCode\Ada\AdaProcedure::class,
+        "function" => \Ssaezba\PhpFastCode\Ada\AdaFunction::class,
+        "parameter" => \Ssaezba\PhpFastCode\Ada\AdaParameter::class,
 
         // Packages
-        "package-spec" => \ItiCps\Code\Ada\AdaPackageSpec::class,
-        "package-body" => \ItiCps\Code\Ada\AdaPackageBody::class,
+        "package-spec" => \Ssaezba\PhpFastCode\Ada\AdaPackageSpec::class,
+        "package-body" => \Ssaezba\PhpFastCode\Ada\AdaPackageBody::class,
 
         // Generics
-        "generic-instance" => \ItiCps\Code\Ada\AdaGenericInstance::class,
+        "generic-instance" => \Ssaezba\PhpFastCode\Ada\AdaGenericInstance::class,
 
         // Context clauses
-        "with" => \ItiCps\Code\Ada\AdaWith::class,
+        "with" => \Ssaezba\PhpFastCode\Ada\AdaWith::class,
 
         // Files
-        "ads-file" => \ItiCps\Code\Ada\AdaFileSpec::class,
-        "adb-file" => \ItiCps\Code\Ada\AdaFileBody::class,
+        "ads-file" => \Ssaezba\PhpFastCode\Ada\AdaFileSpec::class,
+        "adb-file" => \Ssaezba\PhpFastCode\Ada\AdaFileBody::class,
         "ada-separate-file" => AdaFileSeparate::class,
     ];
 

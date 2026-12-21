@@ -1,9 +1,9 @@
 <?php
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Idml\Traits\IdmlNamedTrait;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Idml\Traits\IdmlNamedTrait;
 
 class IdmlNamedElement extends TextBlock
 {

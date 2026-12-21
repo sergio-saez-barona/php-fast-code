@@ -1,12 +1,12 @@
 <?php
 
-namespace ItiCps\Code\Cpp;
+namespace Ssaezba\PhpFastCode\Cpp;
 
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\Buffer;
-use ItiCps\Code\Facades\CodeFactory;
-use ItiCps\Code\C\CFunction;
-use ItiCps\Code\C\CParameter;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\Buffer;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\C\CFunction;
+use Ssaezba\PhpFastCode\C\CParameter;
 
 class CppMethod extends CFunction
 {

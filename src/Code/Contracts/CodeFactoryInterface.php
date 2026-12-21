@@ -1,8 +1,8 @@
 <?php
 
-namespace ItiCps\Code\Contracts;
+namespace Ssaezba\PhpFastCode\Contracts;
 
-use ItiCps\Code\Core\Node;
+use Ssaezba\PhpFastCode\Core\Node;
 
 interface CodeFactoryInterface
 {

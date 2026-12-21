@@ -1,13 +1,13 @@
 <?php
 
-namespace ItiCps\Code\Facades;
+namespace Ssaezba\PhpFastCode\Facades;
 
-use ItiCps\Code\Contracts\BufferInterface;
-use AppSupport\Support\Facades\Facade;
+use Ssaezba\PhpFastCode\Contracts\BufferInterface;
+use Ssaezba\AppSupport\Support\Facades\Facade;
 
 /**
  * Class Buffer
- * @package ItiCps\Code\Facades
+ * @package Ssaezba\PhpFastCode\Facades
  *
  * @method static int getTabSize();
  * @method static void setTabSize(int $tabSize);

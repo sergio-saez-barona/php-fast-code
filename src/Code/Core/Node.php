@@ -1,6 +1,6 @@
 <?php
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
 abstract class Node
 {

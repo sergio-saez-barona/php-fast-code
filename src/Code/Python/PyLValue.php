@@ -6,10 +6,10 @@
  * Time: 17:04
  */
 
-namespace ItiCps\Code\Python;
+namespace Ssaezba\PhpFastCode\Python;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Core\Node;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Node;
 
 class PyLValue extends PySentence
 {

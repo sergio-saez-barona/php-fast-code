@@ -1,12 +1,12 @@
 <?php
 
-namespace ItiCps\Code\Typescript;
+namespace Ssaezba\PhpFastCode\Typescript;
 
-use ItiCps\Code\Core\Expression;
-use ItiCps\Code\Core\Node;
-use ItiCps\Code\Core\TextBlock;
-use ItiCps\Code\Facades\CodeFactory;
-use ItiCps\Code\Facades\Buffer;
+use Ssaezba\PhpFastCode\Core\Expression;
+use Ssaezba\PhpFastCode\Core\Node;
+use Ssaezba\PhpFastCode\Core\TextBlock;
+use Ssaezba\PhpFastCode\Facades\CodeFactory;
+use Ssaezba\PhpFastCode\Facades\Buffer;
 
 class TSIf extends TextBlock
 {

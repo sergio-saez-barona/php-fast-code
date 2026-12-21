@@ -6,10 +6,10 @@
  * Time: 15:19
  */
 
-namespace ItiCps\Code\Core;
+namespace Ssaezba\PhpFastCode\Core;
 
-use ItiCps\Code\Contracts\PlaceHolderInterface;
-use AppSupport\Support\Facades\Log;
+use Ssaezba\PhpFastCode\Contracts\PlaceHolderInterface;
+use Ssaezba\AppSupport\Support\Facades\Log;
 
 trait PlaceHolderTrait
 {

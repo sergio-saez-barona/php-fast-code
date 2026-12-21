@@ -1,9 +1,9 @@
 <?php
 
 
-namespace ItiCps\Code\Idml;
+namespace Ssaezba\PhpFastCode\Idml;
 
-use ErrorException;use ItiCps\Code\Facades\Buffer;use ItiCps\Code\Idml\Traits\IdmlFlagsTrait;use AppSupport\Support\Facades\Log;
+use ErrorException;use Ssaezba\PhpFastCode\Facades\Buffer;use Ssaezba\PhpFastCode\Idml\Traits\IdmlFlagsTrait;use Ssaezba\AppSupport\Support\Facades\Log;
 
 class IdmlReferenceMember extends IdmlModelItem
 {
