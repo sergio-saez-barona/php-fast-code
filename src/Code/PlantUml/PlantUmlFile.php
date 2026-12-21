@@ -5,7 +5,7 @@ namespace ItiCps\Code\PlantUml;
 use ItiCps\Code\Core\File;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Support\Facades\Config;
+use AppSupport\Support\Facades\Config;
 
 class PlantUmlFile extends File
 {

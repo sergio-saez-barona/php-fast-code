@@ -6,7 +6,7 @@ namespace ItiCps\Code\Idml;
 use ErrorException;
 use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Idml\Traits\IdmlNamedTrait;
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class IdmlParameter extends Expression
 {

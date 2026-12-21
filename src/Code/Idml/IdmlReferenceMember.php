@@ -3,7 +3,7 @@
 
 namespace ItiCps\Code\Idml;
 
-use ErrorException;use ItiCps\Code\Facades\Buffer;use ItiCps\Code\Idml\Traits\IdmlFlagsTrait;use ItiCps\Support\Facades\Log;
+use ErrorException;use ItiCps\Code\Facades\Buffer;use ItiCps\Code\Idml\Traits\IdmlFlagsTrait;use AppSupport\Support\Facades\Log;
 
 class IdmlReferenceMember extends IdmlModelItem
 {

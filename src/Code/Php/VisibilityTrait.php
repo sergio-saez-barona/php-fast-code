@@ -9,7 +9,7 @@
 namespace ItiCps\Code\Php;
 
 
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 trait VisibilityTrait
 {

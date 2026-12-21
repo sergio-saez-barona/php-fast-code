@@ -4,7 +4,7 @@ namespace ItiCps\Code\Idml;
 
 use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class IdmlInclude extends Text
 {

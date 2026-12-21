@@ -7,7 +7,7 @@ namespace ItiCps\Code\Python;
 use ItiCps\Code\Core\File;
 use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Support\Facades\Config;
+use AppSupport\Support\Facades\Config;
 
 
 class PyFile extends File

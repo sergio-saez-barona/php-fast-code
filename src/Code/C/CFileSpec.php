@@ -2,7 +2,7 @@
 
 namespace ItiCps\Code\C;
 
-use ItiCps\Utilities\Str;
+use AppSupport\Utilities\Str;
 
 class CFileSpec extends CFile
 {

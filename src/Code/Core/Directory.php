@@ -2,7 +2,7 @@
 
 namespace ItiCps\Code\Core;
 
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class Directory extends Block
 {

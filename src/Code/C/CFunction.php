@@ -7,7 +7,7 @@ use ItiCps\Code\Core\TextBlock;
 use ItiCps\Code\Facades\Buffer;
 use ItiCps\Code\Facades\CodeFactory;
 use ItiCps\Code\C\CParameter;
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class CFunction extends TextBlock
 {

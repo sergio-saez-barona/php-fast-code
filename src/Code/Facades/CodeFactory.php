@@ -6,7 +6,7 @@ use ItiCps\Code\Contracts\CodeFactoryInterface;
 use ItiCps\Code\Core\Block;
 use ItiCps\Code\Core\Node;
 use ItiCps\Code\Core\TextBlock;
-use ItiCps\Support\Facades\Facade;
+use AppSupport\Support\Facades\Facade;
 
 /**
  * Class Factory

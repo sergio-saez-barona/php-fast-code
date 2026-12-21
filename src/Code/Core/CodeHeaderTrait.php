@@ -3,7 +3,7 @@
 namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Support\Facades\Config;
+use AppSupport\Support\Facades\Config;
 
 trait CodeHeaderTrait
 {

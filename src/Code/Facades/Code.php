@@ -3,7 +3,7 @@
 namespace ItiCps\Code\Facades;
 
 use ItiCps\Code\Contracts\CodeInterface;
-use ItiCps\Support\Facades\Facade;
+use AppSupport\Support\Facades\Facade;
 
 /**
  * Class Code

@@ -9,8 +9,8 @@ namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Contracts\PlaceHolderInterface;
 use ItiCps\Code\Facades\CodeFactory;
-use ItiCps\Support\Facades\Log;
-use ItiCps\Utilities\Str;
+use AppSupport\Support\Facades\Log;
+use AppSupport\Utilities\Str;
 
 class Block extends Node implements PlaceHolderInterface
 {

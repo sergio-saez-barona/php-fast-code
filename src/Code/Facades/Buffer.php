@@ -3,7 +3,7 @@
 namespace ItiCps\Code\Facades;
 
 use ItiCps\Code\Contracts\BufferInterface;
-use ItiCps\Support\Facades\Facade;
+use AppSupport\Support\Facades\Facade;
 
 /**
  * Class Buffer

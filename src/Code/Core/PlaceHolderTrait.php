@@ -9,7 +9,7 @@
 namespace ItiCps\Code\Core;
 
 use ItiCps\Code\Contracts\PlaceHolderInterface;
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 trait PlaceHolderTrait
 {

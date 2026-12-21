@@ -5,7 +5,7 @@ namespace ItiCps\Code\Typescript;
 use ItiCps\Code\Core\Expression;
 use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class TSMember extends Text
 {

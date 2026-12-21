@@ -10,7 +10,7 @@ namespace ItiCps\Code\Typescript;
 
 use ItiCps\Code\Core\Text;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Utilities\Str;
+use AppSupport\Utilities\Str;
 
 class TSImport extends Text
 {

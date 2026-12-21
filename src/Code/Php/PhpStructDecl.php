@@ -10,7 +10,7 @@ namespace ItiCps\Code\Php;
 
 use ItiCps\Code\C\CStructDecl;
 use ItiCps\Code\Facades\Buffer;
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class PhpStructDecl extends CStructDecl
 {

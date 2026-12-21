@@ -9,7 +9,7 @@
 namespace ItiCps\Code\C;
 
 use ItiCps\Code\Core\Expression;
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class CVarDecl extends CSentence
 {

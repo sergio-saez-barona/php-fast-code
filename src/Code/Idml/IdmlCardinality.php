@@ -2,7 +2,7 @@
 
 namespace ItiCps\Code\Idml;
 
-use ItiCps\Support\Facades\Log;
+use AppSupport\Support\Facades\Log;
 
 class IdmlCardinality
 {
