@@ -3,47 +3,31 @@
 namespace Ssaezba\PhpFastCode\Core;
 
 use Ssaezba\PhpFastCode\Facades\Buffer;
-use Ssaezba\AppSupport\Support\Facades\Config;
 
 trait CodeHeaderTrait
 {
+    /**
+     * The header comment: the lines of CodeHeader (the generated ones, or the user ones if the note is not
+     * allowed, for templates of hand-written code) and the brief description of the file, if any
+     */
     protected function addHeader(): void
     {
+        $lines = CodeHeader::lines($this->isAllowedNote());
+        if (empty($lines) && !$this->brief) {
+            return;
+        }
         $header = $this->getHeader();
-
         $comment = $header->addCommentBlock("", true);
-
-        $comment->addLine("@file {$this->getFilename()}");
-        $comment->addLine("");
-        foreach (Config::get("code.authors", []) as $author) {
-            $comment->addLine("@author {$author}");
+        foreach ($lines as $line) {
+            $comment->addLine($line);
         }
-
-        $license = Config::get("code.license", "");
-        if ($license) {
-            $comment->addLine("@license {$license}");
-        }
-
-        $timeZone = Config::get("code.time_zone", "");
-        if ($this->isAllowedDate() && $timeZone) {
-            $comment->addLine("");
-            $dateTime = new \DateTime("now", new \DateTimeZone($timeZone));
-            $date = $dateTime->format("Y-m-d H:i");
-            $comment->addLine("@date {$date}");
-        }
-
-        $note = Config::get("code.note", "");
-        if ($this->isAllowedNote() && $note) {
-            $comment->addLine("");
-            $comment->addLine("@note {$note}");
-        }
-
         if ($this->brief) {
-            $comment->addLine("");
+            if (!empty($lines)) {
+                $comment->addLine("");
+            }
             $comment->addLine("@brief");
             $comment->addLine(Buffer::getTab() . $this->brief);
         }
-
     }
 
     abstract private function getBrief(): string;

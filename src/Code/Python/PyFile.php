@@ -7,7 +7,7 @@ namespace Ssaezba\PhpFastCode\Python;
 use Ssaezba\PhpFastCode\Core\File;
 use Ssaezba\PhpFastCode\Core\TextBlock;
 use Ssaezba\PhpFastCode\Facades\Buffer;
-use Ssaezba\AppSupport\Support\Facades\Config;
+use Ssaezba\PhpFastCode\Core\CodeHeader;
 
 
 class PyFile extends File
@@ -43,31 +43,9 @@ class PyFile extends File
         /** @var CCommentBlock $comment */
         $comment = $header->addCommentBlock("", true);
 
-        $comment->addLine("@file {$this->getFilename()}");
-        $comment->addLine("");
-        foreach (Config::get("code.authors", []) as $author) {
-            $comment->addLine("@author {$author}");
+        foreach (CodeHeader::lines($this->allowNote) as $line) {
+            $comment->addLine($line);
         }
-
-        $license = Config::get("code.license", "");
-        if ($license) {
-            $comment->addLine("@license {$license}");
-        }
-
-        $timeZone = Config::get("code.time_zone", "");
-        if ($this->allowDate && $timeZone) {
-            $comment->addLine("");
-            $dateTime = new \DateTime("now", new \DateTimeZone($timeZone));
-            $date = $dateTime->format("Y-m-d H:i");
-            $comment->addLine("@date {$date}");
-        }
-
-        $note = Config::get("code.note", "");
-        if ($this->allowNote && $note) {
-            $comment->addLine("");
-            $comment->addLine("@note {$note}");
-        }
-
         if ($this->brief) {
             $comment->addLine("");
             $comment->addLine("@brief");
