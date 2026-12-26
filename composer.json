@@ -1,9 +1,21 @@
 {
-  "name": "ssaezba/phpfastcode",
+  "name": "ssaezba/php-fast-code",
   "description": "PHP flexible abstract syntax tree for code generation",
+  "type": "library",
+  "license": "MIT",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "Sergio Sáez",
+      "email": "ssaezba@upv.edu.es",
+      "homepage": "https://github.com/sergio-saez-barona",
+      "role": "Developer"
+    }
+  ],
+  "homepage": "https://github.com/sergio-saez-barona/php-fast-code",
   "require": {
     "php": ">=8.2",
-    "ssaezba/appsupport": "^2.0"
+    "ssaezba/app-support": "^2.0"
   },
   "repositories": [
     {
@@ -17,7 +29,6 @@
       "Ssaezba\\PhpFastCode\\Test\\": "test/Code"
     }
   },
-  "version": "0.0.3",
   "minimum-stability": "dev",
   "prefer-stable": true
 }
