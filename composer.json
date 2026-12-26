@@ -15,22 +15,14 @@
   "homepage": "https://github.com/sergio-saez-barona/php-fast-code",
   "require": {
     "php": ">=8.2",
-    "ssaezba/app-support": "^2.2"
+    "ssaezba/app-support": "^2.3"
   },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "git@github.com:sergio-saez-barona/app-support.git"
-    }
-  ],
   "autoload": {
     "psr-4": {
       "Ssaezba\\PhpFastCode\\": "src/Code",
       "Ssaezba\\PhpFastCode\\Test\\": "test/Code"
     }
   },
-  "minimum-stability": "dev",
-  "prefer-stable": true,
   "extra": {
     "copyright-year": "2018"
   }
