@@ -15,10 +15,6 @@ use Ssaezba\PhpFastCode\Core\TextBlock;
 use Ssaezba\PhpFastCode\Facades\CodeFactory;
 use Ssaezba\PhpFastCode\Facades\Buffer;
 
-/**
- * Class PhpTry
- * @package Ssaezba\PhpFastCode\Core
- */
 class PhpTry extends TextBlock
 {
     public static array $sections = [

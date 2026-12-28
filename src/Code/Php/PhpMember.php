@@ -7,15 +7,7 @@
  * @license MIT
  */
 
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 17/11/17
- * Time: 17:57
- */
-
 namespace Ssaezba\PhpFastCode\Php;
-
 
 use Ssaezba\PhpFastCode\Core\Expression;
 use Ssaezba\PhpFastCode\Core\Text;

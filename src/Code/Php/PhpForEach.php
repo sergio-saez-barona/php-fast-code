@@ -13,10 +13,6 @@ use Ssaezba\PhpFastCode\Core\Expression;
 use Ssaezba\PhpFastCode\Core\TextBlock;
 use Ssaezba\PhpFastCode\Facades\Buffer;
 
-/**
- * Class PhpForEach
- * @package Ssaezba\PhpFastCode\Core
- */
 class PhpForEach extends TextBlock
 {
     public static array $sections = [

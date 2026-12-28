@@ -7,15 +7,7 @@
  * @license MIT
  */
 
-/**
- * Created by PhpStorm.
- * User: ssaez
- * Date: 17/11/17
- * Time: 18:48
- */
-
 namespace Ssaezba\PhpFastCode\Php;
-
 
 use Ssaezba\AppSupport\Support\Facades\Log;
 
