@@ -15,13 +15,10 @@ Additionally, the providers for the necessary languages need to be loaded, for e
 
 Some languages depend on others for code generation, so all dependencies need to be loaded (e.g. C++ and PHP depend on C).
 
-## Configuration files
+## Documentation
 
-A configuration file is expected registered as `code`. Contents have contain:
-
-```
-code.authors = [ <strings> ]
-```
+[doc/USAGE.md](doc/USAGE.md): setup, building and writing a tree of nodes, places, the PHP and C nodes, the header
+comment of the generated files (`CodeHeader`) and the usual pitfalls.
 
 ## License
 
