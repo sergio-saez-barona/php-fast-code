@@ -25,6 +25,11 @@ class PhpClass extends TextBlock
      * @var string[]
      */
     private array $uses = [];
+    /**
+     * Implemented interfaces
+     * @var string[]
+     */
+    private array $interfaces = [];
 
     /**
      * PhpClass constructor.
@@ -110,6 +115,23 @@ class PhpClass extends TextBlock
         return $this;
     }
 
+    /**
+     * Adds an interface to the implements clause (in the order of the calls, without duplicates)
+     * @param string $interface
+     * @return static
+     */
+    public function addInterface(string $interface): static
+    {
+        $this->interfaces[$interface] = $interface;
+        return $this;
+    }
+    /**
+     * @return string[]
+     */
+    public function getInterfaces(): array
+    {
+        return array_values($this->interfaces);
+    }
     public function dump(): void
     {
         if ($this->isAbstract()) {
@@ -121,6 +143,9 @@ class PhpClass extends TextBlock
         Buffer::put("class {$this->name}", false);
         if ($this->superclass != "") {
             Buffer::put(" extends {$this->superclass}", false);
+        }
+        if (count($this->interfaces) > 0) {
+            Buffer::put(" implements " . implode(", ", $this->interfaces), false);
         }
         Buffer::emptyline(); // newline after class declaration
         Buffer::put("{");
