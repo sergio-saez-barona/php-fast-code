@@ -1,0 +1,150 @@
+import "parser-support.cdml" as Input;
+package Ssaezba.DataModel.Model {
+    // Stub of the classifier class of datamodel.cdml, to keep the subset self-contained
+    class EClassifier extends ENamedElement is abstract;
+    enum ClassifierKind {
+        none,
+        ClassType,
+        InterfaceType,
+        RecordType,
+        EnumType,
+        BasicType,
+    }
+
+    // Type references
+
+    class ETypeReference extends EElementReference {
+        classifier -> EClassifier ?;
+
+        localName : EString is derived readonly;
+        fullName : EString is derived readonly;
+
+        checkClassifierKind (kind : ClassifierKind);
+    }
+
+    class EElementReference extends ENamedElement {
+        packageAlias : EString;
+    }
+
+    // Typed element
+
+    class ETypedElement extends EModelElement is abstract {
+        // Type is optional since Operations are ETypedElements but they can be void
+        type => ETypeReference ?;
+        cardinality => ElementCardinality;
+
+        cardinality <- SingleCardinality {};
+    }
+
+    class ElementCardinality extends Input::ParserNode is abstract {
+        kind : CardinalityKind;
+    }
+
+    class SingleCardinality extends ElementCardinality {
+        kind = Single;
+        required : EBoolean = true
+            with eData::get = "is";
+
+        createOptional () -> SingleCardinality is static;
+    }
+
+    class ArrayCardinality extends ElementCardinality {
+        kind = Array;
+        min : EInt = 0;
+        max : EInt = 0;
+    }
+
+    class MapCardinality extends ElementCardinality {
+        kind = Map;
+        usedIndex : EString = "";
+    }
+
+    // Root elements
+
+    class EModelElement extends ENamedElement is abstract {
+        annotations => EAnnotation { name };
+
+        findAnnotationValue (detail : EString, key : EString) : EString ?;
+    }
+
+    class ENamedElement extends Input::ParserNode is abstract {
+        name : EString;
+    }
+
+    // EAnnotations
+
+    class EAnnotation extends ENamedElement {
+        details => EDetail { key };
+    }
+
+    class EDetail extends Input::ParserNode {
+        key : EString;
+        value : EString;
+    }
+
+
+    enum ExtensionConstraint {
+        "none",
+        "abstract",
+        "final",
+    }
+
+    enum Permission {
+        ReadWrite as "read-write",
+        ReadOnly as "read-only",
+        WriteOnly as "write-only",
+    }
+
+    enum ReferenceRelationship {
+        "normal",
+        "containment",
+        "owner",
+    }
+
+    enum ReferenceResolution {
+        "immediate",
+        "volatile",
+        "lazy",
+    }
+
+    enum CardinalityKind {
+        "Single",
+        "Array",
+        "Map",
+    }
+
+    enum TypeUsage {
+        "member",
+        "parameter",
+        "return",
+    }
+
+    enum ParameterDirection {
+        "in",
+        "inout",
+        "out",
+    }
+
+    enum Visibility {
+        "internal",
+        "public",
+        "protected",
+        "private",
+    }
+
+    enum DataKind {
+        // void
+        "none",
+        // EBasicType, EEnumType or ERecordType
+        "value",
+        // EClassType
+        "reference",
+    }
+
+    enum NativeKind {
+        "normal",
+        "aliased",
+        "reference",
+    }
+
+}

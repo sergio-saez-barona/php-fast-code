@@ -18,7 +18,8 @@ Some languages depend on others for code generation, so all dependencies need to
 ## Documentation
 
 [doc/USAGE.md](doc/USAGE.md): setup, building and writing a tree of nodes, places, the PHP and C nodes, the header
-comment of the generated files (`CodeHeader`) and the usual pitfalls.
+comment of the generated files (`CodeHeader`), the CDML 2 nodes (language `cdml`, to write models for datamodel-tool)
+and the usual pitfalls.
 
 ## License
 

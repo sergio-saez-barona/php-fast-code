@@ -9,6 +9,7 @@ all languages, only the node names change.
 * [Nodes and places](#nodes-and-places)
 * [PHP nodes](#php-nodes)
 * [Statements (from the C support)](#statements-from-the-c-support)
+* [CDML nodes](#cdml-nodes)
 * [Header comment of the generated files](#header-comment-of-the-generated-files)
 * [Pitfalls](#pitfalls)
 * [Other languages](#other-languages)
@@ -141,6 +142,108 @@ first, then fill each place. An unknown place name is a critical error.
 | `empty-line`, `new-line` | `()` | |
 | `tab`, `untab` | `()` | Change the indentation of what follows. |
 
+## CDML nodes
+Language `cdml` (`\Ssaezba\PhpFastCode\Cdml\CdmlLangSupport`) writes CDML 2 models, the modeling language of
+datamodel-tool. It extends only the core nodes. The nodes write what they are given and do not validate the grammar:
+run `cdt-datamodel-tool check` on the result.
+
+| Node (`add...`) | Constructor | Methods and places |
+|-----------------|-------------|--------------------|
+| `file` (`CdmlFile`) | `(name, extension = "cdml", brief = "")` | Places `imports`, `extensions` and `package`. |
+| `import` | `(filename, alias)` | `import "f" as A;` |
+| `extension` | `(uri, alias)` | `extension "u" as a;` |
+| `package` | `(name, transient = false)` | `name` may be dotted (`A.B.C`). `setTransient()`. |
+| `enum` | `(name)` | Children `enum-literal`; the enum writes the commas. |
+| `enum-literal` | `(name, label = "", index = null)` | `Open as "open" = 1`. The name is quoted when it is not an identifier. |
+| `record` | `(name)` | Members `attribute`, `operation`, `attribute-init`. |
+| `basic-type` | `(name)` | Written with the keyword `type`. Children `representation`. |
+| `representation` | `(language, nativeType, default = null, kind = "", requires = [])` | `in "php" as "float" = 0.0 is aliased requires "a";`. `kind` is `aliased` or `reference`. |
+| `class` | `(name, superclass = "")` | `addInterface(type)`, `setAbstract()`, `setFinal()`, `setSingleton()`, `setTransient()`. An empty class is written `class X;`. |
+| `interface` | `(name, superInterface = "")` | `setVirtual()`. Only `operation` members, written without flags. |
+| `attribute` | `(name, type, cardinality = "", value = null)` | `setVisibility()`, `setTransient()`, `setDerived()`, `setPermission("readonly"\|"writeonly")`, `setAlias(member, field)`. |
+| `reference` | `(name, type, cardinality = "", relation = "->")` | `relation` is `->`, `=>` or `->>`. `setTarget()`, `setRefines()`, `setResolution("lazy"\|"volatile")`, `setValue()`, and the flags of `attribute`. |
+| `operation` | `(name, returnType = "", returnCardinality = "", returnKind = ":")` | `addParameter(...)`, `setVisibility()`, `setFinal()`, `setAbstract()`, `setStatic()`. |
+| `parameter` | `(name, type, cardinality = "", direction = "", kind = ":", value = null)` | `direction` is `in`, `inout` or `out`; `kind` is `:` or `->`. Written inside the operation. |
+| `attribute-init` | `(name, value)` | `name = value;` |
+| `reference-init` | `(name, value)` | `name <- value;` |
+| `comment-line`, `comment-block` | `(line)`, `(line = "", docFormat = false)` | `// line`, `/* */` or `/** */`. |
+
+`newLine` nodes (`addNewLine()`) are allowed in packages, classes, records, types and interfaces: no blank line is
+written unless you add one. The layout is 4 spaces and one member per line.
+
+**Values are CDML text.** As in the PHP nodes, `type`, `cardinality`, `value` and `default` are written as given. The
+static helpers of `\Ssaezba\PhpFastCode\Cdml\CdmlValue` build them:
+
+| Helper | Result |
+|--------|--------|
+| `string($s)` | `"text"` (quoted and escaped) |
+| `type($t)` | `@T` |
+| `record(["a" => "1", "b" => CdmlValue::string("x")])` | `{ a = 1, b = "x" }` |
+| `list(["1", "2"])` | `[1, 2]` |
+| `object("T", ["a" => "1"], ["r" => "Other"])` | `T { a = 1, r <- Other }` |
+| `objects([...])` | `[T {}, T {}]` |
+| `optional()` | `?` |
+| `array()`, `array(1)`, `array(null, 5)`, `array(1, 5)` | `[]`, `[1..]`, `[..5]`, `[1..5]` |
+| `map()`, `map("name")` | `{}`, `{ name }` |
+
+**Annotations.** `annotate(name, details)` is available on every model element (not `addAnnotation`: the `add...`
+magic would take it as a node). One detail is written `with Name::key = "v"`, several `with Name details k = "v", j = "w"`.
+Each annotation goes on its own line, one level deeper than the element. Values are always quoted.
+
+**Documentation comments.** `setDoc(text)` writes `/** ... */` just before the element (one line, or several lines
+with ` * `). A `comment-block` with `docFormat = true` writes the same text anywhere.
+
+```php
+Code::setCurrentLanguage("cdml");
+$file = CodeFactory::create("file", "tasks");
+$package = $file->at("package")->addPackage("MyApp.Model");
+$priority = $package->addEnum("Priority");
+$priority->addEnumLiteral("Low", "low");
+$priority->addEnumLiteral("High", "high");
+$task = $package->addClass("Task");
+$task->setDoc("A thing to do");
+$task->addAttribute("title", "EString");
+$task->addAttribute("done", "EBoolean", "", "false")->annotate("eData", ["get" => "is"]);
+$task->addAttribute("priority", "Priority", "", "Low");
+$task->addReference("subtasks", "Task", CdmlValue::map("title"), "=>");
+$task->addOperation("isUrgent", "EBoolean");
+```
+
+writes, in `tasks.cdml` when the file is inside a `directory`:
+
+```
+package MyApp.Model {
+    enum Priority {
+        Low as "low",
+        High as "high"
+    }
+    /** A thing to do */
+    class Task {
+        title : EString;
+        done : EBoolean = false
+            with eData::get = "is";
+        priority : Priority = Low;
+        subtasks => Task { title };
+        isUrgent () : EBoolean;
+    }
+}
+```
+
+(The example is `tests/Cdml/UsageExampleTest.php`.)
+
+**Round trip test.** `tests/RoundTrip/RoundTripTest.php` builds four models with the nodes (the two `tasks.cdml` of the
+app templates, `models/all-constructs.cdml` with every construct of the grammar, and a part of datamodel-tool's
+`datamodel.cdml`), runs `cdt-datamodel-tool check --json --normalize-ids` on the original text and on the generated
+file, and requires the same JSON once `tokenFilename`, `tokenLine` and `tokenColumn` are removed:
+
+```
+vendor/bin/phpunit --filter RoundTrip
+CDT_DATAMODEL_TOOL=/path/to/datamodel-tool/bin/cdt-datamodel-tool vendor/bin/phpunit --filter RoundTrip
+```
+
+`CDT_DATAMODEL_TOOL` defaults to `/home/ssaez/GIT/GitHub/datamodel-tool/bin/cdt-datamodel-tool`; the test is skipped
+when the tool is missing. The tool is not a Composer dependency.
+
 ## Header comment of the generated files
 
 Files are written with a header comment taken from `CodeHeader` (namespace `Ssaezba\PhpFastCode\Core`). A generator sets
@@ -183,7 +286,8 @@ The name in the first column is the one of `Code::setCurrentLanguage()`.
 | `c++` | `\Ssaezba\PhpFastCode\Cpp\CppLangSupport` | Extends C: classes, methods, namespaces. |
 | `ada` | `\Ssaezba\PhpFastCode\Ada\AdaLangSupport` | Packages, specs and bodies, separate units. |
 | `java`, `python`, `ts`, `plantuml` | `JavaLangSupport`, `PyLangSupport`, `TSLangSupport`, `PlantUmlLangSupport` in `src/Code/<Lang>/` | Less used. |
-| `idml` | `\Ssaezba\PhpFastCode\Idml\IdmlLangSupport` | The previous modeling language of datamodel-tool; CDML is not supported yet (issue #1). |
+| `cdml` | `\Ssaezba\PhpFastCode\Cdml\CdmlLangSupport` | CDML 2, the current modeling language of datamodel-tool (see [CDML nodes](#cdml-nodes)). |
+| `idml` | `\Ssaezba\PhpFastCode\Idml\IdmlLangSupport` | The previous modeling language of datamodel-tool. CDML 2 is the separate language `cdml` (see above). |
 
 The language supports used in production are PHP (by `ssaezba/datamodel-tool` and `ssaezba/grammar-gen`), C++ and Ada
 (by `ssaezba/datamodel-tool`). Their generators are the best examples of advanced use: `src/Code/Php/` of datamodel-tool
