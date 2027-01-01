@@ -3,7 +3,7 @@
   "description": "PHP flexible abstract syntax tree for code generation",
   "type": "library",
   "license": "MIT",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "authors": [
     {
       "name": "Sergio Sáez",
