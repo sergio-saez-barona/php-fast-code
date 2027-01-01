@@ -17,10 +17,18 @@
     "php": ">=8.2",
     "ssaezba/app-support": "^2.3"
   },
+  "require-dev": {
+    "phpunit/phpunit": "^13.4"
+  },
   "autoload": {
     "psr-4": {
       "Ssaezba\\PhpFastCode\\": "src/Code",
       "Ssaezba\\PhpFastCode\\Test\\": "test/Code"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Ssaezba\\PhpFastCode\\Tests\\": "tests"
     }
   },
   "extra": {
