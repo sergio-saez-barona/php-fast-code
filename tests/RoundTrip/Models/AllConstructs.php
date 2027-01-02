@@ -105,8 +105,6 @@ class AllConstructs
         $thing->addReference("r2", "Thing", CdmlValue::map("name"), "=>")->setTarget("r4");
         $thing->addReference("r3", "Thing", "", "->>")->setTarget("r10");
         $thing->addReference("r4", "Thing")->setTarget("r2");
-        $thing->addReference("r5", "Thing")->setResolution("lazy");
-        $thing->addReference("r6", "Thing")->setResolution("volatile");
         $thing->addReference("r7", "Thing")->setVisibility("private")->setTransient();
         $thing->addReference("r8", "Thing")->setRefines("r1")->setVisibility("protected");
         $thing->addReference("r9", "Thing")->setValue("Thing");

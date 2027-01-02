@@ -14,6 +14,7 @@ use Ssaezba\PhpFastCode\Facades\CodeFactory;
 use Ssaezba\PhpFastCode\Tests\CdmlTestCase;
 use Ssaezba\PhpFastCode\Tests\RoundTrip\Models\AllConstructs;
 use Ssaezba\PhpFastCode\Tests\RoundTrip\Models\DatamodelSubset;
+use Ssaezba\PhpFastCode\Tests\RoundTrip\Models\ResolutionKinds;
 use Ssaezba\PhpFastCode\Tests\RoundTrip\Models\TasksModel;
 /**
  * Writes models with the CDML nodes and checks that cdt-datamodel-tool reads the same model as from the original
@@ -50,6 +51,7 @@ class RoundTripTest extends CdmlTestCase
             "app-template-dsl tasks" => ["tasks-dsl", fn() => TasksModel::build(true)],
             "app-template-model tasks" => ["tasks-model", fn() => TasksModel::build()],
             "all constructs" => ["all-constructs", fn() => AllConstructs::build()],
+            "resolution kinds" => ["resolution-kinds", fn() => ResolutionKinds::build()],
             "datamodel subset" => ["datamodel-subset", fn() => DatamodelSubset::build()],
         ];
     }

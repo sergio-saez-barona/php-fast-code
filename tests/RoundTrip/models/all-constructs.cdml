@@ -74,8 +74,6 @@ package Probe.All.Constructs is transient {
         r2 => r4 : Thing { name };
         r3 ->> r10 : Thing;
         r4 -> r2 : Thing;
-        r5 -> Thing is lazy;
-        r6 -> Thing is volatile;
         r7 -> Thing is private transient;
         r8 -> Thing refines r1 is protected;
         r9 -> Thing <- Thing;

@@ -1,0 +1,8 @@
+package Probe.Resolution {
+    class Node {
+        name : EString;
+        parent -> Node ? is lazy;
+        peers -> Node [] is volatile;
+        siblings -> Node { name } is lazy;
+    }
+}
